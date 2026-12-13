@@ -26,10 +26,10 @@ def k(n): return '₱' + f'{round(n/100)*100:,}'
 PROJ = [
     dict(key='hampton', file='hampton-orchards.html', name='Hampton Orchards Phase 2', short='Hampton Orchards',
          town='Bacolor', site='data/site.json', lots='data/lots.json', brand='Aspire by Filinvest',
-         near='between Angeles and San Fernando, 2.3 km to SM Telabastagan, 7.5 km to NLEX Angeles Exit'),
+         picks=['SM Telabastagan', 'Angeles Exit (NLEX)', 'SM Clark', 'Clark International Airport']),
     dict(key='claremont', file='claremont-phase-5.html', name='Claremont Phase 5', short='Claremont Ph5',
          town='Mabalacat City', site='data/claremont-ph5/site.json', lots='data/claremont-ph5/lots.json', brand='Futura by Filinvest',
-         near='near Clark, 10.2 km to Clark International Airport, 11.6 km to SM Clark'),
+         picks=['Mabalacat City Hall', 'New Clark International Airport', 'SM Clark', 'Robinsons Angeles']),
 ]
 
 S0 = J('data/site.json'); ag = S0['agent']; wi = S0.get('websiteInfo', {})
@@ -39,6 +39,10 @@ MSG = 'https://m.me/' + (wi.get('messengerPage') or 'bryanfausto.filinvest')
 rows = []; allunits = []
 for p in PROJ:
     L = J(p['lots']); S = J(p['site']); u = L['lots']; pr = S['project']
+    vic = {n: d for n, d in pr.get('vicinity', [])}
+    p['dist'] = [(n, vic[n]) for n in p['picks'] if n in vic]
+    p['near'] = ', '.join(f'{d} to {n}' for n, d in p['dist'])
+    p['dplabel'] = (L.get('labels') or {}).get('dp', 'Down payment, monthly')
     ex = L.get('exclusive'); on = bool(ex and TODAY <= datetime.date.fromisoformat(ex['until']))
     for x in u: allunits.append((p, L, x, on))
     persqm = [x['tcp'] / x['area'] for x in u]
@@ -49,7 +53,7 @@ for p in PROJ:
              area=(min(x['area'] for x in u), max(x['area'] for x in u)),
              tcp=(min(x['tcp'] for x in u), max(x['tcp'] for x in u)),
              sqm=(min(persqm), max(persqm)), cash=cash_lo,
-             bank=min(x['bank'] for x in u), dp=min(x['dp'] for x in u),
+             bank=min(x['bank'] for x in u), dp=min(x['dp'] for x in u), dfr=min(x['def'] for x in u),
              xcash=min(xcash) if xcash else None, xb15=min(xb15) if xb15 else None,
              asof=L.get('priceListAsOfText', ''), rf=L.get('reservationFee', 20000))
 
@@ -62,6 +66,11 @@ xcash_lo = min((p['xcash'] for p in promo), default=None)
 xb15_lo = min((p['xb15'] for p in PROJ if p['xb15']), default=None)
 until = next((p['ex']['untilText'] for p in promo), '')
 rf = PROJ[0]['rf']
+dpP = min(PROJ, key=lambda p: p['dp']); dfP = min(PROJ, key=lambda p: p['dfr'])
+mo_lo = xb15_lo or bank_lo
+def dkm(name): return next((d for p in PROJ for n, d in p['dist'] if n == name), None)
+clark_air = min(((n, d, p) for p in PROJ for n, d in p['dist'] if 'Airport' in n), key=lambda t: float(t[1].split()[0]), default=None)
+sm_clark = sorted(((d, p) for p in PROJ for n, d in p['dist'] if n == 'SM Clark'), key=lambda t: float(t[0].split()[0]))
 
 # cheapest lots across both projects (promo cash when on, else official TCP)
 def eff(t): p, L, x, on = t; return x['xp']['cash'] if on and x.get('xp') and 'cash' in x['xp'] else x['tcp']
@@ -118,21 +127,30 @@ faq = [
     ('How much is the reservation fee?', f'{peso(rf)} for all lots at Hampton Orchards and Claremont Phase 5. It is deducted from your price.'),
     ('Where are these lots located?',
      'Hampton Orchards Phase 2 is in Brgy. Calibutbut, Bacolor, between Angeles City and San Fernando. '
-     'Claremont Phase 5 is in Brgy. Sta. Maria, Mabalacat City, near Clark and Clark International Airport.'),
+     'Claremont Phase 5 is in Brgy. Sta. Maria, Mabalacat City, near Clark.'),
+    ('Is there an affordable lot for sale near Clark?',
+     'Yes. ' + ' '.join(f'{p["name"]} ({p["town"]}): {p["near"]}.' for p in PROJ) + ' Distances are from the developer vicinity maps.'),
+    ('Can I buy a lot in Pampanga on installment?',
+     f'Yes. Reserve with {peso(rf)}, then choose: bank financing from about {peso(mo_lo)}/mo; '
+     f'a down payment spread monthly from {peso(dpP["dp"])}/mo ({dpP["short"]}, {dpP["dplabel"]}); '
+     f'or deferred cash over 36 months with no bank loan, from {peso(dfP["dfr"])}/mo ({dfP["short"]}).'),
     ('Magkano ang lote sa Pampanga?',
      f'Sa Filinvest, nagsisimula sa {mil(tcp_lo)} TCP ang lote ({cheap_area} sqm)'
      + (f', o {mil(xcash_lo)} cash gamit ang exclusive promo hanggang {until}' if xcash_lo else '')
      + f'. Puwede rin bank financing, mga {peso(bank_lo)} kada buwan. Reservation fee: {peso(rf)}.'),
+    ('Puwede bang hulugan ang lote?',
+     f'Oo. Pagkatapos ng {peso(rf)} reservation, puwedeng hulugan ang down payment simula {peso(dpP["dp"])} kada buwan ({dpP["short"]}), '
+     f'tapos bank loan na mga {peso(mo_lo)} kada buwan. Puwede rin deferred cash sa loob ng 36 months, walang bangko.'),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
 faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
 
-title = 'Affordable Lots in Pampanga for Sale' + (f' from {mil(xcash_lo)}' if xcash_lo else f' from {mil(tcp_lo)}') + ' | Filinvest'
+title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo'
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
         f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}, {k(sqm_lo)}–{k(sqm_hi)}/sqm'
         + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
-        + f', bank from {peso(bank_lo)}/mo. Updated prices.')
+        + f', installment from {peso(mo_lo)}/mo. Lots near Clark, for families, OFWs and investors.')
 
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": title, "description": desc, "inLanguage": "en-PH",
@@ -149,6 +167,9 @@ ld = {"@context": "https://schema.org", "@graph": [
         for i, p in enumerate(PROJ)]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
 
+near_html = ''.join(f'<p><b><a href="{p["file"]}">{esc(p["name"])}</a>, {esc(p["town"])}:</b> {esc(p["near"])}.</p>' for p in PROJ)
+pnr_html = f'<p>The PNR Clark station and terminal hub, now under construction, is at SM Clark ({esc(sm_clark[0][0])} from {esc(sm_clark[0][1]["short"])}).</p>' if sm_clark else ''
+inv_html = (f'<p>Both projects are within reach of {esc(clark_air[0])} ({esc(clark_air[1])} from {esc(clark_air[2]["short"])}) and the Clark area, where the PNR terminal hub is being built.</p>' if clark_air else '')
 GA = open(os.path.join(SITE, 'hampton-orchards.html'), encoding='utf-8').read().split('<!--ga-->')[1].split('<!--/ga-->')[0]
 asof = ' and '.join(f'{p["short"]}: {p["asof"]}' for p in PROJ)
 
@@ -207,7 +228,7 @@ h2{{font-size:26px;line-height:1.15;margin:40px 0 12px;color:var(--navy)}}
 table{{border-collapse:collapse;width:100%;font-size:15px}}th,td{{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}}
 th{{font-size:13px;color:var(--mute);font-weight:600}}td span{{font-size:13px;color:var(--mute)}}td s{{color:var(--mute);font-size:13px}}tr:last-child td{{border-bottom:0}}
 .note{{font-size:13px;color:var(--mute);margin:8px 0 0}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}}.card p{{margin:0 0 10px}}.card p:last-child{{margin:0}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}}.card p{{margin:0 0 10px}}.card p:last-child{{margin:0}}.card ul{{margin:0 0 10px;padding-left:20px}}.card li{{margin:4px 0}}
 details{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px}}
 summary{{cursor:pointer;font-weight:600}}details p{{margin:8px 0 0}}
 .contact{{display:flex;flex-wrap:wrap;gap:10px}}
@@ -248,6 +269,29 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <tbody>{''.join(trs)}</tbody>
   </table></div>
   <p class="note">TCP includes miscellaneous fees and VAT. Crossed-out price: official spot cash; bold: exclusive promo cash, net of the {peso(rf)} reservation fee. Bank estimate: 87.5% loan at 6.75% over 15 years, subject to bank approval. Price lists as of {esc(asof)}. Units sell fast, so message me to confirm availability.</p>
+
+  <h2>Lots for sale near Clark</h2>
+  <div class="card">
+    {near_html}
+    {pnr_html}
+  </div>
+
+  <h2>Hulugang lote: installment and monthly payments</h2>
+  <div class="card">
+    <p>You don't need the full amount in cash. After the {peso(rf)} reservation fee, you can pick one of these:</p>
+    <ul>
+      <li><b>Bank financing:</b> from about {peso(mo_lo)}/mo{" with the exclusive promo" if xb15_lo else ""} ({peso(bank_lo)}/mo on the official price list).</li>
+      <li><b>Down payment in monthly parts:</b> from {peso(dpP["dp"])}/mo at {esc(dpP["short"])} ({esc(dpP["dplabel"])}).</li>
+      <li><b>Deferred cash, no bank:</b> 36 monthly payments, from {peso(dfP["dfr"])}/mo at {esc(dfP["short"])}.</li>
+    </ul>
+    <p>Murang lote na hulugan? Message me your target monthly budget and I'll send the lots that fit, with a sample computation.</p>
+  </div>
+
+  <h2>For OFWs and investors</h2>
+  <div class="card">
+    <p>If you're abroad, message me and I'll send the available lots, site plan, drone video and a computation, and explain the reservation steps. Every payment goes straight to Filinvest Land, Inc. through its official channels, with official receipts.</p>
+    {inv_html}
+  </div>
 
   <h2>Why lot prices in Pampanga vary so much</h2>
   <div class="card">
