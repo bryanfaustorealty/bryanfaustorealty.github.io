@@ -17,7 +17,7 @@ from PIL import Image
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = 'https://bryanfaustorealty.github.io/'
 # Bryan's official profiles: Google Business Profile, current Facebook, Instagram
-SAME = ['https://share.google/mae2B3dtgJzcltWYS', 'https://www.facebook.com/profile.php?id=61595369185389', 'https://www.instagram.com/bryaneduard.realty/']
+SAME = ['https://share.google/mae2B3dtgJzcltWYS', 'https://www.facebook.com/bryanfausto.filinvest', 'https://www.instagram.com/bryaneduard.realty/']
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
 
 def peso(n): return '₱' + f'{round(n):,}'
