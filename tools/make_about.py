@@ -48,9 +48,13 @@ ld = {"@context": "https://schema.org", "@graph": [
 projects = ''.join(f'<li><a href="{f}"><b>{esc(n)}</b><span>{esc(w)} · {esc(t)} · {c} available</span></a></li>' for f, n, w, t, c in rows)
 profiles = ''.join(f'<li><a href="{esc(u)}" rel="me noopener" target="_blank">{esc(label(u))}</a></li>' for u in SAME)
 
+GA_TAG = open(os.path.join(SITE,'hampton-orchards.html'),encoding='utf-8').read().split('<!--ga-->')[1].split('<!--/ga-->')[0]
+GA_TAG = '<!--ga-->'+GA_TAG+'<!--/ga-->'
+
 page = f'''<!DOCTYPE html>
 <html lang="en-PH">
 <head>
+{GA_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>

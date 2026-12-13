@@ -17,9 +17,13 @@ header_css = block_before('<header>')
 hero_css = block_before('<section class="hero"')
 contact_css = block_before('<section id="contact"')
 
+GA_TAG = open(os.path.join(SITE,'hampton-orchards.html'),encoding='utf-8').read().split('<!--ga-->')[1].split('<!--/ga-->')[0]
+GA_TAG = '<!--ga-->'+GA_TAG+'<!--/ga-->'
+
 page = f'''<!DOCTYPE html>
 <html lang="en-PH">
 <head>
+{GA_TAG}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--seo:head--><title>Filinvest Properties in Pampanga and Makati</title><!--/seo:head-->
