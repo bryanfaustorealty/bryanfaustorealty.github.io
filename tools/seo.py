@@ -79,12 +79,12 @@ def build(p):
     desc += f" from {p['brand']}. {sizes}, TCP from {mil(low)}."
     if on and cash_low: desc += f" Exclusive promo until {L['exclusive']['untilText']}: cash from {mil(cash_low)}."
     elif on and promo_low: desc += f" Exclusive bank promo until {L['exclusive']['untilText']}: from {mil(promo_low)}."
-    desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + " Inquire with Bryan Fausto."
+    desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."
     img = BASE + p['og']; name = p['project']
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto · {ag['title']}",
+        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto", "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
          "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
-         "parentOrganization": {"@type": "Organization", "name": wi.get('brokerName') or 'MFR Realty Corp.'},
+         "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
          "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"],
          "knowsAbout": ["Filinvest", "Hampton Orchards", "Claremont", "100 West Makati"]},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p['title'], "description": desc,
@@ -105,7 +105,7 @@ def build(p):
         '<meta name="robots" content="index,follow,max-image-preview:large">',
         '<meta name="theme-color" content="#0F172A">',
         '<meta property="og:type" content="website">',
-        '<meta property="og:site_name" content="Bryan Fausto Realty">',
+        '<meta property="og:site_name" content="Bryan Eduard Fausto · Sales Consultant, MFR Realty Corp.">',
         '<meta property="og:locale" content="en_PH">',
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:title" content="{esc(p["title"])}">',
