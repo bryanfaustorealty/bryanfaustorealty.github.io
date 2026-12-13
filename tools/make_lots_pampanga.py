@@ -301,6 +301,9 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   <h2>Frequently asked questions</h2>
   {faq_html}
 
+  <h2>Other buyer guides</h2>
+  <div class="contact"><a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga →</a><a href="affordable-condo-makati.html">Affordable condo in Makati →</a></div>
+
   <h2>Ask about a lot</h2>
   <p style="margin:0 0 12px">Tell me your budget and preferred location, and I'll send you the lots that fit, with a sample computation.</p>
   <div class="contact">
@@ -310,7 +313,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   </div>
 </main>
 <footer><div class="wrap">
-  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="hampton-orchards.html">Hampton Orchards</a> · <a href="claremont-phase-5.html">Claremont Phase 5</a> · <a href="about.html">About Bryan</a></p>
+  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="hampton-orchards.html">Hampton Orchards</a> · <a href="claremont-phase-5.html">Claremont Phase 5</a> · <a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga</a> · <a href="affordable-condo-makati.html">Affordable condo in Makati</a> · <a href="about.html">About Bryan</a></p>
   <p style="margin:0">Bryan Eduard Fausto, Sales Consultant. Supervising broker: {esc(BROKER)}, PRC License No. {esc(PRC)}. Prices and availability are subject to change without notice. All payments are made to Filinvest Land, Inc's official payment channels.</p>
 </div></footer>
 </body>

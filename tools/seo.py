@@ -149,6 +149,18 @@ def build(p):
     parts = h.split('</section>', 1)  # first section is the hero: leave it eager
     parts[1] = re.sub(r'<img [^>]*>', lazy, parts[1])
     h = '</section>'.join(parts)
+    # buyer-guide links in the project page's link row (between markers, rewritten each run)
+    G = {'lot': [('affordable-lots-pampanga.html', 'Affordable lots in Pampanga')],
+         'hl': [('affordable-house-and-lot-pampanga.html', 'Affordable house and lot in Pampanga')],
+         'condo': [('affordable-condo-makati.html', 'Affordable condo in Makati')]}[p['kind']]
+    G += [g for kk, gg in (('lot', ('affordable-lots-pampanga.html', 'Affordable lots in Pampanga')),
+                           ('hl', ('affordable-house-and-lot-pampanga.html', 'Affordable house and lot in Pampanga')),
+                           ('condo', ('affordable-condo-makati.html', 'Affordable condo in Makati'))) if kk != p['kind'] for g in [gg]]
+    guides = '<!--seo:guides--> · Buyer guides: ' + ' · '.join(f'<a href="{a}" style="color:#fff;font-weight:600">{t} →</a>' for a, t in G) + '<!--/seo:guides-->'
+    if '<!--seo:guides-->' in h:
+        h = re.sub(r'<!--seo:guides-->.*?<!--/seo:guides-->', lambda m: guides, h, flags=re.S)
+    else:
+        h, nn = re.subn(r'(<p class="xlink"[^>]*>.*?)(</p>)', lambda m: m.group(1) + guides + m.group(2), h, count=1, flags=re.S); assert nn == 1, p['file']
     open(f, 'w', encoding='utf-8').write(h)
     og_image(p['heroV'], p['og'], p['project'], p['cardSub'], p.get('yc', .45))
     return url, desc
@@ -201,10 +213,14 @@ open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nS
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 out.append((BASE + 'about.html', ''))
 out.append((BASE + 'affordable-lots-pampanga.html', ''))
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9]):
+out.append((BASE + 'affordable-house-and-lot-pampanga.html', ''))
+out.append((BASE + 'affordable-condo-makati.html', ''))
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 for u, d in out: print(u, '\n  ', d)
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_about.py')], cwd=SITE, check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_lots_pampanga.py')], cwd=SITE, check=True)
+for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py'):
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), b)], cwd=SITE, check=True)
