@@ -156,7 +156,7 @@ def build(p):
     G += [g for kk, gg in (('lot', ('affordable-lots-pampanga.html', 'Affordable lots in Pampanga')),
                            ('hl', ('affordable-house-and-lot-pampanga.html', 'Affordable house and lot in Pampanga')),
                            ('condo', ('affordable-condo-makati.html', 'Affordable condo in Makati'))) if kk != p['kind'] for g in [gg]]
-    guides = '<!--seo:guides--> · Buyer guides: ' + ' · '.join(f'<a href="{a}" style="color:#fff;font-weight:600">{t} →</a>' for a, t in G) + '<!--/seo:guides-->'
+    guides = '<!--seo:guides--><span style="display:block;margin-top:8px"><b>Buyer guides:</b> ' + ' · '.join(f'<a href="{a}" style="color:#fff;font-weight:600">{t} →</a>' for a, t in G) + '</span><!--/seo:guides-->'
     if '<!--seo:guides-->' in h:
         h = re.sub(r'<!--seo:guides-->.*?<!--/seo:guides-->', lambda m: guides, h, flags=re.S)
     else:
