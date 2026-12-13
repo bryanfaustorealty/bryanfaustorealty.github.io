@@ -1,0 +1,336 @@
+{
+ "source": "Drive > Projects > Hampton Orchards > inventory > document-147.pdf",
+ "sourceFileId": "1OsZGlkwAadnHaUIT8Au-r7XW16R__jeD",
+ "priceListAsOf": "2026-11-26",
+ "priceListAsOfText": "November 26, 2026",
+ "reservationFee": 20000,
+ "promos": [
+  {
+   "code": "FS-2026-IHC30",
+   "name": "InstaHomes Cash",
+   "text": "30% off when paid in cash within 30 days, with early move-in",
+   "start": "2026-10-14",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-IHD5D",
+   "name": "InstaHomes Deferred Cash",
+   "text": "5% off, deferred cash over 36 months, with early move-in",
+   "start": "2026-10-14",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-06T15",
+   "name": "Regional Promo",
+   "text": "Bank financing: 10% down over 6 months with 15% off",
+   "start": "2026-10-14",
+   "end": "2027-01-04"
+  }
+ ],
+ "lots": [
+  {
+   "b": 5,
+   "l": 4,
+   "area": 180,
+   "tcp": 5022500,
+   "cash": 3979400,
+   "def": 155128.75,
+   "dp": 80375.0,
+   "bank": 33701.77,
+   "x": 76.3,
+   "y": 37.0,
+   "tags": [
+    "edge"
+   ],
+   "xp": {
+    "cash": 3466700,
+    "save": 512700,
+    "btcp": 4136200,
+    "spot": 393620,
+    "dp": 17234.17,
+    "b15": 32026.42,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 6,
+   "l": 7,
+   "area": 156,
+   "tcp": 4791300,
+   "cash": 3795300,
+   "def": 147960.09,
+   "dp": 76521.67,
+   "bank": 32150.38,
+   "x": 69.4,
+   "y": 37.0,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3306200,
+    "save": 489100,
+    "btcp": 3945700,
+    "spot": 374570,
+    "dp": 16440.42,
+    "b15": 30551.39,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 6,
+   "l": 19,
+   "area": 156,
+   "tcp": 4791300,
+   "cash": 3795300,
+   "def": 147960.09,
+   "dp": 76521.67,
+   "bank": 32150.38,
+   "x": 63.7,
+   "y": 32.4,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3306200,
+    "save": 489100,
+    "btcp": 3945700,
+    "spot": 374570,
+    "dp": 16440.42,
+    "b15": 30551.39,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 6,
+   "l": 28,
+   "area": 288,
+   "tcp": 8801900,
+   "cash": 6989000,
+   "def": 272294.3,
+   "dp": 143365.0,
+   "bank": 59062.14,
+   "x": 58.4,
+   "y": 28.2,
+   "tags": [
+    "big",
+    "corner"
+   ],
+   "xp": {
+    "cash": 5987700,
+    "save": 1001300,
+    "btcp": 7248600,
+    "spot": 704860,
+    "dp": 30202.5,
+    "b15": 56125.6,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 11,
+   "l": 15,
+   "area": 156,
+   "tcp": 4791300,
+   "cash": 3795300,
+   "def": 147960.09,
+   "dp": 76521.67,
+   "bank": 32150.38,
+   "x": 50.4,
+   "y": 32.8,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3306200,
+    "save": 489100,
+    "btcp": 3945700,
+    "spot": 374570,
+    "dp": 16440.42,
+    "b15": 30551.39,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 12,
+   "l": 15,
+   "area": 156,
+   "tcp": 4791300,
+   "cash": 3795300,
+   "def": 147960.09,
+   "dp": 76521.67,
+   "bank": 32150.38,
+   "x": 52.1,
+   "y": 28.4,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3306200,
+    "save": 489100,
+    "btcp": 3945700,
+    "spot": 374570,
+    "dp": 16440.42,
+    "b15": 30551.39,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 15,
+   "l": 21,
+   "area": 165,
+   "tcp": 5975300,
+   "cash": 4738100,
+   "def": 184666.83,
+   "dp": 96255.0,
+   "bank": 40095.21,
+   "x": 43.6,
+   "y": 38.3,
+   "tags": [
+    "orchard",
+    "corner"
+   ],
+   "xp": {
+    "cash": 4058400,
+    "save": 679700,
+    "btcp": 4920800,
+    "spot": 472080,
+    "dp": 20503.33,
+    "b15": 38101.55,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 19,
+   "l": 11,
+   "area": 165,
+   "tcp": 4608200,
+   "cash": 3649500,
+   "def": 142285.98,
+   "dp": 73470.0,
+   "bank": 30921.75,
+   "x": 73.2,
+   "y": 64.6,
+   "tags": [
+    "park"
+   ],
+   "xp": {
+    "cash": 3179100,
+    "save": 470400,
+    "btcp": 3795000,
+    "spot": 359500,
+    "dp": 15812.5,
+    "b15": 29384.52,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 21,
+   "l": 34,
+   "area": 192,
+   "tcp": 6149700,
+   "cash": 4877000,
+   "def": 190074.17,
+   "dp": 99161.67,
+   "bank": 41265.46,
+   "x": 54.3,
+   "y": 85.4,
+   "tags": [
+    "shop",
+    "edge"
+   ],
+   "xp": {
+    "cash": 4177400,
+    "save": 699600,
+    "btcp": 5064400,
+    "spot": 486440,
+    "dp": 21101.67,
+    "b15": 39213.44,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 22,
+   "l": 2,
+   "area": 301,
+   "tcp": 8782100,
+   "cash": 6973200,
+   "def": 271680.42,
+   "dp": 143035.0,
+   "bank": 58929.28,
+   "x": 67.6,
+   "y": 72.5,
+   "tags": [
+    "big",
+    "park"
+   ],
+   "xp": {
+    "cash": 5974200,
+    "save": 999000,
+    "btcp": 7232300,
+    "spot": 703230,
+    "dp": 30134.58,
+    "b15": 55999.39,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 22,
+   "l": 11,
+   "area": 192,
+   "tcp": 5885100,
+   "cash": 4666300,
+   "def": 181869.94,
+   "dp": 94751.67,
+   "bank": 39489.95,
+   "x": 63.9,
+   "y": 78.2,
+   "tags": [
+    "park"
+   ],
+   "xp": {
+    "cash": 3996800,
+    "save": 669500,
+    "btcp": 4846500,
+    "spot": 464650,
+    "dp": 20193.75,
+    "b15": 37526.24,
+    "tlpSource": "inventory sheet"
+   }
+  },
+  {
+   "b": 25,
+   "l": 12,
+   "area": 156,
+   "tcp": 5006300,
+   "cash": 3966500,
+   "def": 154626.75,
+   "dp": 80105.0,
+   "bank": 33593.06,
+   "x": 59.8,
+   "y": 59.2,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3455400,
+    "save": 511100,
+    "btcp": 4122800,
+    "spot": 392280,
+    "dp": 17178.33,
+    "b15": 31922.67,
+    "tlpSource": "inventory sheet"
+   }
+  }
+ ],
+ "exclusive": {
+  "name": "Spot & Save (exclusive)",
+  "until": "2026-12-31",
+  "untilText": "Dec 31, 2026",
+  "cashLabel": "Spot cash (35% + 5% off)",
+  "bankLabel": "Bank (25% + 5% off)",
+  "text": "Exclusive Spot & Save until Dec 31, 2026: 35% + 5% off for cash, or 25% + 5% off with bank financing (10% spot, 2.5% over 6 months, 87.5% bank).",
+  "method": "TLP less discount, plus misc fees (7% if net TLP under ₱3M, else 5%), plus 12% VAT (plus 4% bank charges for bank financing), rounded to the nearest ₱100; spot cash shown net of the reservation fee. Bank estimate: 87.5% balance at 6.75% over 15 years.",
+  "source": "Drive > Projects > Hampton Orchards > inventory > promo computation.xlsx (sheet \"Sample Comp Oct Spot & Save\"; TLP from \"OFS Inventory as of 10.24.2026\")",
+  "sourceFileId": "1u1dSA4DkqsyltCeCWWugD0PwhxXm3F2n",
+  "extendedBy": "Bryan in chat, 2026-12-13: extended until December 2026 only"
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "agent": {
+  "name": "Bryan Eduard",
+  "title": "Sales Consultant",
+  "phone": "+63 969 061 2999",
+  "phoneE164": "+639690612999",
+  "email": "bryaneduard.mfr@gmail.com",
+  "source": "knowledge > 2.2Minimalist Grey Business Profile Instagram Post With Contact Details copy.png"
+ },
+ "websiteInfo": {
+  "docId": "1Nf0tCZPld9WkXd3n5uSt4y46EIlGC8Bqr0SRIWMH9lA",
+  "messengerPage": "bryanfausto.filinvest",
+  "prcNo": "",
+  "brokerName": "MFR REALTY CORP.",
+  "brokerPrcNo": "0002407",
+  "viber": "",
+  "headerName": "",
+  "headerTitle": ""
+ },
+ "project": {
+  "source": "claremont > ph4 > knowledge > Claremont Ph4 Fact Sheet_FA.jpg; Claremont Sales Kit as of 08.15.2024.pdf; Claremont Vicinity Map.png",
+  "name": "Claremont",
+  "phase": "Phase 4",
+  "location": "Brgy. Sta. Maria, Mabalacat City, Pampanga",
+  "theme": "Modern Asian",
+  "houseModel": "Opal Single Attached",
+  "houseLine": "Opal Single Attached · Modern Asian · 2 storeys, 3 bedrooms, 2 T&B · 54 sqm floor area",
+  "phaseArea": "8.7 hectares",
+  "phaseUnits": "554 units",
+  "typicalLot": "88 sqm±",
+  "legal": "PLS No. 2020-06-037 (Phase 4) · Owned by Metro Clark Realty and developed by Filinvest Land, Inc. (Futura by Filinvest) · Brgy. Sta. Maria, Mabalacat, Pampanga · Completion date: Dec. 2024",
+  "vicinity": [
+   [
+    "Mabalacat Public Market",
+    "3.2 km"
+   ],
+   [
+    "Mabalacat Police Station",
+    "4 km"
+   ],
+   [
+    "Don Bosco Academy",
+    "5.4 km"
+   ],
+   [
+    "Mabalacat City Hall",
+    "6.3 km"
+   ],
+   [
+    "Mabalacat Fire Station",
+    "7 km"
+   ],
+   [
+    "New Clark International Airport",
+    "10.2 km"
+   ],
+   [
+    "S&R",
+    "10.2 km"
+   ],
+   [
+    "SM Clark",
+    "11.6 km"
+   ],
+   [
+    "Robinsons Angeles",
+    "12.1 km"
+   ]
+  ],
+  "access": {
+   "map": "media/claremont-ph4/vicinity.jpg",
+   "source": "claremont > knowledge > Claremont Vicinity Map.png",
+   "me": {
+    "x": 66.14,
+    "y": 18.38,
+    "label": "Claremont"
+   },
+   "cats": {
+    "mall": "Malls & shopping",
+    "school": "Schools",
+    "transit": "Airport & train",
+    "safety": "Police & fire",
+    "other": "Government"
+   },
+   "places": [
+    {
+     "n": "SM Clark",
+     "d": "11.6 km",
+     "c": "mall",
+     "x": 48.59,
+     "y": 70.64,
+     "top": 1,
+     "label": "Shopping mall"
+    },
+    {
+     "n": "S&R",
+     "d": "10.2 km",
+     "c": "mall",
+     "x": 61.64,
+     "y": 62.76
+    },
+    {
+     "n": "Robinsons Angeles",
+     "d": "12.1 km",
+     "c": "mall",
+     "x": 52.17,
+     "y": 86.13
+    },
+    {
+     "n": "Mabalacat Public Market",
+     "d": "3.2 km",
+     "c": "mall",
+     "x": 42.71,
+     "y": 44.91
+    },
+    {
+     "n": "Don Bosco Academy",
+     "d": "5.4 km",
+     "c": "school",
+     "x": 57.54,
+     "y": 42.8,
+     "top": 2,
+     "label": "School"
+    },
+    {
+     "n": "New Clark International Airport",
+     "d": "10.2 km",
+     "c": "transit",
+     "x": 8.18,
+     "y": 62.76,
+     "top": 3,
+     "label": "Airport"
+    },
+    {
+     "n": "PNR Clark station & terminal hub",
+     "d": "11.6 km",
+     "c": "transit",
+     "x": 51.79,
+     "y": 70.64,
+     "st": "Under construction · at SM Clark",
+     "src": "Bryan (not on the developer map)",
+     "v": "media/claremont-ph4/pnr_pnrst_s003.mp4",
+     "p": "media/claremont-ph4/pnr_pnrst_s003.jpg",
+     "clip": "pnrst_v5_s003.mp4 (drone, railway viaduct and station under construction)"
+    },
+    {
+     "n": "Mabalacat Police Station",
+     "d": "4 km",
+     "c": "safety",
+     "x": 39.64,
+     "y": 33.35,
+     "top": 4,
+     "label": "Police station"
+    },
+    {
+     "n": "Mabalacat Fire Station",
+     "d": "7 km",
+     "c": "safety",
+     "x": 51.92,
+     "y": 55.67
+    },
+    {
+     "n": "Mabalacat City Hall",
+     "d": "6.3 km",
+     "c": "other",
+     "x": 37.34,
+     "y": 23.63,
+     "top": 5,
+     "label": "City hall"
+    }
+   ],
+   "note": "Distances are as printed on the developer's vicinity map. The map shows no hospital or church, so the police station is listed in their place. NLEX Sta. Ines, Dau and Angeles City exits are also close by (no distance given on the map). The PNR station and terminal hub at SM Clark is under construction; its distance is the same as SM Clark's."
+  }
+ },
+ "amenities": [
+  {
+   "id": "gate",
+   "n": "Entrance gate",
+   "kind": "Drone footage",
+   "v": "media/claremont-ph4/gate_0490_s005.mp4",
+   "p": "media/claremont-ph4/gate_0490_s005.jpg"
+  },
+  {
+   "id": "club",
+   "n": "Multi-purpose clubhouse",
+   "kind": "Artist's illustration (sales kit)",
+   "p": "media/claremont-ph4/clubhouse.jpg"
+  },
+  {
+   "id": "pools",
+   "n": "Adult & kiddie pools",
+   "kind": "Artist's illustration (sales kit)",
+   "p": "media/claremont-ph4/pools.jpg"
+  },
+  {
+   "id": "play",
+   "n": "Outdoor playground",
+   "kind": "Artist's illustration (sales kit)",
+   "p": "media/claremont-ph4/playground.jpg"
+  },
+  {
+   "id": "court",
+   "n": "Basketball court",
+   "kind": "Artist's illustration (sales kit)",
+   "p": "media/claremont-ph4/court.jpg"
+  },
+  {
+   "id": "bath",
+   "n": "Bath house"
+  }
+ ],
+ "spots": {}
+}

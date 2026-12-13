@@ -1,0 +1,367 @@
+{
+ "agent": {
+  "name": "Bryan Eduard",
+  "title": "Sales Consultant",
+  "phone": "+63 969 061 2999",
+  "phoneE164": "+639690612999",
+  "email": "bryaneduard.mfr@gmail.com",
+  "source": "knowledge > 2.2Minimalist Grey Business Profile Instagram Post With Contact Details copy.png"
+ },
+ "websiteInfo": {
+  "docId": "1Nf0tCZPld9WkXd3n5uSt4y46EIlGC8Bqr0SRIWMH9lA",
+  "messengerPage": "bryanfausto.filinvest",
+  "prcNo": "",
+  "brokerName": "MFR REALTY CORP.",
+  "brokerPrcNo": "0002407",
+  "viber": "",
+  "headerName": "",
+  "headerTitle": ""
+ },
+ "project": {
+  "source": "knowledge > Hampton_Orchards FACT SHEET copy.jpg",
+  "name": "Hampton Orchards",
+  "phase": "Phase 2",
+  "location": "Brgy. Calibutbut, Bacolor, Pampanga",
+  "theme": "Spanish Mediterranean",
+  "totalArea": "32 hectares",
+  "phaseArea": "18.4 hectares",
+  "totalUnits": "932 units",
+  "phaseUnits": "605 units",
+  "typicalLot": "156 sqm±",
+  "intro": "Spanish Mediterranean homes set among mango groves, between the key cities of Angeles and San Fernando.",
+  "legal": "HLURB LTS No. 035024 · Owned by Benjamin G. Yalung and developed by Filinvest Land, Inc. · Brgy. Calibutbut, Bacolor, Pampanga · Date of completion: December 2023",
+  "vicinity": [
+   [
+    "Angeles Industrial Park",
+    "1.6 km"
+   ],
+   [
+    "Smash Badminton",
+    "1.7 km"
+   ],
+   [
+    "Sacred Heart Parish Church",
+    "2.1 km"
+   ],
+   [
+    "SM Telabastagan",
+    "2.3 km"
+   ],
+   [
+    "Coca-Cola San Fernando Plant",
+    "2.9 km"
+   ],
+   [
+    "Mt. Carmel Hospital",
+    "3.6 km"
+   ],
+   [
+    "Our Lady of Fatima University",
+    "5.2 km"
+   ],
+   [
+    "Angeles University Foundation",
+    "5.3 km"
+   ],
+   [
+    "To Porac",
+    "7 km"
+   ],
+   [
+    "Angeles Exit (NLEX)",
+    "7.5 km"
+   ],
+   [
+    "Robinsons Angeles",
+    "7.8 km"
+   ],
+   [
+    "To Dau",
+    "8.2 km"
+   ],
+   [
+    "SM Clark",
+    "10 km"
+   ],
+   [
+    "Friendship Gate",
+    "11.1 km"
+   ],
+   [
+    "Clark International Airport",
+    "14.3 km"
+   ],
+   [
+    "San Fernando Exit (NLEX)",
+    "14.4 km"
+   ],
+   [
+    "To Manila",
+    "77.1 km"
+   ]
+  ],
+  "access": {
+   "map": "media/vicinity.jpg",
+   "source": "Hampton Orchards > knowledge > Hampton Vicinity Map.jpg",
+   "me": {
+    "x": 14.06,
+    "y": 54.92,
+    "label": "Hampton Orchards"
+   },
+   "cats": {
+    "mall": "Malls",
+    "school": "Schools",
+    "transit": "Airport & train",
+    "health": "Hospitals & churches",
+    "other": "Expressways & more"
+   },
+   "places": [
+    {
+     "n": "SM Telabastagan",
+     "d": "2.3 km",
+     "c": "mall",
+     "x": 52.7,
+     "y": 44.06,
+     "top": 1,
+     "label": "Shopping mall"
+    },
+    {
+     "n": "Robinsons Angeles",
+     "d": "7.8 km",
+     "c": "mall",
+     "x": 43.43,
+     "y": 34.1
+    },
+    {
+     "n": "SM Clark",
+     "d": "10 km",
+     "c": "mall",
+     "x": 27.98,
+     "y": 22.35
+    },
+    {
+     "n": "Our Lady of Fatima University",
+     "d": "5.2 km",
+     "c": "school",
+     "x": 49.92,
+     "y": 78.16,
+     "top": 2,
+     "label": "University"
+    },
+    {
+     "n": "Angeles University Foundation",
+     "d": "5.3 km",
+     "c": "school",
+     "x": 44.2,
+     "y": 41.51
+    },
+    {
+     "n": "Clark International Airport",
+     "d": "14.3 km",
+     "c": "transit",
+     "x": 15.61,
+     "y": 16.22,
+     "top": 3,
+     "label": "Airport"
+    },
+    {
+     "n": "PNR Clark station & terminal hub",
+     "d": "10 km",
+     "c": "transit",
+     "x": 31.18,
+     "y": 22.35,
+     "st": "Under construction · at SM Clark",
+     "src": "Bryan (not on the developer map)",
+     "v": "media/pnr_pnrst_s003.mp4",
+     "p": "media/pnr_pnrst_s003.jpg",
+     "clip": "pnrst_v5_s003.mp4 (drone, railway viaduct and station under construction)"
+    },
+    {
+     "n": "Mt. Carmel Hospital",
+     "d": "3.6 km",
+     "c": "health",
+     "x": 48.84,
+     "y": 70.11,
+     "top": 4,
+     "label": "Hospital"
+    },
+    {
+     "n": "Sacred Heart Parish Church",
+     "d": "2.1 km",
+     "c": "health",
+     "x": 53.48,
+     "y": 49.55
+    },
+    {
+     "n": "Angeles Exit (NLEX)",
+     "d": "7.5 km",
+     "c": "other",
+     "x": 74.34,
+     "y": 37.42,
+     "top": 5,
+     "label": "Expressway exit"
+    },
+    {
+     "n": "San Fernando Exit (NLEX)",
+     "d": "14.4 km",
+     "c": "other",
+     "x": 83.62,
+     "y": 80.46
+    },
+    {
+     "n": "Angeles Industrial Park",
+     "d": "1.6 km",
+     "c": "other",
+     "x": 28.75,
+     "y": 51.09
+    },
+    {
+     "n": "Smash Badminton",
+     "d": "1.7 km",
+     "c": "other",
+     "x": 47.76,
+     "y": 61.05
+    },
+    {
+     "n": "Coca-Cola San Fernando Plant",
+     "d": "2.9 km",
+     "c": "other",
+     "x": 55.49,
+     "y": 66.16
+    },
+    {
+     "n": "Friendship Gate",
+     "d": "11.1 km",
+     "c": "other",
+     "x": 25.66,
+     "y": 33.59
+    }
+   ],
+   "note": "Distances are as printed on the developer's vicinity map. The PNR station and terminal hub at SM Clark is under construction; its distance is the same as SM Clark's."
+  }
+ },
+ "amenities": [
+  {
+   "id": "gate",
+   "n": "Entrance gate",
+   "kind": "Drone footage",
+   "p": "media/gate_0094_s002.jpg",
+   "v": "media/gate_0094_s002.mp4"
+  },
+  {
+   "id": "club",
+   "n": "Clubhouse",
+   "kind": "Drone footage",
+   "v": "media/club_untitled_s004.mp4",
+   "p": "media/club_untitled_s004.jpg",
+   "at": [
+    "club"
+   ]
+  },
+  {
+   "id": "pools",
+   "n": "Adult & kiddie pools",
+   "kind": "Drone footage",
+   "v": "media/pool_0069_s004.mp4",
+   "p": "media/pool_0069_s004.jpg",
+   "at": [
+    "club"
+   ]
+  },
+  {
+   "id": "deck",
+   "n": "Pool deck",
+   "kind": "Drone footage",
+   "p": "media/deck_untitled_s003.jpg",
+   "at": [
+    "club"
+   ],
+   "v": "media/deck_untitled_s003.mp4"
+  },
+  {
+   "id": "play",
+   "n": "Children's playground",
+   "kind": "Actual photo (fact sheet) · no clip in Drive yet",
+   "p": "media/photo-playground.jpg"
+  },
+  {
+   "id": "orchard",
+   "n": "Mango orchard",
+   "kind": "Drone footage",
+   "v": "media/orchard_0524_s002.mp4",
+   "p": "media/orchard_0524_s002.jpg",
+   "at": [
+    "orchard"
+   ]
+  },
+  {
+   "id": "picnic",
+   "n": "Picnic area",
+   "kind": "Drone footage",
+   "v": "media/picnic_0524_s007.mp4",
+   "p": "media/picnic_0524_s007.jpg"
+  },
+  {
+   "id": "court",
+   "n": "Multi-purpose court",
+   "kind": "Drone footage",
+   "v": "media/court_untitled_s001.mp4",
+   "p": "media/court_untitled_s001.jpg"
+  },
+  {
+   "id": "gazebo",
+   "n": "Gazebo",
+   "kind": "Drone footage",
+   "v": "media/club_untitled_s004.mp4",
+   "p": "media/club_untitled_s004.jpg",
+   "at": [
+    "club"
+   ]
+  },
+  {
+   "id": "trellis",
+   "n": "Trellis",
+   "kind": "Drone footage",
+   "v": "media/club_untitled_s004.mp4",
+   "p": "media/club_untitled_s004.jpg",
+   "at": [
+    "club"
+   ]
+  },
+  {
+   "id": "parks",
+   "n": "Pocket parks",
+   "at": [
+    "park1",
+    "park2"
+   ]
+  }
+ ],
+ "spots": {
+  "club": {
+   "x": 90,
+   "y": 57,
+   "label": "Clubhouse & pool"
+  },
+  "orchard": {
+   "x": 37.5,
+   "y": 38,
+   "label": "Mango orchard (Block 35)"
+  },
+  "park1": {
+   "x": 65.1,
+   "y": 71.4,
+   "label": "Pocket park (Block 33)"
+  },
+  "park2": {
+   "x": 70.8,
+   "y": 68.6,
+   "label": "Pocket park (Block 20)"
+  },
+  "shop": {
+   "x": 55,
+   "y": 80,
+   "label": "Area for commercial facilities"
+  }
+ }
+}

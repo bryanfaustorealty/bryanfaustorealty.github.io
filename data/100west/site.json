@@ -1,0 +1,291 @@
+{
+ "agent": {
+  "name": "Bryan Eduard",
+  "title": "Sales Consultant",
+  "phone": "+63 969 061 2999",
+  "phoneE164": "+639690612999",
+  "email": "bryaneduard.mfr@gmail.com",
+  "source": "knowledge > 2.2Minimalist Grey Business Profile Instagram Post With Contact Details copy.png"
+ },
+ "websiteInfo": {
+  "docId": "1Nf0tCZPld9WkXd3n5uSt4y46EIlGC8Bqr0SRIWMH9lA",
+  "messengerPage": "bryanfausto.filinvest",
+  "prcNo": "",
+  "brokerName": "MFR REALTY CORP.",
+  "brokerPrcNo": "0002407",
+  "viber": "",
+  "headerName": "",
+  "headerTitle": ""
+ },
+ "project": {
+  "source": "100West > knowledge > 100 West Brochure.pdf; 100West - License to Sell.txt; vids > photos > 1/2 Bedroom - Axonometric Floor Plan.jpg",
+  "name": "100 West",
+  "location": "Sen. Gil Puyat Ave. cor. Washington St., Makati City",
+  "tower": "Mixed-use tower: commercial center (G–3F), offices (8F–11F), residences (12F–38F)",
+  "unitSizes": {
+   "1BR": "26–34 sqm±",
+   "2BR": "42–57 sqm±"
+  },
+  "legal": "HLURB LS No. 029967 · Completion date: Dec. 2019 · 100 West Makati, Sen. Gil Puyat Ave. cor. Washington St., Makati City · Developed by Filinvest Land, Inc. (Aspire by Filinvest)",
+  "vicinity": [
+   [
+    "Makati Medical Center",
+    "3 mins"
+   ],
+   [
+    "DLSU in RCBC",
+    "3 mins"
+   ],
+   [
+    "Ateneo in Salcedo Village",
+    "4 mins"
+   ],
+   [
+    "Washington Sycip Park",
+    "4 mins"
+   ],
+   [
+    "Greenbelt",
+    "5 mins"
+   ],
+   [
+    "Asian Institute of Management",
+    "5 mins"
+   ],
+   [
+    "Don Bosco Makati",
+    "5 mins"
+   ],
+   [
+    "Makati Sports Club",
+    "5 mins"
+   ],
+   [
+    "SLEX",
+    "5 mins"
+   ],
+   [
+    "Salcedo Park",
+    "6 mins"
+   ],
+   [
+    "Mapúa",
+    "6 mins"
+   ],
+   [
+    "Assumption College",
+    "7 mins"
+   ],
+   [
+    "EDSA",
+    "8 mins"
+   ],
+   [
+    "NAIA",
+    "20 mins"
+   ]
+  ],
+  "access": {
+   "map": "media/100west/vicinity.jpg",
+   "source": "100West > knowledge > Vicinity Map.png",
+   "me": {
+    "x": 18.72,
+    "y": 62.24,
+    "label": "100 West"
+   },
+   "cats": {
+    "mall": "Malls & shopping",
+    "school": "Schools",
+    "transit": "Transit & expressways",
+    "health": "Hospitals",
+    "other": "Parks & recreation"
+   },
+   "places": [
+    {
+     "n": "SM Hypermarket",
+     "d": "0.5 km",
+     "c": "mall",
+     "x": 16.39,
+     "y": 73.37,
+     "top": 1,
+     "label": "Shopping"
+    },
+    {
+     "n": "Cash & Carry",
+     "d": "0.5 km",
+     "c": "mall",
+     "x": 11.39,
+     "y": 70.93
+    },
+    {
+     "n": "Waltermart",
+     "d": "1.2 km",
+     "c": "mall",
+     "x": 55.0,
+     "y": 75.31
+    },
+    {
+     "n": "Greenbelt",
+     "d": "2.3 km",
+     "c": "mall",
+     "x": 59.83,
+     "y": 62.59
+    },
+    {
+     "n": "Glorietta",
+     "d": "2.5 km",
+     "c": "mall",
+     "x": 85.83,
+     "y": 39.64
+    },
+    {
+     "n": "DLSU in RCBC Plaza",
+     "d": "0.85 km",
+     "c": "school",
+     "x": 40.61,
+     "y": 32.68,
+     "top": 2,
+     "label": "University"
+    },
+    {
+     "n": "FEU Makati",
+     "d": "1 km",
+     "c": "school",
+     "x": 31.83,
+     "y": 29.9
+    },
+    {
+     "n": "Centro Escolar",
+     "d": "1.1 km",
+     "c": "school",
+     "x": 25.0,
+     "y": 39.99
+    },
+    {
+     "n": "Don Bosco School",
+     "d": "1.2 km",
+     "c": "school",
+     "x": 62.94,
+     "y": 70.79
+    },
+    {
+     "n": "AIM",
+     "d": "2.2 km",
+     "c": "school",
+     "x": 49.33,
+     "y": 53.2
+    },
+    {
+     "n": "Assumption College",
+     "d": "2.3 km",
+     "c": "school",
+     "x": 79.56,
+     "y": 67.11
+    },
+    {
+     "n": "Colegio de San Agustin",
+     "d": "4.9 km",
+     "c": "school",
+     "x": 84.44,
+     "y": 74.27
+    },
+    {
+     "n": "MRT-3 Magallanes Station",
+     "d": "2.6 km",
+     "c": "transit",
+     "x": 68.44,
+     "y": 90.75,
+     "top": 3,
+     "label": "Train station"
+    },
+    {
+     "n": "MRT-3 Ayala Station",
+     "d": "3.0 km",
+     "c": "transit",
+     "x": 92.56,
+     "y": 39.15
+    },
+    {
+     "n": "Makati Medical Center",
+     "d": "0.35 km",
+     "c": "health",
+     "x": 40.72,
+     "y": 48.68,
+     "top": 4,
+     "label": "Hospital"
+    },
+    {
+     "n": "Makati Sports Club",
+     "d": "0.85 km",
+     "c": "other",
+     "x": 58.61,
+     "y": 30.95,
+     "top": 5,
+     "label": "Sports & recreation"
+    },
+    {
+     "n": "Legazpi Active Park",
+     "d": "1.8 km",
+     "c": "other",
+     "x": 47.22,
+     "y": 39.5
+    },
+    {
+     "n": "Salcedo Park",
+     "d": "2.6 km",
+     "c": "other",
+     "x": 58.89,
+     "y": 15.3
+    },
+    {
+     "n": "SLEX via Skyway Stage 3",
+     "d": "5 mins",
+     "c": "transit"
+    },
+    {
+     "n": "EDSA",
+     "d": "8 mins",
+     "c": "transit"
+    },
+    {
+     "n": "NAIA airport",
+     "d": "20 mins",
+     "c": "transit"
+    }
+   ],
+   "note": "Distances are as printed on the developer's vicinity map; travel times marked “mins” are from the 100 West brochure."
+  }
+ },
+ "amenities": [
+  {
+   "id": "pool",
+   "n": "Infinity & kiddie pools (12th floor)",
+   "kind": "Drone footage",
+   "v": "media/100west/pool_0508_s002.mp4",
+   "p": "media/100west/pool_0508_s002.jpg"
+  },
+  {
+   "id": "roof",
+   "n": "Private rooftop club",
+   "kind": "Drone footage",
+   "v": "media/100west/roof_0508_s001.mp4",
+   "p": "media/100west/roof_0508_s001.jpg"
+  },
+  {
+   "id": "gym",
+   "n": "Fitness center & yoga studio"
+  },
+  {
+   "id": "kids",
+   "n": "Kids' Central & The Greens playground"
+  },
+  {
+   "id": "study",
+   "n": "Study hall & family lounge"
+  },
+  {
+   "id": "mall",
+   "n": "Commercial center (G–3F)"
+  }
+ ]
+}

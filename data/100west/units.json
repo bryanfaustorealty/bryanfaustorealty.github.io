@@ -1,0 +1,278 @@
+{
+ "source": "Drive > Projects > 100West > inventory > document-153.pdf",
+ "sourceFileId": "1y_Gp3iUk_FGRxzls_OKAT7BsLewq7Tey",
+ "priceListAsOf": "2026-12-12",
+ "priceListAsOfText": "December 12, 2026",
+ "reservationFee": 23000,
+ "labels": {
+  "promo": {
+   "cash": "Spot cash (32% off, 30 days)",
+   "def": "Deferred cash, 36 mos (10% off)",
+   "dp": "Bank: 5% down over 15 mos",
+   "bank": "Bank, 20 yrs (est.)"
+  },
+  "regular": {
+   "cash": "Spot cash (8% off, 30 days)",
+   "def": "Deferred cash, 12 mos",
+   "dp": "Bank: 10% down over 12 mos",
+   "bank": "Bank, 20 yrs (est.)"
+  }
+ },
+ "promos": [
+  {
+   "code": "FS-2026-595C7",
+   "name": "Cash",
+   "text": "32% off when paid in cash within 30 days",
+   "start": "2026-06-12",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-595D1",
+   "name": "Deferred Cash",
+   "text": "10% off, deferred cash over 36 months",
+   "start": "2026-06-12",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-59596",
+   "name": "Kaya Sulit Promo",
+   "text": "Bank financing: 5% down over 15 months with 25% off",
+   "start": "2026-06-12",
+   "end": "2027-01-04"
+  }
+ ],
+ "promoNote": "Promos apply to the 1-bedroom units. The 2-bedroom units are on regular terms.",
+ "parking": [
+  {
+   "floor": "6th floor podium",
+   "size": "12.5–13.2 sqm",
+   "from": 1815000
+  },
+  {
+   "floor": "6th floor podium",
+   "size": "25 sqm (two slots)",
+   "from": 2904000
+  },
+  {
+   "floor": "7th floor podium",
+   "size": "13.2 sqm",
+   "from": 1694000
+  },
+  {
+   "floor": "7th floor podium",
+   "size": "25 sqm (two slots)",
+   "from": 2710400
+  }
+ ],
+ "parkingCount": 21,
+ "units": [
+  {
+   "u": "1404",
+   "floor": 14,
+   "type": "1BR",
+   "area": 32.85,
+   "tcp": 7809500,
+   "res": 23000,
+   "cash": 7057600,
+   "def": 268169.24,
+   "dp": 24498.33,
+   "bank": 55314.25,
+   "bank30": 46893.28,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "1406",
+   "floor": 14,
+   "type": "1BR",
+   "area": 32.79,
+   "tcp": 7795400,
+   "res": 23000,
+   "cash": 7044800,
+   "def": 267684.44,
+   "dp": 24451.33,
+   "bank": 55214.38,
+   "bank30": 46808.62,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "1435",
+   "floor": 14,
+   "type": "1BR",
+   "area": 37.13,
+   "tcp": 8794200,
+   "res": 23000,
+   "cash": 7950400,
+   "def": 302064.75,
+   "dp": 27780.67,
+   "bank": 62288.83,
+   "bank30": 52806.06,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "1512",
+   "floor": 15,
+   "type": "2BR",
+   "area": 47.86,
+   "tcp": 13360000,
+   "res": 50000,
+   "cash": 11834900,
+   "def": 1072366.67,
+   "dp": 107166.67,
+   "bank": null,
+   "bank30": null,
+   "terms": "regular",
+   "tags": [
+    "2br"
+   ]
+  },
+  {
+   "u": "1612",
+   "floor": 16,
+   "type": "2BR",
+   "area": 47.86,
+   "tcp": 13378200,
+   "res": 50000,
+   "cash": 11851000,
+   "def": 1073825.0,
+   "dp": 107318.33,
+   "bank": null,
+   "bank30": null,
+   "terms": "regular",
+   "tags": [
+    "2br"
+   ]
+  },
+  {
+   "u": "1620",
+   "floor": 16,
+   "type": "1BR",
+   "area": 31.74,
+   "tcp": 7147000,
+   "res": 23000,
+   "cash": 6457000,
+   "def": 245363.78,
+   "dp": 22290.0,
+   "bank": 50621.8,
+   "bank30": 42915.2,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "1822",
+   "floor": 18,
+   "type": "1BR",
+   "area": 46.4,
+   "tcp": 9426000,
+   "res": 43000,
+   "cash": 8503200,
+   "def": 323240.84,
+   "dp": 28553.33,
+   "bank": 66763.83,
+   "bank30": 56599.79,
+   "terms": "promo",
+   "tags": [
+    "parking"
+   ],
+   "parking": "Includes podium parking slot P068 (₱1,500,000)"
+  },
+  {
+   "u": "1924",
+   "floor": 19,
+   "type": "1BR",
+   "area": 29.79,
+   "tcp": 6677000,
+   "res": 23000,
+   "cash": 6030800,
+   "def": 229184.82,
+   "dp": 20723.33,
+   "bank": 47292.82,
+   "bank30": 40093.02,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "2223",
+   "floor": 22,
+   "type": "1BR",
+   "area": 29.59,
+   "tcp": 6685300,
+   "res": 23000,
+   "cash": 6038300,
+   "def": 229471.68,
+   "dp": 20751.0,
+   "bank": 47351.61,
+   "bank30": 40142.86,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "2235",
+   "floor": 22,
+   "type": "1BR",
+   "area": 37.13,
+   "tcp": 8287000,
+   "res": 23000,
+   "cash": 7490600,
+   "def": 284606.36,
+   "dp": 26090.0,
+   "bank": 58696.36,
+   "bank30": 49760.5,
+   "terms": "promo",
+   "tags": []
+  },
+  {
+   "u": "3406",
+   "floor": 34,
+   "type": "1BR",
+   "area": 32.79,
+   "tcp": 7464200,
+   "res": 23000,
+   "cash": 6744500,
+   "def": 256281.72,
+   "dp": 23347.33,
+   "bank": 52868.51,
+   "bank30": 44819.88,
+   "terms": "promo",
+   "tags": [
+    "high"
+   ]
+  },
+  {
+   "u": "3714",
+   "floor": 37,
+   "type": "1BR",
+   "area": 32.46,
+   "tcp": 8300300,
+   "res": 23000,
+   "cash": 7502600,
+   "def": 285065.36,
+   "dp": 26134.33,
+   "bank": 58790.56,
+   "bank30": 49840.36,
+   "terms": "promo",
+   "tags": [
+    "high"
+   ]
+  },
+  {
+   "u": "3735",
+   "floor": 37,
+   "type": "1BR",
+   "area": 37.13,
+   "tcp": 9458800,
+   "res": 23000,
+   "cash": 8553000,
+   "def": 324944.79,
+   "dp": 29996.0,
+   "bank": 66996.15,
+   "bank30": 56796.74,
+   "terms": "promo",
+   "tags": [
+    "high"
+   ]
+  }
+ ]
+}

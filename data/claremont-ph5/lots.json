@@ -1,0 +1,699 @@
+{
+ "source": "Drive > Projects > claremont > ph5 > inventory > document-152.pdf",
+ "sourceFileId": "1MER_ByxmeGSphbJ9pYylXEky7mZAjqWw",
+ "priceListAsOf": "2026-12-12",
+ "priceListAsOfText": "December 12, 2026",
+ "reservationFee": 20000,
+ "labels": {
+  "cash": "Spot cash (30% off, 30 days)",
+  "def": "Deferred cash, 36 mos (5% off)",
+  "dp": "Bank: 5% down over 24 mos",
+  "bank": "Bank, 20 yrs (est.)"
+ },
+ "promos": [
+  {
+   "code": "FS-2026-IH735",
+   "name": "InstaHomes Cash",
+   "text": "35% off when paid in cash within 7 days, with early move-in",
+   "start": "2026-10-15",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-IHC30",
+   "name": "InstaHomes Cash",
+   "text": "30% off when paid in cash within 30 days, with early move-in",
+   "start": "2026-10-15",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-IHD5D",
+   "name": "InstaHomes Deferred Cash",
+   "text": "5% off, deferred cash over 36 months, with early move-in",
+   "start": "2026-10-15",
+   "end": "2027-01-04"
+  },
+  {
+   "code": "FS-2026-25T05",
+   "name": "Regional Promo",
+   "text": "Bank financing: 5% spot down, 5% over 24 months, with 5% off",
+   "start": "2026-10-15",
+   "end": "2027-01-04"
+  }
+ ],
+ "lots": [
+  {
+   "b": 1,
+   "l": 3,
+   "area": 120,
+   "tcp": 3733500,
+   "cash": 2685500,
+   "dp": 7778.13,
+   "bank": 25052.37,
+   "bank30": 21238.43,
+   "x": 49.83,
+   "y": 68.71,
+   "tags": [
+    "quiet"
+   ],
+   "def": 102986.01,
+   "xp": {
+    "cash": 2492300,
+    "save": 193200,
+    "btcp": 2996200,
+    "spot": 279620,
+    "dp": 12484.17,
+    "b15": 23199.45,
+    "b20": 3196000,
+    "b15d": 3395700,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 1,
+   "l": 14,
+   "area": 132,
+   "tcp": 4178300,
+   "cash": 3007900,
+   "dp": 8704.79,
+   "bank": 28037.05,
+   "bank30": 23768.73,
+   "x": 43.33,
+   "y": 81.26,
+   "tags": [
+    "edge"
+   ],
+   "def": 115323.9,
+   "xp": {
+    "cash": 2791600,
+    "save": 216300,
+    "btcp": 3353200,
+    "spot": 315320,
+    "dp": 13971.67,
+    "b15": 25963.69,
+    "b20": 3576700,
+    "b15d": 3738500,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 1,
+   "l": 18,
+   "area": 120,
+   "tcp": 3798500,
+   "cash": 2732600,
+   "dp": 7913.54,
+   "bank": 25488.53,
+   "bank30": 21608.19,
+   "x": 35.5,
+   "y": 81.26,
+   "tags": [
+    "edge"
+   ],
+   "def": 104787.49,
+   "xp": {
+    "cash": 2536000,
+    "save": 196600,
+    "btcp": 3048300,
+    "spot": 284830,
+    "dp": 12701.25,
+    "b15": 23602.86,
+    "b20": 3251600,
+    "b15d": 3454800,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 2,
+   "l": 3,
+   "area": 132,
+   "tcp": 4106900,
+   "cash": 2956100,
+   "dp": 8556.04,
+   "bank": 27557.95,
+   "bank30": 23362.56,
+   "x": 41.22,
+   "y": 71.7,
+   "tags": [
+    "quiet"
+   ],
+   "def": 113341.69,
+   "xp": {
+    "cash": 2743500,
+    "save": 212600,
+    "btcp": 3295900,
+    "spot": 309590,
+    "dp": 13732.92,
+    "b15": 25520.01,
+    "b20": 3515600,
+    "b15d": 3674600,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 2,
+   "l": 5,
+   "area": 132,
+   "tcp": 4106900,
+   "cash": 2956100,
+   "dp": 8556.04,
+   "bank": 27557.95,
+   "bank30": 23362.56,
+   "x": 39.16,
+   "y": 71.7,
+   "tags": [
+    "quiet"
+   ],
+   "def": 113341.69,
+   "xp": {
+    "cash": 2743500,
+    "save": 212600,
+    "btcp": 3295900,
+    "spot": 309590,
+    "dp": 13732.92,
+    "b15": 25520.01,
+    "b20": 3515600,
+    "b15d": 3674600,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 3,
+   "l": 14,
+   "area": 132,
+   "tcp": 3630200,
+   "cash": 2567900,
+   "dp": 7562.92,
+   "bank": 24359.21,
+   "bank30": 20650.8,
+   "x": 31.41,
+   "y": 65.97,
+   "tags": [
+    "quiet"
+   ],
+   "def": 100177.64,
+   "xp": {
+    "cash": 2383100,
+    "save": 184800,
+    "btcp": 2866000,
+    "spot": 266600,
+    "dp": 11941.67,
+    "b15": 22191.32,
+    "b20": 3057000,
+    "b15d": 3248100,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 3,
+   "l": 16,
+   "area": 132,
+   "tcp": 3630200,
+   "cash": 2567900,
+   "dp": 7562.92,
+   "bank": 24359.21,
+   "bank30": 20650.8,
+   "x": 29.26,
+   "y": 65.97,
+   "tags": [
+    "quiet"
+   ],
+   "def": 100177.64,
+   "xp": {
+    "cash": 2383100,
+    "save": 184800,
+    "btcp": 2866000,
+    "spot": 266600,
+    "dp": 11941.67,
+    "b15": 22191.32,
+    "b20": 3057000,
+    "b15d": 3248100,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 4,
+   "l": 6,
+   "area": 120,
+   "tcp": 4123100,
+   "cash": 2967900,
+   "dp": 8589.79,
+   "bank": 27666.65,
+   "bank30": 23454.72,
+   "x": 46.04,
+   "y": 53.09,
+   "tags": [],
+   "def": 113792.07,
+   "xp": {
+    "cash": 2754400,
+    "save": 213500,
+    "btcp": 3308900,
+    "spot": 310890,
+    "dp": 13787.08,
+    "b15": 25620.67,
+    "b20": 3529500,
+    "b15d": 3689100,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 5,
+   "l": 9,
+   "area": 110,
+   "tcp": 3388200,
+   "cash": 2395400,
+   "dp": 7058.75,
+   "bank": 22735.36,
+   "bank30": 19274.15,
+   "x": 22.72,
+   "y": 55.26,
+   "tags": [
+    "edge"
+   ],
+   "def": 93459.35,
+   "xp": {
+    "cash": 2222900,
+    "save": 172500,
+    "btcp": 2674900,
+    "spot": 247490,
+    "dp": 11145.42,
+    "b15": 20711.64,
+    "b20": 2853200,
+    "b15d": 3031600,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 5,
+   "l": 16,
+   "area": 110,
+   "tcp": 3388200,
+   "cash": 2395400,
+   "dp": 7058.75,
+   "bank": 22735.36,
+   "bank30": 19274.15,
+   "x": 22.72,
+   "y": 35.37,
+   "tags": [
+    "edge"
+   ],
+   "def": 93459.35,
+   "xp": {
+    "cash": 2222900,
+    "save": 172500,
+    "btcp": 2674900,
+    "spot": 247490,
+    "dp": 11145.42,
+    "b15": 20711.64,
+    "b20": 2853200,
+    "b15d": 3031600,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 5,
+   "l": 18,
+   "area": 110,
+   "tcp": 3388200,
+   "cash": 2395400,
+   "dp": 7058.75,
+   "bank": 22735.36,
+   "bank30": 19274.15,
+   "x": 22.72,
+   "y": 29.7,
+   "tags": [
+    "edge"
+   ],
+   "def": 93459.35,
+   "xp": {
+    "cash": 2222900,
+    "save": 172500,
+    "btcp": 2674900,
+    "spot": 247490,
+    "dp": 11145.42,
+    "b15": 20711.64,
+    "b20": 2853200,
+    "b15d": 3031600,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 6,
+   "l": 3,
+   "area": 132,
+   "tcp": 3928300,
+   "cash": 2826700,
+   "dp": 8183.96,
+   "bank": 26359.51,
+   "bank30": 22346.57,
+   "x": 29.26,
+   "y": 43.66,
+   "tags": [
+    "quiet"
+   ],
+   "def": 108390.47,
+   "xp": {
+    "cash": 2623400,
+    "save": 203300,
+    "btcp": 3152600,
+    "spot": 295260,
+    "dp": 13135.83,
+    "b15": 24410.45,
+    "b20": 3362700,
+    "b15d": 3572900,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 6,
+   "l": 9,
+   "area": 132,
+   "tcp": 3928300,
+   "cash": 2826700,
+   "dp": 8183.96,
+   "bank": 26359.51,
+   "bank30": 22346.57,
+   "x": 29.26,
+   "y": 34.42,
+   "tags": [
+    "quiet"
+   ],
+   "def": 108390.47,
+   "xp": {
+    "cash": 2623400,
+    "save": 203300,
+    "btcp": 3152600,
+    "spot": 295260,
+    "dp": 13135.83,
+    "b15": 24410.45,
+    "b20": 3362700,
+    "b15d": 3572900,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 7,
+   "l": 8,
+   "area": 132,
+   "tcp": 3630200,
+   "cash": 2567900,
+   "dp": 7562.92,
+   "bank": 24359.21,
+   "bank30": 20650.8,
+   "x": 33.05,
+   "y": 37.6,
+   "tags": [
+    "quiet"
+   ],
+   "def": 100177.64,
+   "xp": {
+    "cash": 2383100,
+    "save": 184800,
+    "btcp": 2866000,
+    "spot": 266600,
+    "dp": 11941.67,
+    "b15": 22191.32,
+    "b20": 3057000,
+    "b15d": 3248100,
+    "tlpSource": "Total Lot List Price"
+   }
+  },
+  {
+   "b": 13,
+   "l": 7,
+   "area": 132,
+   "tcp": 3928300,
+   "cash": 2826700,
+   "dp": 8183.96,
+   "bank": 26359.51,
+   "bank30": 22346.57,
+   "x": 71.34,
+   "y": 37.48,
+   "tags": [
+    "quiet"
+   ],
+   "def": 108390.47,
+   "xp": {
+    "cash": 2623400,
+    "save": 203300,
+    "btcp": 3152600,
+    "spot": 295260,
+    "dp": 13135.83,
+    "b15": 24410.45,
+    "b20": 3362700,
+    "b15d": 3572900,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 14,
+   "l": 11,
+   "area": 132,
+   "tcp": 3999700,
+   "cash": 2878500,
+   "dp": 8332.71,
+   "bank": 26838.62,
+   "bank30": 22752.74,
+   "x": 77.45,
+   "y": 31.23,
+   "tags": [
+    "quiet"
+   ],
+   "def": 110369.81,
+   "xp": {
+    "cash": 2671400,
+    "save": 207100,
+    "btcp": 3209900,
+    "spot": 300990,
+    "dp": 13374.58,
+    "b15": 24854.12,
+    "b20": 3423900,
+    "b15d": 3637900,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 15,
+   "l": 14,
+   "area": 120,
+   "tcp": 3798500,
+   "cash": 2732600,
+   "dp": 7913.54,
+   "bank": 25488.53,
+   "bank30": 21608.19,
+   "x": 65.96,
+   "y": 53.09,
+   "tags": [],
+   "def": 104787.49,
+   "xp": {
+    "cash": 2536000,
+    "save": 196600,
+    "btcp": 3048300,
+    "spot": 284830,
+    "dp": 12701.25,
+    "b15": 23602.86,
+    "b20": 3251600,
+    "b15d": 3454800,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 17,
+   "l": 2,
+   "area": 141,
+   "tcp": 4272500,
+   "cash": 3076100,
+   "dp": 8901.04,
+   "bank": 28669.15,
+   "bank30": 24304.59,
+   "x": 77.45,
+   "y": 75.21,
+   "tags": [
+    "big",
+    "corner"
+   ],
+   "def": 117934.34,
+   "xp": {
+    "cash": 2854900,
+    "save": 221200,
+    "btcp": 3428700,
+    "spot": 322870,
+    "dp": 14286.25,
+    "b15": 26548.28,
+    "b20": 3657300,
+    "b15d": 3822700,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 17,
+   "l": 12,
+   "area": 120,
+   "tcp": 3366200,
+   "cash": 2379700,
+   "dp": 7012.92,
+   "bank": 22587.73,
+   "bank30": 19149.0,
+   "x": 67.34,
+   "y": 75.21,
+   "tags": [
+    "quiet"
+   ],
+   "def": 92848.33,
+   "xp": {
+    "cash": 2208300,
+    "save": 171400,
+    "btcp": 2657500,
+    "spot": 245750,
+    "dp": 11072.92,
+    "b15": 20576.91,
+    "b20": 2834700,
+    "b15d": 3011900,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 17,
+   "l": 17,
+   "area": 141,
+   "tcp": 4768400,
+   "cash": 3435500,
+   "dp": 9934.17,
+   "bank": 31996.72,
+   "bank30": 27125.58,
+   "x": 61.1,
+   "y": 71.7,
+   "tags": [
+    "big",
+    "corner"
+   ],
+   "def": 131689.32,
+   "xp": {
+    "cash": 3188600,
+    "save": 246900,
+    "btcp": 3764500,
+    "spot": 356450,
+    "dp": 15685.42,
+    "b15": 29148.36,
+    "b20": 4015500,
+    "b15d": 4266400,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 18,
+   "l": 1,
+   "area": 120,
+   "tcp": 3630200,
+   "cash": 2567900,
+   "dp": 7562.92,
+   "bank": 24359.21,
+   "bank30": 20650.8,
+   "x": 54.43,
+   "y": 74.57,
+   "tags": [],
+   "def": 100177.64,
+   "xp": {
+    "cash": 2383100,
+    "save": 184800,
+    "btcp": 2866000,
+    "spot": 266600,
+    "dp": 11941.67,
+    "b15": 22191.32,
+    "b20": 3057000,
+    "b15d": 3248100,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 18,
+   "l": 8,
+   "area": 120,
+   "tcp": 3036200,
+   "cash": 2144400,
+   "dp": 6325.42,
+   "bank": 20373.38,
+   "bank30": 17271.76,
+   "x": 56.8,
+   "y": 68.51,
+   "tags": [],
+   "def": 83691.73,
+   "xp": {
+    "cash": 1989800,
+    "save": 154600,
+    "btcp": 2397000,
+    "spot": 219700,
+    "dp": 9987.5,
+    "b15": 18559.87,
+    "b20": 2556800,
+    "b15d": 2716600,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 18,
+   "l": 18,
+   "area": 132,
+   "tcp": 4178300,
+   "cash": 3007900,
+   "dp": 8704.79,
+   "bank": 28037.05,
+   "bank30": 23768.73,
+   "x": 68.93,
+   "y": 81.26,
+   "tags": [
+    "edge"
+   ],
+   "def": 115323.9,
+   "xp": {
+    "cash": 2791600,
+    "save": 216300,
+    "btcp": 3353200,
+    "spot": 315320,
+    "dp": 13971.67,
+    "b15": 25963.69,
+    "b20": 3576700,
+    "b15d": 3738500,
+    "tlpSource": "TLP"
+   }
+  },
+  {
+   "b": 18,
+   "l": 22,
+   "area": 132,
+   "tcp": 4178300,
+   "cash": 3007900,
+   "dp": 8704.79,
+   "bank": 28037.05,
+   "bank30": 23768.73,
+   "x": 77.24,
+   "y": 81.26,
+   "tags": [
+    "edge"
+   ],
+   "def": 115323.9,
+   "xp": {
+    "cash": 2791600,
+    "save": 216300,
+    "btcp": 3353200,
+    "spot": 315320,
+    "dp": 13971.67,
+    "b15": 25963.69,
+    "b20": 3576700,
+    "b15d": 3738500,
+    "tlpSource": "Total Lot List Price"
+   }
+  }
+ ],
+ "exclusive": {
+  "name": "Exclusive bank promo",
+  "until": "2026-12-31",
+  "untilText": "Dec 31, 2026",
+  "cashLabel": "Cash in 7 days (35% off)",
+  "bankLabel": "Bank (25% off)",
+  "text": "Exclusive until Dec 31, 2026: 25% off with bank financing (10% within 30 days, 2.5% over 6 months, 87.5% bank). Also 20% off (5% + 5% over 6 months, 90% bank) or 15% off (10% over 6 months, 90% bank). Cash in 7 days: 35% off.",
+  "method": "TLP less discount, plus misc fees (7% if net TLP under ₱3M, else 5%), plus 12% VAT (plus 4% bank charges for bank financing), rounded to the nearest ₱100; cash shown net of the reservation fee. Bank estimate: 87.5% balance at 6.75% over 15 years.",
+  "source": "Drive > Projects > claremont > ph5 > inventory > promo computation.xlsx (sheet \"Sample Computation Nov Cycle\"; TLP from \"OFS Inventory as of 11.24.2026\", column TLP or Total Lot List Price)",
+  "sourceFileId": "1KhDdxXTAULa3huS3nlBcbmQOgXIS6Ytu",
+  "extendedBy": "Bryan in chat, 2026-12-13: show until Dec 31, 2026"
+ }
+}

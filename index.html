@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hampton Orchards Phase 2</title>
+<meta name="claude:search" content="A property listing website for Hampton Orchards Phase 2, a lot-only subdivision in Bacolor, Pampanga. Visitors browse available lots with prices and payment terms, filter by what matters to them, see each lot on the site development plan, watch drone clips of the amenities and contact the sales consultant. Clean real estate landing page with navy and teal colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0B1220);--card:light-dark(#FFFFFF,#111A2B);--ink:light-dark(#1F2937,#E5E7EB);--mute:light-dark(#4B5563,#A3AEC2);--line:light-dark(#E5E7EB,#24314A);--navy:light-dark(#1E3A5F,#9CC2EE);--teal:#0F766E;--tealSoft:light-dark(#CCFBF1,#123D3A);--tealInk:light-dark(#134E4A,#99F6E4);--red:#DC2626;--soft:light-dark(#F1F5F9,#18233A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px}
+a{color:var(--navy)}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+button{font:inherit}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.motion{display:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{color:var(--navy);font-size:20px;font-weight:700}.brand span{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a{text-decoration:none}
+.cta{background:var(--teal);color:#fff!important;padding:12px 18px;border-radius:8px;font-weight:600}
+@media(max-width:700px){.navx{display:none}}
+</style>
+<header><div class="wrap">
+  <div class="brand"><b id="agentName">Bryan Eduard</b><span id="agentTitle">Sales Consultant</span></div>
+  <nav><a class="navx" href="#lots">Available Lots</a><a class="navx" href="#near">Location</a><a class="navx" href="#amenities">Amenities</a><a class="navx" href="#plan">Site Plan</a><a class="cta" href="#contact">Inquire</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;height:520px;overflow:hidden;background:#1E3A5F}
+.hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px 0 40px;background:linear-gradient(transparent,rgba(15,23,42,.85));color:#fff}
+.hero .cap .wrap{display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;background:var(--teal);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.hero h1{font-size:52px}.hero p{margin:0;font-size:18px;color:#E2E8F0}
+@media(max-width:700px){.hero{height:82svh;min-height:540px}.hero h1{font-size:38px}}
+</style>
+<section class="hero" aria-label="Hampton Orchards drone view">
+  <picture><source media="(max-width:700px)" srcset="media/hero_0524_s001.jpg"><img src="media/hero-wide.jpg" alt="Drone view of the mango orchard park at Hampton Orchards"></picture>
+  <video id="heroVid" class="motion" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="media/hero-wide.jpg"></video>
+  <div class="cap"><div class="wrap">
+    <span class="pill">Lot Only · Residential</span>
+    <h1>Hampton Orchards</h1>
+    <p id="heroSub">Phase 2 · Bacolor, Pampanga · A lot-only community by Aspire by Filinvest</p>
+  </div></div>
+</section>
+
+<style>
+.strip{background:var(--card);border-bottom:1px solid var(--line)}
+.strip .wrap{padding-block:20px;display:flex;flex-direction:column;gap:20px}
+.logos{display:flex;align-items:center;gap:20px}.logos img{display:block;width:auto}.logos .sep{width:1px;height:44px;background:var(--line)}
+.logos small{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.facts small{display:block;font-size:13px;color:var(--mute)}.facts strong{font-size:20px;color:var(--navy)}
+.promo{background:light-dark(#ECFDF5,#0F2A27);border:1px solid light-dark(#A7F3D0,#1F5A52);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;color:var(--tealInk)}
+.cd{display:flex;gap:6px}.cd span{min-width:54px;background:var(--teal);color:#fff;border-radius:8px;padding:6px 8px;text-align:center;line-height:1.1;font-size:11px}.cd b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.promo ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts strong{font-size:17px}}
+</style>
+<section class="strip"><div class="wrap">
+  <div class="logos"><img src="media/logo-green.png" alt="Hampton Orchards, Pampanga" style="height:52px;background:#fff;border-radius:4px"><span class="sep" aria-hidden="true"></span><div><small>Developed by</small><img src="media/logo-filinvest.png" alt="Filinvest" style="height:28px;border-radius:4px"></div></div>
+  <div class="facts" id="facts"></div>
+  <div class="promo" id="promo"></div>
+</div></section>
+
+<style>
+#lots{padding-block:48px;display:flex;flex-direction:column;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.head h2{font-size:30px}.head p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sort .chip[aria-pressed=true]{background:#1E3A5F;border-color:#1E3A5F}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.note{font-size:14px;color:var(--tealInk)}
+@media(max-width:700px){.persona{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.persona .chip{flex:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.lot{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:24px}
+.lot.sel{box-shadow:0 0 0 3px var(--red)}
+.thumb{position:relative;height:190px;overflow:hidden;background:var(--soft)}
+.thumb img{position:absolute;width:400%;max-width:none;left:50%;top:50%}
+.ring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:4px solid var(--red);border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.tag0{position:absolute;top:12px;left:12px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.lot .in{padding:16px;display:flex;flex-direction:column;gap:6px}
+.lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lt b{font-size:18px}.lt span{font-size:14px;color:var(--mute);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12px;font-weight:500;color:var(--tealInk);background:var(--tealSoft);padding:4px 10px;border-radius:999px}
+.why{font-size:13px;background:light-dark(#EFF6FF,#132542);color:var(--navy);border-radius:8px;padding:8px 10px}
+.tcp{font-size:22px;font-weight:700;color:var(--navy)}
+.xp{margin-top:6px;border:1px solid light-dark(#FCD34D,#7C5A12);background:light-dark(#FFFBEB,#2A2110);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.xh{font-size:12px;font-weight:700;color:#B45309;text-transform:uppercase;letter-spacing:.04em}
+.xr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.xr b{font-size:20px;color:var(--navy)}.xr s{color:var(--mute);font-size:13px}
+.xs{font-size:13px;font-weight:700;color:var(--tealInk)}.xb{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute);border-top:1px dashed light-dark(#FCD34D,#7C5A12);padding-top:6px}.xb span:first-child{font-weight:600;color:var(--ink)}
+.rows{display:flex;flex-direction:column;gap:4px;font-size:13px;border-top:1px solid var(--line);padding-top:8px}.rows div{display:flex;justify-content:space-between;gap:8px}.rows span{color:var(--mute)}
+.btn{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--teal);color:var(--teal);background:transparent}
+.btn.solid{background:var(--teal);color:#fff}.btn.plain{border:0;background:var(--soft);color:var(--navy)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+.acts .btn{font-size:13px}
+.more{align-self:center;min-height:48px;padding:0 28px;border-radius:8px;border:1px solid #1E3A5F;background:var(--card);color:var(--navy);font-weight:600;cursor:pointer}
+</style>
+<section id="lots" class="wrap" aria-labelledby="lotsH">
+  <div class="head">
+    <div><h2 id="lotsH">Choose your lot</h2><p>The red ring marks each lot on the official site development plan.</p></div>
+    <div class="chips sort" id="sort"><span style="color:var(--mute)">Sort by</span></div>
+  </div>
+  <div class="box">
+    <div style="font-weight:600;font-size:15px">What matters most to you?</div>
+    <div class="chips persona" id="persona"></div>
+    <div class="note" id="pnote" hidden></div>
+  </div>
+  <div class="grid" id="grid"><p style="color:var(--mute)">Loading available lots…</p></div>
+  <button class="more" id="more" hidden></button>
+</section>
+
+<style>
+#near{padding-block:48px;display:flex;flex-direction:column;gap:16px}
+#near .lead{margin:4px 0 0;font-size:15px;color:var(--mute);max-width:60ch}
+.top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.top5 li{display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.top5 li.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.top5 button{width:100%;flex:1;text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.top5 .xtra{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;border-top:1px dashed var(--line);font-size:13px;font-weight:700;color:#B45309;padding:10px 12px}
+.top5 .xtra i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#7C3AED;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.top5 .xtra small{width:100%;font-size:12px;font-weight:600}.top5 .xtra.on{background:light-dark(#FEF3C7,#3A2A0B)}
+.top5 .rk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--tealInk)}
+.top5 .rk b{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.top5 .nm{font-weight:700;font-size:15px;line-height:1.25}.top5 .km{font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.nearwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.vmap{position:relative;border:1px solid var(--line);border-radius:16px;background:#fff}
+.vmap>img{display:block;width:100%;height:auto;border-radius:15px}
+.vclip{z-index:5}
+.vp{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vp span{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);background:var(--c,#64748B);transition:transform .15s}
+.vp.t span,.vp.hv span{width:26px;height:26px;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.vp.dim{opacity:.25}.vp[aria-pressed=true] span{transform:scale(1.35);box-shadow:0 0 0 5px rgba(13,148,136,.35)}
+.vme{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:#1E3A5F;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+.vtip{position:absolute;transform:translate(-50%,calc(-100% - 20px));pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.vtip b{display:block}
+.vclip{white-space:normal;width:168px;padding:6px}.vclip video{display:block;width:156px;height:208px;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#0F172A}
+@media(max-width:700px){.vclip{width:128px}.vclip video{width:116px;height:155px}}
+.side{display:flex;flex-direction:column;gap:12px}
+.vlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.vlist button{width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;text-align:left;cursor:pointer}
+.vlist button[aria-pressed=true]{background:var(--tealSoft)}
+.vlist i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c,#64748B)}
+.vlist span{flex:1}.vlist em{font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vnote{margin:0;font-size:12px;color:var(--mute)}
+@media(min-width:901px){.vlist{max-height:470px;overflow-y:auto}}
+@media(max-width:900px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;padding-bottom:4px}.nearwrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="near" class="wrap" aria-labelledby="nearH">
+  <div><h2 id="nearH" style="font-size:30px">Location &amp; accessibility</h2><p class="lead" id="nearLead"></p></div>
+  <ol class="top5" id="top5"></ol>
+  <div class="nearwrap">
+    <div class="vmap" id="vmap"></div>
+    <div class="side">
+      <div class="chips" id="vcats" role="group" aria-label="Filter places"></div>
+      <ul class="vlist" id="vlist"></ul>
+      <p class="vnote" id="vnote"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#amenities{background:#0F172A;color:#fff}
+#amenities .wrap{padding-block:64px;display:flex;flex-direction:column;gap:20px}
+#amenities h2{font-size:32px}#amenities p{margin:6px 0 0;color:#CBD5E1}
+.stage{position:relative;height:540px;border-radius:16px;overflow:hidden;background:#1E293B}
+.stage .bgb{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.7)}
+.stage .fg,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage .fg.cover{object-fit:cover}
+.soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:rgba(15,23,42,.6)}
+.scap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(15,23,42,.85));display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.scap b{font-size:22px;display:block}.scap small{font-size:13px;color:#CBD5E1}
+.ghost{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(15,23,42,.5);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.amen{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.amen button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:15px;text-align:left;cursor:pointer}
+.amen button[aria-pressed=true]{background:var(--teal);border-color:#5EEAD4}
+.amen i{font-style:normal;flex:none;font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.15);color:#CBD5E1}
+.amen i.v{background:#5EEAD4;color:#0F172A}.amen i.p{background:#E2E8F0;color:#0F172A}
+@media(max-width:700px){.stage{height:70svh;min-height:440px}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="amenities" aria-labelledby="amH"><div class="wrap">
+  <div><h2 id="amH">Amenities</h2><p>Tap an amenity to see it. Clips are drone footage shot at the property.</p></div>
+  <div class="stage" id="stage"></div>
+  <ul class="amen" id="amen"></ul>
+</div></section>
+
+<style>
+#plan{padding-block:48px;display:flex;flex-direction:column;gap:16px}
+.planbox{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+.planwrap{position:relative;width:100%}.planwrap>img{width:100%;height:auto;display:block}
+.mk{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mk span{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mk[aria-pressed=true] span{width:26px;height:26px;box-shadow:0 0 0 4px rgba(220,38,38,.35)}
+.mk.dim{opacity:.35}
+.am{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:var(--teal);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.selbox{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.vic{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px;margin:0;padding:0;list-style:none;font-size:14px}
+.vic li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.vic span{color:var(--mute);white-space:nowrap}
+@media(max-width:700px){.planwrap{width:900px}}
+</style>
+<section id="plan" class="wrap" aria-labelledby="planH">
+  <div class="head"><div><h2 id="planH">Site development plan</h2><p>Tap a red dot to see an available lot. On a phone, swipe sideways to explore.</p></div><a href="media/site-plan.jpg" target="_blank" rel="noopener" style="font-size:14px;font-weight:600">Open full size</a></div>
+  <div class="planbox" id="planbox"><div class="planwrap" id="planwrap"><img src="media/site-plan.jpg" alt="Hampton Orchards Phase 2 site development plan and vicinity map"></div></div>
+  <div id="selbox"></div>
+</section>
+
+<style>
+#contact{background:#1E3A5F;color:#E2E8F0}
+#contact .wrap{padding-block:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px 40px;align-items:start}
+#contact h2{color:#fff;font-size:34px}
+.csub{margin:10px 0 20px;color:#CBD5E1}
+.book{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:#fff;color:#1E3A5F!important;font-weight:700;text-decoration:none;max-width:420px}
+.panel{margin-top:20px;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden}
+.who{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.who img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}.who b{display:block;color:#fff;font-size:17px}.who span{font-size:13px;color:#CBD5E1}
+.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.row:last-child{border-bottom:0}.row:hover{background:rgba(255,255,255,.06)}
+.row i{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}
+.row div{flex:1;min-width:0;line-height:1.25}.row small{display:block;font-size:12px;color:#CBD5E1}.row strong{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.row .chev{flex:none;opacity:.6}
+.talk{width:100%;border-radius:14px;display:block}
+.legal{margin:0;font-size:12px;line-height:1.6;color:#CBD5E1;grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+.ph{background:rgba(245,158,11,.25);color:#FDE68A;padding:0 4px;border-radius:4px}
+.phonebar{display:none}
+@media(max-width:800px){#contact .wrap{grid-template-columns:minmax(0,1fr);padding-block:40px}#contact h2{font-size:28px}.book,.panel{max-width:none}.talk{max-width:340px;justify-self:center}.phonebar.hide{display:none!important}
+.phonebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;gap:10px}.phonebar .btn{flex:1}
+body{padding-bottom:70px}}
+</style>
+<section id="contact" aria-labelledby="cH"><div class="wrap">
+  <div>
+    <h2 id="cH">Want to see the lots in person?</h2>
+    <p class="csub">Pick a day and I'll walk you through the available lots.</p>
+    <a class="book" id="book" href="#contact">Book a site visit</a>
+    <div class="panel" id="panel"></div>
+  </div>
+  <img class="talk" src="media/talk-to-us.jpg" alt="Talk to us: Bryan Eduard, Sales Consultant, at the Hampton Orchards entrance gate">
+  <p class="xlink" style="grid-column:1/-1;margin:0;font-size:15px;line-height:1.8">Also available: <a href="claremont-phase-4.html" style="color:#fff;font-weight:600">Claremont Phase 4 →</a> · <a href="claremont-phase-5.html" style="color:#fff;font-weight:600">Claremont Phase 5 →</a> · <a href="100west.html" style="color:#fff;font-weight:600">100 West Makati →</a></p>
+  <p class="legal" id="legal"></p>
+</div></section>
+<div class="phonebar" id="phonebar"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const peso=v=>{v=Number(v);const d=v%1?2:0;return '₱'+v.toLocaleString('en-PH',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const TAG={edge:'Perimeter lot',quiet:'Inner street',big:'Large lot',corner:'End of block',orchard:'Near the mango orchard',park:'Near a pocket park',shop:'Near commercial area'};
+const ph=t=>`<span class="ph">[${esc(t)}]</span>`;
+let L,S,st={sort:'price',persona:null,all:false,sel:null,amen:'orchard',pin:null};
+
+// hero video by screen size
+const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/hero_0524_s001.mp4':'media/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/hero_0524_s001.jpg':'media/hero-wide.jpg';hv.play().catch(()=>{})}};
+setHero();mq.addEventListener('change',setHero);
+
+Promise.all([fetch('data/lots.json').then(r=>r.json()),fetch('data/site.json').then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
+
+function msg(r){return `Hi ${S.agent.name.split(' ')[0]}! I'm interested in Hampton Orchards Phase 2, Block ${r.b} Lot ${r.l} (${r.area} sqm, ${peso(r.tcp)}). Is it still available?`}
+function links(text){
+  const a=S.agent,w=S.websiteInfo,vib=(w.viber||a.phoneE164).replace(/[^+\d]/g,'');
+  const o={viber:'viber://chat?number='+encodeURIComponent(vib),call:'tel:'+a.phoneE164,
+    mail:'mailto:'+a.email+'?subject='+encodeURIComponent('Hampton Orchards inquiry')+'&body='+encodeURIComponent(text)};
+  if(w.messengerPage)o.fb='https://m.me/'+encodeURIComponent(w.messengerPage.replace(/^@/,'').trim())+'?text='+encodeURIComponent(text);
+  return o}
+
+function init(){
+  const a=S.agent,p=S.project,lots=L.lots;
+  const wi=S.websiteInfo;$('#agentName').textContent=wi.headerName||a.name;$('#agentTitle').textContent=wi.headerTitle||a.title;
+  const ar=lots.map(r=>r.area),tc=lots.map(r=>r.tcp);
+  $('#facts').innerHTML=[['Lot sizes',Math.min(...ar)+'–'+Math.max(...ar)+' sqm'],['Total contract price','from '+peso(Math.round(Math.min(...tc)/1e4)/100)+'M'],['Available lots',lots.length+' lots'],['Reservation fee',peso(L.reservationFee)]]
+    .map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
+  tick();setInterval(tick,30000);
+  $('#sort').insertAdjacentHTML('beforeend',[['price','Lowest price'],['area','Largest lot'],['block','Block number']].map(([k,t])=>`<button class="chip" data-sort="${k}">${t}</button>`).join(''));
+  $('#sort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(b){st.sort=b.dataset.sort;draw()}});
+  $('#persona').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.persona=b.dataset.p||null;st.all=false;draw()}});
+  $('#more').addEventListener('click',()=>{st.all=true;draw()});
+  $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-locate]');if(b)locate(b.dataset.locate)});
+  $('#planwrap').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(b){st.sel=b.dataset.mk;st.pin=null;drawPlan()}});
+  $('#selbox').addEventListener('click',e=>{if(e.target.closest('[data-view]'))viewSel()});
+  $('#amen').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(b){st.amen=b.dataset.am;drawStage()}});
+  $('#stage').addEventListener('click',e=>{if(e.target.closest('[data-showmap]'))showAmen()});
+  if($('#vic'))$('#vic').innerHTML=p.vicinity.map(([n,d])=>`<li>${esc(n)}<span>${esc(d)}</span></li>`).join('');
+  contact();draw();drawStage();drawPlan();nearEvents();drawNear();
+  const io=new IntersectionObserver(es=>es.forEach(en=>{const v=$('#stage video');if(v){en.isIntersecting?v.play().catch(()=>{}):v.pause()}}),{threshold:.25});io.observe($('#stage'));
+}
+
+function tick(){
+  const end=xOn()?L.exclusive.until:L.promos.map(x=>x.end).sort().pop(),left=Math.max(0,Date.parse(end+'T23:59:59+08:00')-Date.now());
+  const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),pad=n=>String(n).padStart(2,'0');
+  const endTxt=new Date(end+'T12:00:00+08:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
+  $('#promo').innerHTML=(left>0?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14px">${xOn()?'Exclusive promo ends in':'Promo ends in'}</b><div class="cd" role="timer" aria-label="${d} days ${h} hours ${m} minutes left"><span><b>${d}</b>${d===1?'day':'days'}</span><span><b>${pad(h)}</b>hrs</span><span><b>${pad(m)}</b>min</span></div></div>`
+    :`<b style="font-size:14px">The promo that ended ${esc(endTxt)} is over. Message me for current offers.</b>`)
+    +`<ul>${xOn()?`<li><b>${esc(L.exclusive.text)}</b></li>`:''}${L.promos.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`}
+
+const has=(r,t)=>r.tags.includes(t);
+const P=[
+ {id:'family',label:'Growing family',note:'Lots next to a pocket park, or 180 sqm and up for extra rooms.',test:r=>has(r,'park')||r.area>=180,why:r=>has(r,'park')?'a short walk to a pocket park for the kids':r.area+' sqm leaves room for more bedrooms'},
+ {id:'budget',label:'First home on a budget',note:'The most affordable lots, under ₱4.8M total contract price.',test:r=>r.tcp<4800000,why:r=>'one of the lowest prices in this phase at '+peso(r.tcp)},
+ {id:'invest',label:'Investor',note:'The lowest price per sqm, so you pay less for each square meter of land.',test:r=>r.tcp/r.area<30000,why:r=>'among the lowest price per sqm at '+peso(Math.round(r.tcp/r.area))},
+ {id:'nature',label:'Nature & quiet',note:'Lots near the mango orchard or on quieter inner streets.',test:r=>has(r,'orchard')||has(r,'quiet'),why:r=>has(r,'orchard')?'close to the mango orchard open space':'on an inner street with less through traffic'},
+ {id:'big',label:'Room to build big',note:'Lots of 180 sqm and up, for a bigger house, garden or garage.',test:r=>r.area>=180,why:r=>r.area+' sqm of land'},
+ {id:'biz',label:'Home business',note:'Lots near the area set aside for commercial facilities.',test:r=>has(r,'shop'),why:()=>'next to the area for commercial facilities'}];
+
+function draw(){
+  const cur=P.find(x=>x.id===st.persona),lots=L.lots;
+  document.querySelectorAll('#sort [data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===st.sort));
+  $('#persona').innerHTML=[{id:'',label:'Show all',n:lots.length}].concat(P.map(x=>({id:x.id,label:x.label,n:lots.filter(x.test).length})))
+    .map(x=>`<button class="chip" data-p="${x.id}" aria-pressed="${(x.id||null)===st.persona}">${esc(x.label)} <span style="opacity:.75;font-weight:500">${x.n}</span></button>`).join('');
+  const pool=(cur?lots.filter(cur.test):lots).slice().sort({price:(a,b)=>a.tcp-b.tcp,area:(a,b)=>b.area-a.area,block:(a,b)=>a.b-b.b||a.l-b.l}[st.sort]);
+  const n=$('#pnote');n.hidden=!cur;if(cur)n.textContent=cur.note+' '+pool.length+' lots match.';
+  const all=st.all||!!cur,shown=all?pool:pool.slice(0,6);
+  $('#grid').innerHTML=shown.map(r=>card(r,cur)).join('');
+  const m=$('#more');m.hidden=all||pool.length<=6;m.textContent='Show all '+pool.length+' available lots';
+  drawPlan()}
+
+const xOn=()=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
+function card(r,cur){
+  const id=r.b+'-'+r.l,k=links(msg(r));
+  return `<article class="lot${st.sel===id?' sel':''}" id="lot-${id}">
+  <div class="thumb"><img src="media/site-plan.jpg" alt="Site plan zoomed to Block ${r.b} Lot ${r.l}" style="transform:translate(-${r.x}%,-${r.y}%)"><span class="ring" aria-hidden="true"></span><span class="tag0">Available</span></div>
+  <div class="in">
+   <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm · ${peso(Math.round(r.tcp/r.area))}/sqm</span></div>
+   <div class="tags">${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
+   ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
+   ${xOn()&&r.xp?`<div class="xp"><div class="xh">Exclusive promo · until ${esc(L.exclusive.untilText)}</div><div class="xr"><span>${esc(L.exclusive.cashLabel)}</span><span><b>${peso(r.xp.cash)}</b> <s>${peso(r.cash)}</s></span></div><div class="xs">You save ${peso(r.xp.save)} on cash</div><div class="xb"><span>${esc(L.exclusive.bankLabel)}</span><span>TCP <b style="color:var(--navy)">${peso(r.xp.btcp)}</b> <s>${peso(r.tcp)}</s> · save ${peso(r.tcp-r.xp.btcp)}<br>10% spot ${peso(r.xp.spot)} after reservation, then ${peso(r.xp.dp)}/mo for 6 mos · about ${peso(Math.round(r.xp.b15))}/mo bank over 15 yrs</span></div></div>`:''}
+   <div style="margin-top:6px;font-size:13px;color:var(--mute)">${xOn()&&r.xp?'Official price list · total contract price':'Total contract price'}</div><div class="tcp"${xOn()&&r.xp?' style="font-size:18px"':''}>${peso(r.tcp)}</div>
+   <div class="rows"><div><span>Spot cash (30% off)</span><strong>${peso(r.cash)}</strong></div><div><span>Deferred cash, 36 mos</span><strong>${peso(r.def)}/mo</strong></div><div><span>Bank, 20 years (est.)</span><strong>${peso(r.bank)}/mo</strong></div></div>
+   <button class="btn plain" data-locate="${id}" style="margin-top:8px">Show on site plan</button>
+   <a class="btn" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>${k.fb?'Inquire on Messenger':'Inquire on Viber'}</a>
+  </div></article>`}
+
+function drawPlan(){
+  const cur=P.find(x=>x.id===st.persona);
+  const mk=L.lots.map(r=>{const id=r.b+'-'+r.l;return `<button class="mk${cur&&!cur.test(r)?' dim':''}" data-mk="${id}" aria-pressed="${st.sel===id}" aria-label="Block ${r.b} Lot ${r.l}, ${r.area} sqm" style="left:${r.x}%;top:${r.y}%"><span></span></button>`}).join('');
+  const am=S.amenities.find(a=>a.id===st.pin),pins=am?(am.at||[]).map(k=>S.spots[k]).map(s=>`<div class="am" style="left:${s.x}%;top:${s.y}%">${esc(s.label)}</div>`).join(''):'';
+  const w=$('#planwrap');w.querySelectorAll('.mk,.am').forEach(e=>e.remove());w.insertAdjacentHTML('beforeend',mk+pins);
+  const r=L.lots.find(r=>r.b+'-'+r.l===st.sel),k=r&&links(msg(r));
+  $('#selbox').innerHTML=r?`<div class="selbox"><div><div style="font-size:18px;font-weight:700">Block ${r.b} · Lot ${r.l}</div><div style="font-size:14px;color:var(--mute)">${r.area} sqm · ${xOn()&&r.xp?'promo cash '+peso(r.xp.cash)+' (official '+peso(r.cash)+')':peso(r.tcp)} · ${peso(r.bank)}/mo by bank (est.)</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-view style="padding:0 16px;border-color:#1E3A5F;color:var(--navy)">View lot details</button><a class="btn solid" style="padding:0 16px" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>${k.fb?'Inquire on Messenger':'Inquire on Viber'}</a></div></div>`:''}
+
+function scrollPlan(x){setTimeout(()=>{$('#plan').scrollIntoView({behavior:'smooth'});const b=$('#planbox');if(b.scrollWidth>b.clientWidth)b.scrollTo({left:x/100*b.scrollWidth-b.clientWidth/2,behavior:'smooth'})},30)}
+function locate(id){st.sel=id;st.pin=null;draw();scrollPlan(L.lots.find(r=>r.b+'-'+r.l===id).x)}
+function viewSel(){const r=L.lots.find(r=>r.b+'-'+r.l===st.sel);if(!r)return;const cur=P.find(x=>x.id===st.persona);if(cur&&!cur.test(r))st.persona=null;st.all=true;draw();setTimeout(()=>{const e=document.getElementById('lot-'+st.sel);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},60)}
+function showAmen(){st.pin=st.amen;st.sel=null;drawPlan();const a=S.amenities.find(a=>a.id===st.amen);scrollPlan(S.spots[a.at[0]].x)}
+
+function drawStage(){
+  const a=S.amenities.find(x=>x.id===st.amen),mot=!still.matches;
+  const media=a.v||a.p;
+  $('#stage').innerHTML=(media?`<img class="bgb" src="${esc(a.p)}" alt="" aria-hidden="true"><img class="fg${a.v?'':' cover'}" src="${esc(a.p)}" alt="${esc(a.n)} at Hampton Orchards">${a.v&&mot?`<video src="${esc(a.v)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="${esc(a.p)}"></video>`:''}`
+    :`<img class="bgb" src="media/orchard_0524_s002.jpg" alt="" aria-hidden="true"><div class="soon"><b style="font-size:18px">Clip coming soon</b><span style="font-size:14px;color:#CBD5E1">Message me and I'll send photos of the ${esc(a.n.toLowerCase())}.</span></div>`)
+    +`<div class="scap"><div><b>${esc(a.n)}</b><small>${esc(a.kind||'No clip yet')}</small></div>${a.at&&a.at.length?'<button class="ghost" data-showmap>Show on site plan</button>':''}</div>`;
+  const v=$('#stage video');if(v)v.play().catch(()=>{});
+  $('#amen').innerHTML=S.amenities.map(x=>`<li><button data-am="${x.id}" aria-pressed="${x.id===st.amen}">${esc(x.n)}<i class="${x.v?'v':x.p?'p':''}">${x.v?'Video':x.p?'Photo':'Soon'}</i></button></li>`).join('')}
+
+const VC={mall:'#EA580C',school:'#2563EB',transit:'#7C3AED',health:'#DC2626',safety:'#DC2626',other:'#0D9488'};
+let vst={cat:null,sel:null};
+const km=d=>{const m=/([\d.]+)\s*km/.exec(d);if(m)return +m[1];const t=/([\d.]+)\s*min/.exec(d);return t?100+ +t[1]:999};
+function drawNear(){
+  const A=S.project.access;if(!A)return;
+  const pl=A.places,top=pl.filter(p=>p.top).sort((a,b)=>a.top-b.top);
+  $('#nearLead').textContent=`Everyday places within reach of ${A.me.label}. Tap a place to find it on the map.`;
+  $('#top5').innerHTML=top.map(p=>`<li class="${vst.sel===p.n?'on':''}"><button data-vp="${esc(p.n)}" aria-pressed="${vst.sel===p.n}"><span class="rk"><b>${p.top}</b>${esc(p.label)}</span><span class="nm">${esc(p.n)}</span><span class="km">${esc(p.d)}</span></button>${pl.filter(q=>q.c===p.c&&q.st&&!q.top).map(q=>`<button class="xtra${vst.sel===q.n?' on':''}" data-vp="${esc(q.n)}" aria-pressed="${vst.sel===q.n}">${q.v?'<i aria-hidden="true">▶</i>':'+ '}${esc(q.n)}<small>${esc(q.st)}</small></button>`).join('')}</li>`).join('');
+  const cats=Object.keys(A.cats).filter(c=>pl.some(p=>p.c===c));
+  $('#vcats').innerHTML=[['','All']].concat(cats.map(c=>[c,A.cats[c]])).map(([c,t])=>`<button class="chip" data-vc="${c}" aria-pressed="${(c||null)===vst.cat}">${c?`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${VC[c]};margin-right:6px"></i>`:''}${esc(t)}</button>`).join('');
+  const sel=pl.find(p=>p.n===vst.sel),tx=x=>x<22?'-14px':x>78?'calc(-100% + 14px)':'-50%',ty=(y,v)=>y<(v?55:20)?'20px':'calc(-100% - 20px)';
+  $('#vmap').innerHTML=`<img src="${esc(A.map)}" alt="Vicinity map of ${esc(A.me.label)}">`
+    +`<span aria-hidden="true" style="position:absolute;left:${A.me.x}%;top:${A.me.y}%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#1E3A5F;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)"></span>`+`<div class="vme" style="left:${A.me.x}%;top:${A.me.y}%;transform:translate(${A.me.x<22?'-14px':A.me.x>78?'calc(-100% + 14px)':'-50%'},calc(-100% - 14px))">${esc(A.me.label)}</div>`
+    +pl.filter(p=>p.x!=null).map(p=>`<button class="vp${p.top?' t':''}${p.v&&!p.top?' hv':''}${vst.cat&&p.c!==vst.cat?' dim':''}" style="left:${p.x}%;top:${p.y}%;--c:${VC[p.c]}" data-vp="${esc(p.n)}" aria-pressed="${vst.sel===p.n}" aria-label="${esc(p.n)}, ${esc(p.d)}${p.st?', '+esc(p.st):''}"><span${p.st?' style="border-style:dashed"':''}>${p.top||(p.v?'▶':'')}</span></button>`).join('')
+    +(sel&&sel.x!=null&&sel.v?`<div class="vtip vclip" style="left:${sel.x}%;top:${sel.y}%;transform:translate(${tx(sel.x)},${ty(sel.y,1)})"><video src="${esc(sel.v)}" poster="${esc(sel.p||'')}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><b>${esc(sel.n)}</b>${esc(sel.d)}${sel.st?` · <span style="color:#B45309">${esc(sel.st)}</span>`:''}</div>`:'')
+    +(sel&&sel.x!=null&&!sel.v?`<div class="vtip" style="left:${sel.x}%;top:${sel.y}%;transform:${sel.y<30?(sel.x<60?"translate(16px,calc(-100% + 4px))":"translate(calc(-100% - 16px),calc(-100% + 4px))"):`translate(${tx(sel.x)},${ty(sel.y,0)})`}"><b>${esc(sel.n)}</b>${esc(sel.d)}${sel.st?` · <span style="color:#B45309">${esc(sel.st)}</span>`:''}</div>`:'');
+  const list=pl.filter(p=>!vst.cat||p.c===vst.cat).slice().sort((a,b)=>km(a.d)-km(b.d));
+  $('#vlist').innerHTML=list.map(p=>`<li><button data-vp="${esc(p.n)}" aria-pressed="${vst.sel===p.n}" style="--c:${VC[p.c]}"><i></i><span>${esc(p.n)}${p.st?` <small style="color:#B45309;font-weight:600">${esc(p.st)}</small>`:''}${p.x==null?' <small style="color:var(--mute)">(not on map)</small>':''}</span><em>${esc(p.d)}</em></button></li>`).join('');
+  $('#vnote').textContent=A.note;
+  const cv=$('#vmap video');if(cv){cv.muted=true;cv.play().catch(()=>{})}
+}
+function nearEvents(){
+  $('#near').addEventListener('click',e=>{const c=e.target.closest('[data-vc]');if(c){vst.cat=c.dataset.vc||null;if(vst.sel){const p=S.project.access.places.find(p=>p.n===vst.sel);if(p&&vst.cat&&p.c!==vst.cat)vst.sel=null}drawNear();return}
+    const b=e.target.closest('[data-vp]');if(b){vst.sel=vst.sel===b.dataset.vp?null:b.dataset.vp;const p=S.project.access.places.find(p=>p.n===vst.sel);if(p&&vst.cat&&p.c!==vst.cat)vst.cat=null;drawNear();
+      if(b.closest('#top5,#vlist')&&matchMedia('(max-width:900px)').matches)$('#vmap').scrollIntoView({behavior:'smooth',block:'center'})}})}
+
+function contact(){
+  const a=S.agent,w=S.websiteInfo,k=links('Hi '+a.name.split(' ')[0]+"! I'd like to ask about Hampton Orchards Phase 2.");
+  const kv=links('Hi '+a.name.split(' ')[0]+"! I'd like to book a site visit at Hampton Orchards Phase 2.");
+  const IC={"fb": "M12 3C6.5 3 3 6.8 3 11.2c0 2.4 1.1 4.5 3 5.9V21l3.3-1.8c.9.2 1.8.4 2.7.4 5.5 0 9-3.8 9-8.2S17.5 3 12 3zM7 13l3.5-3.5 2.5 2.5L17 9l-3.5 3.5L11 10z", "viber": "M5 4h14v11H9l-4 4zM9 8h6M9 11h4", "call": "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2", "mail": "M3 6h18v12H3zM3 7l9 6 9-6"};
+  const svg=d=>`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"></path></svg>`;
+  const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
+  const bk=$('#book');bk.href=kv.fb||kv.viber;if(kv.fb){bk.target='_blank';bk.rel='noopener'}
+  const rows=[k.fb&&['fb','Messenger','Message me on Facebook',k.fb],['viber','Viber',a.phone,k.viber],['call','Call',a.phone,k.call],['mail','Email',a.email,k.mail]].filter(Boolean);
+  $('#panel').innerHTML=`<div class="who"><img src="media/avatar.jpg" alt=""><div><b>${esc(a.name)}</b><span>${esc(a.title)}</span></div></div>`+rows.map(([i,l,v,u])=>`<a class="row" href="${esc(u)}"${ext(u)}><i>${svg(IC[i])}</i><div><small>${esc(l)}</small><strong>${esc(v)}</strong></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg></a>`).join('');
+  new IntersectionObserver(es=>es.forEach(en=>$('#phonebar').classList.toggle('hide',en.isIntersecting)),{threshold:.15}).observe($('#contact'));
+  $('#phonebar').innerHTML=`<a class="btn" style="border-color:#1E3A5F;color:var(--navy)" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>Message us</a><a class="btn solid" href="${esc(kv.fb||kv.viber)}"${kv.fb?' target="_blank" rel="noopener"':''}>Book a site visit</a>`;
+  const prc=w.prcNo?'PRC Accreditation No. '+esc(w.prcNo):'PRC Accreditation No. '+ph('add to website-info in Drive');
+  const brk=w.brokerName?` Supervising broker: ${esc(w.brokerName)}, PRC License No. ${w.brokerPrcNo?esc(w.brokerPrcNo):ph('add to website-info')}`:` Supervising broker: ${ph('broker name and PRC No. — add to website-info in Drive')}`;
+  $('#legal').innerHTML=`${esc(S.project.legal)}. ${esc(a.name)}, ${esc(a.title)}, ${prc}.${brk}. Prices are from the Filinvest price list as of ${esc(L.priceListAsOfText)} and may change without notice.${xOn()?` Exclusive promo prices are a sample computation (TLP less discount, plus misc fees and VAT, rounded), valid until ${esc(L.exclusive.untilText)}, subject to change without prior notice, and do not constitute a final purchase offer.`:''} Bank amortization is an estimate; the bank's prevailing rate on approval applies. All payments are made to Filinvest Land, Inc. only; agents cannot receive payments or issue receipts.`}
+}
+</script>
+</body>
+</html>
