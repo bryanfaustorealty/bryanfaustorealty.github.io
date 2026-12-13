@@ -82,6 +82,11 @@ faq = [
     ('Puwede bang hulugan ang bahay at lupa?',
      (f'Oo. Pagkatapos ng {peso(rf)} reservation, 10% sa loob ng 30 araw, tapos ang 5% hulugan sa loob ng 12 buwan simula {peso(dp_lo)} kada buwan, '
       f'at ang 85% sa bank loan na mga {peso(b15_lo)} kada buwan.') if b15_lo else f'Oo. Pagkatapos ng {peso(rf)} reservation, message me para sa computation.'),
+    ('Is a house and lot in Pampanga a good investment?',
+     'It can be, if you plan to live in it or rent it out and can hold it for several years. A finished home near Clark can be leased after turnover. '
+     'No one can guarantee future prices or rents, so make sure the monthly payments fit your budget.'),
+    ('Is Claremont an exclusive subdivision?',
+     'Yes. Claremont is a gated Filinvest subdivision with a guarded entrance, a clubhouse and adult and kiddie pools, among the exclusive subdivisions in Pampanga in this price range.'),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
@@ -91,7 +96,7 @@ title = (f'Affordable House and Lot in Pampanga Near Clark, from {peso(b15_lo)}/
          else f'Affordable House and Lot in Pampanga Near Clark, from {mil(tcp_lo)}')
 desc = (f'{n} Filinvest house and lot units for sale at Claremont Phase 4, Mabalacat City, Pampanga, near Clark. '
         f'2-storey {model}, 3 bedrooms, 2 T&B, {floor} sqm floor area on {area} sqm lots. TCP from {mil(tcp_lo)}'
-        + (f'; exclusive bank promo from {mil(btcp_lo)} until {until}, about {peso(b15_lo)}/mo' if btcp_lo else '') + '.')
+        + (f'; exclusive bank promo from {mil(btcp_lo)} until {until}, about {peso(b15_lo)}/mo' if btcp_lo else '') + '. Exclusive gated subdivision for families, OFWs and investors.')
 
 ld_graph = [
     {"@type": "Product", "name": f"Claremont Phase 4 {model} house and lot, Mabalacat City, Pampanga", "url": "https://bryanfaustorealty.github.io/" + PFILE,
@@ -125,7 +130,7 @@ body = f'''  <div class="stats">
 <ul>
 <li>A finished house and the land under it, in one purchase</li>
 <li>One bank loan covers both house and lot</li>
-<li>A gated Filinvest community, with the title processed by the developer</li>
+<li>An exclusive gated Filinvest subdivision with clubhouse and pools, and the title processed by the developer</li>
 <li>No separate construction to manage</li>
 </ul></article></div>
 
@@ -167,9 +172,10 @@ body = f'''  <div class="stats">
     <p>If a lot fits your plans better, see <a href="affordable-lots-pampanga.html">affordable lots in Pampanga</a>.</p>
   </div>
 
-  <h2>For OFWs and families abroad</h2>
+  <h2>For OFWs, families abroad and investors</h2>
   <div class="card">
     <p>If you're abroad, message me and I'll send the available units, house photos, site plan, drone video and a computation, and explain the reservation steps. Every payment goes straight to Filinvest Land, Inc. through its official channels, with official receipts.</p>
+    <p>Buying to invest? A house and lot can be lived in or leased out after turnover. Compare it with lots and condos in <a href="real-estate-investment-pampanga-makati.html">real estate investment in Pampanga and Makati</a>.</p>
   </div>
 
   <h2>Frequently asked questions</h2>

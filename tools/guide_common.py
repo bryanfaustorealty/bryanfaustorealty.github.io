@@ -14,6 +14,7 @@ GUIDES = [
     ('affordable-lots-pampanga.html', 'Affordable lots in Pampanga'),
     ('affordable-house-and-lot-pampanga.html', 'Affordable house and lot in Pampanga'),
     ('affordable-condo-makati.html', 'Affordable condo in Makati'),
+    ('real-estate-investment-pampanga-makati.html', 'Real estate investment in Pampanga and Makati'),
 ]
 
 def J(p): return json.load(open(os.path.join(SITE, p), encoding='utf-8'))

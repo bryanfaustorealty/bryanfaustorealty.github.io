@@ -82,10 +82,10 @@ def build(p):
     cash_low = min((u['xp']['cash'] for u in units if u.get('xp') and 'cash' in u['xp']), default=None) if on else None
     sizes = f"{min(areas):g}–{max(areas):g} sqm" if min(areas) != max(areas) else f"{min(areas):g} sqm"
     desc = f"{len(units)} available {p['what']} at {p['project']}, {p['town']}, Pampanga" if p['kind'] != 'condo' else f"{len(units)} available {p['what']} at {p['project']}, {pr['location']}"
-    desc += f" from {p['brand']}. {sizes}, TCP from {mil(low)}."
+    desc += f" from {p['brand']}" + (", an exclusive gated subdivision" if p['kind'] != 'condo' else "") + f". {sizes}, TCP from {mil(low)}."
     if on and cash_low: desc += f" Exclusive promo until {L['exclusive']['untilText']}: cash from {mil(cash_low)}."
     elif on and promo_low: desc += f" Exclusive bank promo until {L['exclusive']['untilText']}: from {mil(promo_low)}."
-    desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."
+    desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + (" For homebuyers, OFWs and investors." ) + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."
     img = BASE + p['og']; name = p['project']
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "RealEstateAgent", "@id": BASE + "#agent", "sameAs": SAME, "name": f"{ag['name']} Fausto", "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
@@ -156,6 +156,7 @@ def build(p):
     G += [g for kk, gg in (('lot', ('affordable-lots-pampanga.html', 'Affordable lots in Pampanga')),
                            ('hl', ('affordable-house-and-lot-pampanga.html', 'Affordable house and lot in Pampanga')),
                            ('condo', ('affordable-condo-makati.html', 'Affordable condo in Makati'))) if kk != p['kind'] for g in [gg]]
+    G += [('real-estate-investment-pampanga-makati.html', 'Real estate investment')]
     guides = '<!--seo:guides--><span style="display:block;margin-top:8px"><b>Buyer guides:</b> ' + ' · '.join(f'<a href="{a}" style="color:#fff;font-weight:600">{t} →</a>' for a, t in G) + '</span><!--/seo:guides-->'
     if '<!--seo:guides-->' in h:
         h = re.sub(r'<!--seo:guides-->.*?<!--/seo:guides-->', lambda m: guides, h, flags=re.S)
@@ -178,7 +179,7 @@ def build_home():
     title = 'Filinvest Lots, House and Lot and Condos in Pampanga and Makati | Bryan Eduard Fausto'
     desc = (f"{total} available Filinvest units: lots at Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat), "
             f"Opal house and lot at Claremont Phase 4, and condos at 100 West Makati. TCP from {mil(min(lows))}. "
-            "Updated prices, promos, site plans and drone footage. Bryan Eduard Fausto, Sales Consultant (MFR Realty Corp.).")
+            "For homebuyers, OFWs and investors. Updated prices, promos, site plans and drone footage. Bryan Eduard Fausto, Sales Consultant (MFR Realty Corp.).")
     S = J('data/site.json'); ag = S['agent']; wi = S.get('websiteInfo', {})
     img = BASE + 'media/og-claremont-ph4.jpg'
     ld = {"@context": "https://schema.org", "@graph": [
@@ -215,12 +216,13 @@ out.append((BASE + 'about.html', ''))
 out.append((BASE + 'affordable-lots-pampanga.html', ''))
 out.append((BASE + 'affordable-house-and-lot-pampanga.html', ''))
 out.append((BASE + 'affordable-condo-makati.html', ''))
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9]):
+out.append((BASE + 'real-estate-investment-pampanga-makati.html', ''))
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 for u, d in out: print(u, '\n  ', d)
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_about.py')], cwd=SITE, check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_lots_pampanga.py')], cwd=SITE, check=True)
-for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py'):
+for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py', 'make_investment.py'):
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), b)], cwd=SITE, check=True)

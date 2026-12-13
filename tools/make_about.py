@@ -135,7 +135,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   <ul class="cl">{profiles}</ul>
 </main>
 <footer><div class="wrap">
-  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="affordable-lots-pampanga.html">Affordable lots in Pampanga</a> · <a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga</a> · <a href="affordable-condo-makati.html">Affordable condo in Makati</a></p>
+  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="affordable-lots-pampanga.html">Affordable lots in Pampanga</a> · <a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga</a> · <a href="affordable-condo-makati.html">Affordable condo in Makati</a> · <a href="real-estate-investment-pampanga-makati.html">Real estate investment</a></p>
   <p style="margin:0">{NAME}, Sales Consultant. Supervising broker: {esc(BROKER)}, PRC License No. {esc(PRC)}. Project details, prices and permits are on each project page. All payments are made to Filinvest Land, Inc's official payment channel.</p>
 </div></footer>
 </body>

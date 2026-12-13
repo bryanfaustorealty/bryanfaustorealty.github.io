@@ -69,14 +69,17 @@ faq = [
      f'Sa 100 West Makati, nagsisimula sa {mil(tcp_lo)} TCP ang 1-bedroom ({cheap["area"]:g} sqm), o {mil(cash_lo)} kung spot cash. '
      + (f'Kung bank financing, mga {peso(bank_lo)} kada buwan. ' if bank_lo else '') + f'Reservation fee: {peso(rf)}.'),
     ('Ready for occupancy na ba?', 'Oo, RFO na ang 100 West. Puwede nang tirhan o paupahan pagkatapos ng turnover.'),
+    ('Is a condo in Makati a good investment?',
+     'It can be, if you can hold it and cover the monthly payments and association dues. A ready-for-occupancy unit near Makati CBD offices, schools and hospitals can be used or leased right after turnover. '
+     "No one can guarantee future prices or rents. I don't quote rental income figures; ask me and I'll walk you through what to check."),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
 
-title = f'Affordable Condo in Makati, RFO 1BR from {mil(tcp_lo)} | 100 West'
+title = f'Affordable Condo in Makati for Investment, RFO 1BR from {mil(tcp_lo)}'
 desc = (f'{n} ready-for-occupancy Filinvest condo units for sale at 100 West Makati, Gil Puyat Ave. cor. Washington St. '
         f'1BR {sizes.get("1BR","")} and 2BR {sizes.get("2BR","")}. TCP from {mil(tcp_lo)}, spot cash from {mil(cash_lo)}'
-        + (f', bank est. from {peso(bank_lo)}/mo' if bank_lo else '') + '. Near Makati CBD, schools and hospitals.')
+        + (f', bank est. from {peso(bank_lo)}/mo' if bank_lo else '') + '. Near Makati CBD, schools and hospitals. For homebuyers and investors.')
 
 ld_graph = [
     {"@type": "Product", "name": "100 West Makati condo units, Makati City", "url": "https://bryanfaustorealty.github.io/" + PFILE,
@@ -137,6 +140,7 @@ body = f'''  <div class="stats">
   <h2>For OFWs, investors and first-time buyers</h2>
   <div class="card">
     <p>If you're abroad, message me and I'll send the available units, floor plans, video and a computation, and explain the reservation steps. Every payment goes straight to Filinvest Land, Inc. through its official channels, with official receipts.</p>
+    <p>Comparing options? See <a href="real-estate-investment-pampanga-makati.html">real estate investment in Pampanga and Makati</a>.</p>
     <p>Prefer a home with land? See <a href="affordable-house-and-lot-pampanga.html">affordable house and lot in Pampanga</a> or <a href="affordable-lots-pampanga.html">affordable lots in Pampanga</a>.</p>
   </div>
 

@@ -138,6 +138,10 @@ faq = [
     ('Puwede bang hulugan ang lote?',
      (f'Oo. Pagkatapos ng {peso(rf)} reservation at 10% spot down payment, puwedeng hulugan ang 2.5% sa loob ng 6 months simula {peso(dpP["xdp"])} kada buwan ({dpP["short"]}), '
       f'tapos bank loan na mga {peso(mo_lo)} kada buwan.' if dpP and mo_lo else f'Oo. Pagkatapos ng {peso(rf)} reservation, message me para sa computation.')),
+    ('Is a lot in Pampanga a good investment?',
+     'It can be, if you can hold it for several years and the payments fit your budget. A lot in a developed subdivision near Clark is easier to build on or resell than raw land, '
+     'since roads, utilities and the title are handled by the developer. No one can guarantee future prices.'),
+    ('Is this an exclusive subdivision?', 'Yes. Hampton Orchards and Claremont are gated Filinvest subdivisions with a guarded entrance, a clubhouse and adult and kiddie pools, which makes them among the exclusive subdivisions in Pampanga in this price range.'),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
@@ -147,7 +151,7 @@ title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo' 
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
         f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}, {k(sqm_lo)}–{k(sqm_hi)}/sqm'
         + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
-        + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Lots near Clark, for families, OFWs and investors.')
+        + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Exclusive gated subdivisions near Clark, for families, OFWs and investment.')
 
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": title, "description": desc, "inLanguage": "en-PH",
@@ -284,8 +288,9 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <p>Murang lote na hulugan? Message me your target monthly budget and I'll send the lots that fit, with a sample computation.</p>
   </div>
 
-  <h2>For OFWs and investors</h2>
+  <h2>Lot investment: for OFWs and investors</h2>
   <div class="card">
+    <p>Planning to invest? See <a href="real-estate-investment-pampanga-makati.html">real estate investment in Pampanga and Makati</a> to compare lots, house and lot, and condos.</p>
     <p>If you're abroad, message me and I'll send the available lots, site plan, drone video and a computation, and explain the reservation steps. Every payment goes straight to Filinvest Land, Inc. through its official channels, with official receipts.</p>
     {inv_html}
   </div>
@@ -296,13 +301,14 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <p><b>Raw or farm land</b> is cheaper per sqm, but you usually buy a big area, and you may need to pay for land conversion, road access, water and power, fencing and title work before you can build.</p>
     <p><b>A developed subdivision lot</b> costs more per sqm, but the price covers paved roads, drainage, water and power lines, a guarded gate, amenities and a title processed by the developer. You can also pay in installments or through a bank, which is hard to do with raw land.</p>
     <p>So compare the total cost of getting to a house you can live in, not just the price per sqm.</p>
+    <p>Both projects here are <b>exclusive gated subdivisions</b>: a guarded entrance, a clubhouse and adult and kiddie pools for residents.</p>
   </div>
 
   <h2>Frequently asked questions</h2>
   {faq_html}
 
   <h2>Other buyer guides</h2>
-  <div class="contact"><a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga →</a><a href="affordable-condo-makati.html">Affordable condo in Makati →</a></div>
+  <div class="contact"><a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga →</a><a href="affordable-condo-makati.html">Affordable condo in Makati →</a><a href="real-estate-investment-pampanga-makati.html">Real estate investment →</a></div>
 
   <h2>Ask about a lot</h2>
   <p style="margin:0 0 12px">Tell me your budget and preferred location, and I'll send you the lots that fit, with a sample computation.</p>
@@ -313,7 +319,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   </div>
 </main>
 <footer><div class="wrap">
-  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="hampton-orchards.html">Hampton Orchards</a> · <a href="claremont-phase-5.html">Claremont Phase 5</a> · <a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga</a> · <a href="affordable-condo-makati.html">Affordable condo in Makati</a> · <a href="about.html">About Bryan</a></p>
+  <p style="margin:0 0 8px"><a href="./">← All projects</a> · <a href="hampton-orchards.html">Hampton Orchards</a> · <a href="claremont-phase-5.html">Claremont Phase 5</a> · <a href="affordable-house-and-lot-pampanga.html">Affordable house and lot in Pampanga</a> · <a href="affordable-condo-makati.html">Affordable condo in Makati</a> · <a href="real-estate-investment-pampanga-makati.html">Real estate investment</a> · <a href="about.html">About Bryan</a></p>
   <p style="margin:0">Bryan Eduard Fausto, Sales Consultant. Supervising broker: {esc(BROKER)}, PRC License No. {esc(PRC)}. Prices and availability are subject to change without notice. All payments are made to Filinvest Land, Inc's official payment channels.</p>
 </div></footer>
 </body>
