@@ -690,7 +690,7 @@
   "untilText": "Dec 31, 2026",
   "cashLabel": "Cash in 7 days (35% off)",
   "bankLabel": "Bank (25% off)",
-  "text": "Exclusive until Dec 31, 2026: 25% off with bank financing (10% within 30 days, 2.5% over 6 months, 87.5% bank). Also 20% off (5% + 5% over 6 months, 90% bank) or 15% off (10% over 6 months, 90% bank). Cash in 7 days: 35% off.",
+  "text": "Exclusive until Dec 31, 2026: Cash in 7 days: 35% off. Bank financing: 25% off (10% within 30 days, 2.5% over 6 months, 87.5% bank).",
   "method": "TLP less discount, plus misc fees (7% if net TLP under ₱3M, else 5%), plus 12% VAT (plus 4% bank charges for bank financing), rounded to the nearest ₱100; cash shown net of the reservation fee. Bank estimate: 87.5% balance at 6.75% over 15 years.",
   "source": "Drive > Projects > claremont > ph5 > inventory > promo computation.xlsx (sheet \"Sample Computation Nov Cycle\"; TLP from \"OFS Inventory as of 11.24.2026\", column TLP or Total Lot List Price)",
   "sourceFileId": "1KhDdxXTAULa3huS3nlBcbmQOgXIS6Ytu",
