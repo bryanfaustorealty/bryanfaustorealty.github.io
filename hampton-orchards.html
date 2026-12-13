@@ -140,6 +140,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
     <div class="chips sort" id="sort"><span style="color:var(--mute)">Sort by</span></div>
   </div>
   <div class="box">
+    <div class="chips" id="pos" role="group" aria-label="Lot type"></div>
     <div style="font-weight:600;font-size:15px">What matters most to you?</div>
     <div class="chips persona" id="persona"></div>
     <div class="note" id="pnote" hidden></div>
@@ -283,7 +284,7 @@ body{padding-bottom:70px}}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const peso=v=>{v=Number(v);const d=v%1?2:0;return '₱'+v.toLocaleString('en-PH',{minimumFractionDigits:d,maximumFractionDigits:d})};
-const TAG={edge:'Perimeter lot',quiet:'Inner street',big:'Large lot',corner:'End of block',orchard:'Near the mango orchard',park:'Near a pocket park',shop:'Near commercial area'};
+const TAG={edge:'Perimeter lot',quiet:'Inner street',big:'Large lot',corner:'Corner lot',orchard:'Near the mango orchard',park:'Near a pocket park',shop:'Near commercial area'};
 const ph=t=>`<span class="ph">[${esc(t)}]</span>`;
 let L,S,st={sort:'price',persona:null,all:false,sel:null,amen:'orchard',pin:null};
 
@@ -311,6 +312,7 @@ function init(){
   tick();setInterval(tick,600000);
   $('#sort').insertAdjacentHTML('beforeend',[['price','Lowest price'],['area','Largest lot'],['block','Block number']].map(([k,t])=>`<button class="chip" data-sort="${k}">${t}</button>`).join(''));
   $('#sort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(b){st.sort=b.dataset.sort;draw()}});
+  $('#pos').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b&&!b.disabled){st.pos=b.dataset.pos||null;st.all=false;draw()}});
   $('#persona').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.persona=b.dataset.p||null;st.all=false;draw()}});
   $('#more').addEventListener('click',()=>{st.all=true;draw()});
   $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-locate]');if(b)locate(b.dataset.locate)});
@@ -341,12 +343,13 @@ const P=[
  {id:'biz',label:'Home business',note:'Lots near the area set aside for commercial facilities.',test:r=>has(r,'shop'),why:()=>'next to the area for commercial facilities'}];
 
 function draw(){
-  const cur=P.find(x=>x.id===st.persona),lots=L.lots;
+  const cur=P.find(x=>x.id===st.persona),isC=r=>has(r,'corner'),lots=st.pos?L.lots.filter(r=>st.pos==='corner'?isC(r):!isC(r)):L.lots;
+  $('#pos').innerHTML='<span style="font-weight:600;font-size:15px">Type</span>'+[['','All',L.lots.length],['inner','Inner',L.lots.filter(r=>!isC(r)).length],['corner','Corner',L.lots.filter(isC).length]].map(([k,t,n])=>`<button class="chip" data-pos="${k}" aria-pressed="${k===(st.pos||'')}"${n?'':' disabled'}>${t} <span style="opacity:.75;font-weight:500">${n}</span></button>`).join('');
   document.querySelectorAll('#sort [data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===st.sort));
   $('#persona').innerHTML=[{id:'',label:'Show all',n:lots.length}].concat(P.map(x=>({id:x.id,label:x.label,n:lots.filter(x.test).length})))
     .map(x=>`<button class="chip" data-p="${x.id}" aria-pressed="${(x.id||null)===st.persona}">${esc(x.label)} <span style="opacity:.75;font-weight:500">${x.n}</span></button>`).join('');
   const pool=(cur?lots.filter(cur.test):lots).slice().sort({price:(a,b)=>a.tcp-b.tcp,area:(a,b)=>b.area-a.area,block:(a,b)=>a.b-b.b||a.l-b.l}[st.sort]);
-  const n=$('#pnote');n.hidden=!cur;if(cur)n.textContent=cur.note+' '+pool.length+' lots match.';
+  const n=$('#pnote');n.hidden=!cur;if(cur)n.textContent=cur.note+' '+pool.length+' lots match'+(st.pos?' ('+st.pos+' lots only)':'')+'.';
   const all=st.all||!!cur,shown=all?pool:pool.slice(0,6);
   $('#grid').innerHTML=shown.map(r=>card(r,cur)).join('');
   const m=$('#more');m.hidden=all||pool.length<=6;m.textContent='Show all '+pool.length+' available lots';
@@ -359,7 +362,7 @@ function card(r,cur){
   <div class="thumb"><img loading="lazy" decoding="async" src="media/site-plan.jpg" alt="Site plan zoomed to Block ${r.b} Lot ${r.l}" style="transform:translate(-${r.x}%,-${r.y}%)"><span class="ring" aria-hidden="true"></span><span class="tag0">Available</span></div>
   <div class="in">
    <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm · ${peso(Math.round(r.tcp/r.area))}/sqm</span></div>
-   <div class="tags">${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
+   <div class="tags"><span>Type: ${has(r,'corner')?'Corner':'Inner'}</span>${r.tags.filter(t=>t!=='corner').map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
    ${xOn()&&r.xp?`<div class="xp"><div class="xh">Exclusive promo · until ${esc(L.exclusive.untilText)}</div><div class="xr"><span>${esc(L.exclusive.cashLabel)}</span><span><b>${peso(r.xp.cash)}</b> <s>${peso(r.cash)}</s></span></div><div class="xs">You save ${peso(r.xp.save)} on cash</div><div class="xb"><span>${esc(L.exclusive.bankLabel)}</span><span>TCP <b style="color:var(--navy)">${peso(r.xp.btcp)}</b> <s>${peso(r.tcp)}</s> · save ${peso(r.tcp-r.xp.btcp)}<br>10% spot ${peso(r.xp.spot)} after reservation, then ${peso(r.xp.dp)}/mo for 6 mos · about ${peso(Math.round(r.xp.b15))}/mo bank over 15 yrs</span></div></div>`:''}
    <div style="margin-top:6px;font-size:13px;color:var(--mute)">${xOn()&&r.xp?'Official price list · total contract price':'Total contract price'}</div><div class="tcp"${xOn()&&r.xp?' style="font-size:18px"':''}>${peso(r.tcp)}</div>

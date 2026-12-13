@@ -360,7 +360,7 @@ function card(r,cur){
   <div class="in">
    <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm lot</span></div>
    <div style="font-size:13px;color:var(--mute)">${esc(S.project.houseLine)}</div>
-   <div class="tags">${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
+   <div class="tags"><span>Type: Inner</span>${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
    ${xOn()&&r.xp?`<div class="xp"><div class="xh">Exclusive promo · until ${esc(L.exclusive.untilText)}</div>${L.exclusive.rfoText?`<div class="xrfo">${esc(L.exclusive.rfoText)}</div>`:''}${(L.exclusive.rfoPlus||[]).length?`<ul class="xplus">${L.exclusive.rfoPlus.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<div class="xr"><span>${esc(L.exclusive.bankLabel)}</span><span><b>${peso(r.xp.btcp)}</b> <s>${peso(r.tcp)}</s></span></div><div class="xs">You save ${peso(r.xp.save)} on bank financing</div><div class="xb"><span>How you pay (10% · 5% · 85% bank)</span><span>10% spot ${peso(r.xp.spot)} after reservation, then ${peso(r.xp.dp)}/mo for 12 mos · about ${peso(Math.round(r.xp.b15))}/mo bank over 15 yrs</span></div></div>`:''}
    <div style="margin-top:6px;font-size:13px;color:var(--mute)">${xOn()&&r.xp?'Official price list · total contract price':'Total contract price'}</div><div class="tcp"${xOn()&&r.xp?' style="font-size:18px"':''}>${peso(r.tcp)}</div>
