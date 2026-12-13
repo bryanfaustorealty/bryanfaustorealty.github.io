@@ -305,7 +305,7 @@ function init(){
   const ar=lots.map(r=>r.area),tc=lots.map(r=>r.tcp);
   $('#facts').innerHTML=[['House model','Opal · 54 sqm on 88 sqm'],['Total contract price','from '+peso(Math.round(Math.min(...tc)/1e4)/100)+'M'],['Available units',lots.length+' units'],['Reservation fee',peso(L.reservationFee)]]
     .map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
-  tick();setInterval(tick,30000);
+  tick();setInterval(tick,600000);
   $('#sort').insertAdjacentHTML('beforeend',[['price','Lowest price'],['area','Largest lot'],['block','Block number']].map(([k,t])=>`<button class="chip" data-sort="${k}">${t}</button>`).join(''));
   $('#sort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(b){st.sort=b.dataset.sort;draw()}});
   $('#persona').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.persona=b.dataset.p||null;st.all=false;draw()}});
@@ -324,7 +324,7 @@ function tick(){
   const end=xOn()?L.exclusive.until:L.promos.map(x=>x.end).sort().pop(),left=Math.max(0,Date.parse(end+'T23:59:59+08:00')-Date.now());
   const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),pad=n=>String(n).padStart(2,'0');
   const endTxt=new Date(end+'T12:00:00+08:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
-  $('#promo').innerHTML=(left>0?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14px">${xOn()?'Exclusive promo ends in':'Promo ends in'}</b><div class="cd" role="timer" aria-label="${d} days ${h} hours ${m} minutes left"><span><b>${d}</b>${d===1?'day':'days'}</span><span><b>${pad(h)}</b>hrs</span><span><b>${pad(m)}</b>min</span></div></div>`
+  $('#promo').innerHTML=(left>0?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14px">${xOn()?'Exclusive promo ends in':'Promo ends in'}</b><div class="cd" role="timer" aria-label="${d?d+(d===1?' day':' days')+' left':'Last day'}"><span><b>${d||'Last'}</b>${d>1?'days':'day'}</span></div></div>`
     :`<b style="font-size:14px">The promo that ended ${esc(endTxt)} is over. Message me for current offers.</b>`)
     +`<ul>${xOn()?`<li><b>${esc(L.exclusive.text)}</b></li>`:''}${L.promos.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`}
 
