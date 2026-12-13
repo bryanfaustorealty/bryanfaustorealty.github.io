@@ -189,7 +189,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 .amen button[aria-pressed=true]{background:var(--teal);border-color:#5EEAD4}
 .amen i{font-style:normal;flex:none;font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.15);color:#CBD5E1}
 .amen i.v{background:#5EEAD4;color:#0F172A}.amen i.p{background:#E2E8F0;color:#0F172A}
-@media(max-width:700px){.stage{height:70svh;min-height:440px}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stage{height:auto;min-height:0;aspect-ratio:9/16;max-height:82svh}.stage video{object-fit:cover}.amen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="amenities" aria-labelledby="amH"><div class="wrap">
   <div><h2 id="amH">Amenities</h2><p>Tap an amenity to see it. Clips are drone footage shot at the property.</p></div>
