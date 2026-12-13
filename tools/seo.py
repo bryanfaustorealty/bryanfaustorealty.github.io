@@ -16,6 +16,8 @@ from PIL import Image
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = 'https://bryanfaustorealty.github.io/'
+# Bryan's official profiles (Google Business Profile link to be added when he sends it)
+SAME = ['https://www.facebook.com/profile.php?id=61595369185389', 'https://www.instagram.com/bryaneduard.realty/']
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
 
 def peso(n): return '₱' + f'{round(n):,}'
@@ -82,7 +84,7 @@ def build(p):
     desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."
     img = BASE + p['og']; name = p['project']
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto", "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
+        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "sameAs": SAME, "name": f"{ag['name']} Fausto", "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
          "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
          "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
          "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"],
@@ -164,7 +166,7 @@ def build_home():
     S = J('data/site.json'); ag = S['agent']; wi = S.get('websiteInfo', {})
     img = BASE + 'media/og-claremont-ph4.jpg'
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto",
+        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "sameAs": SAME, "name": f"{ag['name']} Fausto",
          "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
          "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
          "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
