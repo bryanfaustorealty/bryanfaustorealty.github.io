@@ -396,7 +396,7 @@ function contact(){
   $('#phonebar').innerHTML=`<a class="btn" style="border-color:#1E3A5F;color:var(--navy)" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>Message us</a><a class="btn solid" href="${esc(kv.fb||kv.viber)}"${kv.fb?' target="_blank" rel="noopener"':''}>Book a viewing</a>`;
   const prc=w.prcNo?'PRC Accreditation No. '+esc(w.prcNo):'PRC Accreditation No. '+ph('add to website-info in Drive');
   const brk=w.brokerName?` Supervising broker: ${esc(w.brokerName)}, PRC License No. ${w.brokerPrcNo?esc(w.brokerPrcNo):ph('add to website-info')}`:` Supervising broker: ${ph('broker name and PRC No. — add to website-info in Drive')}`;
-  $('#legal').innerHTML=`${esc(S.project.legal)}. ${esc(a.name)}, ${esc(a.title)}, ${prc}.${brk}. Prices are from the Filinvest price list as of ${esc(L.priceListAsOfText)} and may change without notice. Bank amortization is an estimate; the bank's prevailing rate on approval applies. All payments are made to Filinvest Land, Inc. only; agents cannot receive payments or issue receipts.`}
+    $('#legal').innerHTML=`${esc(S.project.legal)}. Supervising broker: ${esc(S.websiteInfo.brokerName||'')}, PRC License No. ${esc(S.websiteInfo.brokerPrcNo||'')}. Bank amortization is an estimate; the bank's prevailing rate on approval applies. All payments are made to Filinvest Land, Inc's official payment channel.`}
 }
 </script>
 </body>
