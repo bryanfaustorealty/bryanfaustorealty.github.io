@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > Hampton Orchards > inventory > document-147.pdf",
- "sourceFileId": "1OsZGlkwAadnHaUIT8Au-r7XW16R__jeD",
- "priceListAsOf": "2026-11-26",
- "priceListAsOfText": "November 26, 2026",
+ "source": "Drive > Projects > Hampton Orchards > inventory > document-150.pdf",
+ "sourceFileId": "1J8BflOpPMZfZBlS6tksSYKvXasmn1h0M",
+ "priceListAsOf": "2026-12-12",
+ "priceListAsOfText": "December 12, 2026",
  "reservationFee": 20000,
  "promos": [
   {
@@ -126,6 +126,30 @@
    }
   },
   {
+   "b": 7,
+   "l": 19,
+   "area": 156,
+   "tcp": 4791300,
+   "cash": 3795300,
+   "def": 147960.09,
+   "dp": 76521.67,
+   "bank": 32150.38,
+   "x": 62.0,
+   "y": 36.4,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3306200,
+    "save": 489100,
+    "btcp": 3945700,
+    "spot": 374570,
+    "dp": 16440.42,
+    "b15": 30551.39,
+    "tlpSource": "derived: same price-list figures as Block 6 Lot 19 (inventory-sheet TLP)"
+   }
+  },
+  {
    "b": 11,
    "l": 15,
    "area": 156,
@@ -200,6 +224,54 @@
   },
   {
    "b": 19,
+   "l": 5,
+   "area": 164,
+   "tcp": 4580600,
+   "cash": 3627600,
+   "def": 141431.13,
+   "dp": 73010.0,
+   "bank": 30736.55,
+   "x": 77.0,
+   "y": 65.6,
+   "tags": [
+    "quiet"
+   ],
+   "xp": {
+    "cash": 3159900,
+    "save": 467700,
+    "btcp": 3772300,
+    "spot": 357230,
+    "dp": 15717.92,
+    "b15": 29208.76,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 19,
+   "l": 9,
+   "area": 167,
+   "tcp": 4663500,
+   "cash": 3693500,
+   "def": 143998.54,
+   "dp": 74391.67,
+   "bank": 31292.82,
+   "x": 74.6,
+   "y": 65.1,
+   "tags": [
+    "park"
+   ],
+   "xp": {
+    "cash": 3217400,
+    "save": 476100,
+    "btcp": 3840500,
+    "spot": 364050,
+    "dp": 16002.08,
+    "b15": 29736.83,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 19,
    "l": 11,
    "area": 165,
    "tcp": 4608200,
@@ -244,31 +316,6 @@
     "spot": 486440,
     "dp": 21101.67,
     "b15": 39213.44,
-    "tlpSource": "derived from official price list"
-   }
-  },
-  {
-   "b": 22,
-   "l": 2,
-   "area": 301,
-   "tcp": 8782100,
-   "cash": 6973200,
-   "def": 271680.42,
-   "dp": 143035.0,
-   "bank": 58929.28,
-   "x": 67.6,
-   "y": 72.5,
-   "tags": [
-    "big",
-    "park"
-   ],
-   "xp": {
-    "cash": 5974200,
-    "save": 999000,
-    "btcp": 7232300,
-    "spot": 703230,
-    "dp": 30134.58,
-    "b15": 55999.39,
     "tlpSource": "derived from official price list"
    }
   },
