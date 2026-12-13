@@ -289,7 +289,7 @@ const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(pre
 const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/claremont-ph4/houses_0440_s011.mp4':'media/claremont-ph4/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/claremont-ph4/houses_0440_s011.jpg':'media/claremont-ph4/hero-wide.jpg';hv.play().catch(()=>{})}};
 setHero();mq.addEventListener('change',setHero);
 
-Promise.all([fetch('data/claremont-ph4/lots.json').then(r=>r.json()),fetch('data/claremont-ph4/site.json').then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
+Promise.all([fetch('data/claremont-ph4/lots.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/claremont-ph4/site.json',{cache:'no-cache'}).then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
 
 function msg(r){return `Hi ${S.agent.name.split(' ')[0]}! I'm interested in Claremont Phase 4, Block ${r.b} Lot ${r.l} (Opal house and lot, ${peso(r.tcp)}). Is it still available?`}
 function links(text){

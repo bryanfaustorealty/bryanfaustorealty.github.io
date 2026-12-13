@@ -289,7 +289,7 @@ const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(pre
 const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/100west/tower_0503_s003.mp4':'media/100west/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/100west/tower_0503_s003.jpg':'media/100west/hero-wide.jpg';hv.play().catch(()=>{})}};
 setHero();mq.addEventListener('change',setHero);
 
-Promise.all([fetch('data/100west/units.json').then(r=>r.json()).then(j=>(j.lots=j.units,j)),fetch('data/100west/site.json').then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the unit list. Please refresh the page.</p>'});
+Promise.all([fetch('data/100west/units.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>(j.lots=j.units,j)),fetch('data/100west/site.json',{cache:'no-cache'}).then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the unit list. Please refresh the page.</p>'});
 
 function msg(r){return `Hi ${S.agent.name.split(' ')[0]}! I'm interested in 100 West Makati, Unit ${r.u} (${r.type}, ${r.area} sqm, ${peso(r.tcp)}). Is it still available?`}
 function links(text){

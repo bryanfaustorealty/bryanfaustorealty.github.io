@@ -172,7 +172,7 @@ const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(pre
 const setHero=()=>{if(still.matches)return;const s=mq.matches?'media/claremont-ph4/houses_0440_s011.mp4':'media/claremont-ph4/hero-wide.mp4';if(hv.getAttribute('src')!==s){hv.src=s;hv.poster=mq.matches?'media/claremont-ph4/houses_0440_s011.jpg':'media/claremont-ph4/hero-wide.jpg';hv.play().catch(()=>{})}};
 setHero();mq.addEventListener('change',setHero);
 const xOn=L=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
-Promise.all(P.map(p=>Promise.all([fetch(p.lots).then(r=>r.json()),fetch(p.site).then(r=>r.json())]))).then(rs=>{
+Promise.all(P.map(p=>Promise.all([fetch(p.lots,{cache:'no-cache'}).then(r=>r.json()),fetch(p.site,{cache:'no-cache'}).then(r=>r.json())]))).then(rs=>{
   rs.forEach(([L,S],i)=>{const p=P[i],u=L[p.k];p.n=u.length;p.low=Math.min(...u.map(x=>x.tcp));
     const ar=u.map(x=>x.area);p.size=Math.min(...ar)===Math.max(...ar)?Math.min(...ar)+' sqm':Math.round(Math.min(...ar))+'–'+Math.round(Math.max(...ar))+' sqm';
     if(xOn(L)){const c=u.filter(x=>x.xp&&x.xp.cash).map(x=>x.xp.cash),b=u.filter(x=>x.xp&&x.xp.btcp).map(x=>x.xp.btcp);

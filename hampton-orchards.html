@@ -287,7 +287,7 @@ const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(pre
 const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/hero_0524_s001.mp4':'media/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/hero_0524_s001.jpg':'media/hero-wide.jpg';hv.play().catch(()=>{})}};
 setHero();mq.addEventListener('change',setHero);
 
-Promise.all([fetch('data/lots.json').then(r=>r.json()),fetch('data/site.json').then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
+Promise.all([fetch('data/lots.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
 
 function msg(r){return `Hi ${S.agent.name.split(' ')[0]}! I'm interested in Hampton Orchards Phase 2, Block ${r.b} Lot ${r.l} (${r.area} sqm, ${peso(r.tcp)}). Is it still available?`}
 function links(text){
