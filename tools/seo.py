@@ -60,13 +60,17 @@ def og_image(src, dst, title, sub, yc=0.45):
     d.text((58, th - 76), sub, font=ImageFont.truetype(F + 'Inter-Medium.otf', 30), fill=(203, 213, 225))
     card.save(os.path.join(SITE, dst), 'JPEG', quality=82, progressive=True)
 
-def unit_line(p, u):
+def unit_line(p, u, on=False):
+    # Prices: official TCP plus Bryan's Excel promo only (never the price list's promo terms)
+    xp = u.get('xp') if on else None
+    tail = f" · TCP {peso(u['tcp'])}"
+    if xp and 'cash' in xp: tail += f" · promo cash {peso(xp['cash'])}"
+    elif xp and 'btcp' in xp: tail += f" · promo bank TCP {peso(xp['btcp'])}"
     if p['kind'] == 'condo':
-        return f"Unit {u['u']} · {u['type']} · {u['area']:g} sqm · {u['floor']}F · TCP {peso(u['tcp'])} · cash {peso(u['cash'])}"
+        return f"Unit {u['u']} · {u['type']} · {u['area']:g} sqm · {u['floor']}F" + tail
     s = f"Block {u['b']} · Lot {u['l']} · {u['area']:g} sqm"
     if p['kind'] == 'hl': s += f" · {u.get('model','Opal')}"
-    s += f" · TCP {peso(u['tcp'])} · spot cash {peso(u['cash'])}"
-    return s
+    return s + tail
 
 def build(p):
     S = J(p['site']); L = J(p['lots']); units = L[p['key']]; pr = S['project']; ag = S['agent']; wi = S.get('websiteInfo', {})
@@ -128,7 +132,7 @@ def build(p):
         h, n = re.subn(r'<title>[^<]*</title>', lambda m: head, h, count=1); assert n == 1
     h = h.replace('<html lang="en">', '<html lang="en-PH">')
     # plain-HTML unit list inside #grid (replaced by script on load)
-    lis = ''.join(f'<li>{esc(unit_line(p, u))}</li>' for u in sorted(units, key=lambda u: u['tcp']))
+    lis = ''.join(f'<li>{esc(unit_line(p, u, on))}</li>' for u in sorted(units, key=lambda u: u['tcp']))
     note = f'<p>{len(units)} available · prices from the Filinvest price list as of {esc(L.get("priceListAsOfText",""))}.</p>'
     static = f'<!--seo:list--><div class="seo-list">{note}<ul>{lis}</ul></div><!--/seo:list-->'
     if '<!--seo:list-->' in h:

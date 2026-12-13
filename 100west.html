@@ -140,7 +140,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
     <div class="chips persona" id="persona"></div>
     <div class="note" id="pnote" hidden></div>
   </div>
-  <div class="grid" id="grid"><!--seo:list--><div class="seo-list"><p>13 available · prices from the Filinvest price list as of December 12, 2026.</p><ul><li>Unit 1924 · 1BR · 29.79 sqm · 19F · TCP ₱6,677,000 · cash ₱6,030,800</li><li>Unit 2223 · 1BR · 29.59 sqm · 22F · TCP ₱6,685,300 · cash ₱6,038,300</li><li>Unit 1620 · 1BR · 31.74 sqm · 16F · TCP ₱7,147,000 · cash ₱6,457,000</li><li>Unit 3406 · 1BR · 32.79 sqm · 34F · TCP ₱7,464,200 · cash ₱6,744,500</li><li>Unit 1406 · 1BR · 32.79 sqm · 14F · TCP ₱7,795,400 · cash ₱7,044,800</li><li>Unit 1404 · 1BR · 32.85 sqm · 14F · TCP ₱7,809,500 · cash ₱7,057,600</li><li>Unit 2235 · 1BR · 37.13 sqm · 22F · TCP ₱8,287,000 · cash ₱7,490,600</li><li>Unit 3714 · 1BR · 32.46 sqm · 37F · TCP ₱8,300,300 · cash ₱7,502,600</li><li>Unit 1435 · 1BR · 37.13 sqm · 14F · TCP ₱8,794,200 · cash ₱7,950,400</li><li>Unit 1822 · 1BR · 46.4 sqm · 18F · TCP ₱9,426,000 · cash ₱8,503,200</li><li>Unit 3735 · 1BR · 37.13 sqm · 37F · TCP ₱9,458,800 · cash ₱8,553,000</li><li>Unit 1512 · 2BR · 47.86 sqm · 15F · TCP ₱13,360,000 · cash ₱11,834,900</li><li>Unit 1612 · 2BR · 47.86 sqm · 16F · TCP ₱13,378,200 · cash ₱11,851,000</li></ul></div><!--/seo:list--></div>
+  <div class="grid" id="grid"><!--seo:list--><div class="seo-list"><p>13 available · prices from the Filinvest price list as of December 12, 2026.</p><ul><li>Unit 1924 · 1BR · 29.79 sqm · 19F · TCP ₱6,677,000</li><li>Unit 2223 · 1BR · 29.59 sqm · 22F · TCP ₱6,685,300</li><li>Unit 1620 · 1BR · 31.74 sqm · 16F · TCP ₱7,147,000</li><li>Unit 3406 · 1BR · 32.79 sqm · 34F · TCP ₱7,464,200</li><li>Unit 1406 · 1BR · 32.79 sqm · 14F · TCP ₱7,795,400</li><li>Unit 1404 · 1BR · 32.85 sqm · 14F · TCP ₱7,809,500</li><li>Unit 2235 · 1BR · 37.13 sqm · 22F · TCP ₱8,287,000</li><li>Unit 3714 · 1BR · 32.46 sqm · 37F · TCP ₱8,300,300</li><li>Unit 1435 · 1BR · 37.13 sqm · 14F · TCP ₱8,794,200</li><li>Unit 1822 · 1BR · 46.4 sqm · 18F · TCP ₱9,426,000</li><li>Unit 3735 · 1BR · 37.13 sqm · 37F · TCP ₱9,458,800</li><li>Unit 1512 · 2BR · 47.86 sqm · 15F · TCP ₱13,360,000</li><li>Unit 1612 · 2BR · 47.86 sqm · 16F · TCP ₱13,378,200</li></ul></div><!--/seo:list--></div>
   <button class="more" id="more" hidden></button>
   <div class="box" id="parking"></div>
 </section>
@@ -326,6 +326,7 @@ function init(){
 }
 
 function tick(){
+  $('#promo').style.display='none';return;
   const end=L.promos.map(x=>x.end).sort().pop(),left=Math.max(0,Date.parse(end+'T23:59:59+08:00')-Date.now());
   const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),pad=n=>String(n).padStart(2,'0');
   const endTxt=new Date(end+'T12:00:00+08:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
@@ -336,7 +337,6 @@ function tick(){
 const has=(r,t)=>r.tags.includes(t);
 const P=[
  {id:'starter',label:'First condo on a budget',note:'1-bedroom units under ₱7M total contract price.',test:r=>r.tcp<7000000,why:r=>'one of the lowest prices in the tower at '+peso(r.tcp)},
- {id:'monthly',label:'Lowest monthly',note:'The lowest estimated bank payment over 20 years.',test:r=>r.bank&&r.bank<50000,why:r=>'about '+peso(r.bank)+' a month by bank over 20 years'},
  {id:'family',label:'Room for family',note:'2-bedroom units, or 1-bedroom units of 37 sqm and up.',test:r=>r.type==='2BR'||r.area>=37,why:r=>r.type==='2BR'?'two bedrooms in '+r.area+' sqm':r.area+' sqm, one of the larger 1-bedroom units'},
  {id:'view',label:'High-floor view',note:'Units on the 30th floor and up.',test:r=>r.floor>=30,why:r=>'on the '+ord(r.floor)+' floor'},
  {id:'park',label:'With parking',note:'Units that already include a parking slot.',test:r=>has(r,'parking'),why:()=>'a podium parking slot is included'}];
@@ -363,7 +363,7 @@ function card(r,cur){
    ${r.tags.length?`<div class="tags">${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>`:''}
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
    <div style="margin-top:6px;font-size:13px;color:var(--mute)">Total contract price</div><div class="tcp">${peso(r.tcp)}</div>
-   <div class="rows"><div><span>${esc(lb.cash)}</span><strong>${peso(r.cash)}</strong></div><div><span>${esc(lb.def)}</span><strong>${m(r.def)}</strong></div><div><span>${esc(lb.dp)}</span><strong>${m(r.dp)}</strong></div><div><span>${esc(lb.bank)}</span><strong>${m(r.bank)}</strong></div><div><span>Reservation fee</span><strong>${peso(r.res)}</strong></div></div>
+   <div class="rows"><div><span>Reservation fee</span><strong>${peso(r.res)}</strong></div></div>
    <a class="btn" style="margin-top:8px" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>${k.fb?'Inquire on Messenger':'Inquire on Viber'}</a>
   </div></article>`}
 

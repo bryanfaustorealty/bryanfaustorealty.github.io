@@ -7,6 +7,9 @@ Run from the site root:  python3 tools/make_lots_pampanga.py
 Sources: data/lots.json (Hampton Orchards Ph2) and data/claremont-ph5/lots.json.
 Rules: no competitor project names; Bryan is a Sales Consultant under MFR Realty Corp.;
 promo price shown with the official TCP crossed out; payments only to Filinvest.
+Prices: official TCP, area and reservation fee from the price list; every discount,
+payment term and monthly figure from Bryan's Excel promo computation (xp), never
+the price list's own promo terms (spot/deferred cash, its DP and bank estimates).
 No JavaScript: search engines and visitors see the same text.
 """
 import json, os, html, datetime
@@ -46,28 +49,26 @@ for p in PROJ:
     ex = L.get('exclusive'); on = bool(ex and TODAY <= datetime.date.fromisoformat(ex['until']))
     for x in u: allunits.append((p, L, x, on))
     persqm = [x['tcp'] / x['area'] for x in u]
-    cash_lo = min(x['cash'] for x in u)
     xcash = [x['xp']['cash'] for x in u if on and x.get('xp') and 'cash' in x['xp']]
     xb15 = [x['xp']['b15'] for x in u if on and x.get('xp') and 'b15' in x['xp']]
+    xdp = [x['xp']['dp'] for x in u if on and x.get('xp') and 'dp' in x['xp']]
     p.update(L=L, pr=pr, n=len(u), on=on, ex=ex,
              area=(min(x['area'] for x in u), max(x['area'] for x in u)),
              tcp=(min(x['tcp'] for x in u), max(x['tcp'] for x in u)),
-             sqm=(min(persqm), max(persqm)), cash=cash_lo,
-             bank=min(x['bank'] for x in u), dp=min(x['dp'] for x in u), dfr=min(x['def'] for x in u),
+             sqm=(min(persqm), max(persqm)), xdp=min(xdp) if xdp else None,
              xcash=min(xcash) if xcash else None, xb15=min(xb15) if xb15 else None,
              asof=L.get('priceListAsOfText', ''), rf=L.get('reservationFee', 20000))
 
 total = sum(p['n'] for p in PROJ)
 tcp_lo = min(p['tcp'][0] for p in PROJ)
 sqm_lo = min(p['sqm'][0] for p in PROJ); sqm_hi = max(p['sqm'][1] for p in PROJ)
-bank_lo = min(p['bank'] for p in PROJ)
 promo = [p for p in PROJ if p['on'] and p['xcash']]
 xcash_lo = min((p['xcash'] for p in promo), default=None)
 xb15_lo = min((p['xb15'] for p in PROJ if p['xb15']), default=None)
 until = next((p['ex']['untilText'] for p in promo), '')
 rf = PROJ[0]['rf']
-dpP = min(PROJ, key=lambda p: p['dp']); dfP = min(PROJ, key=lambda p: p['dfr'])
-mo_lo = xb15_lo or bank_lo
+dpP = min((p for p in PROJ if p['xdp']), key=lambda p: p['xdp'], default=None)
+mo_lo = xb15_lo
 def dkm(name): return next((d for p in PROJ for n, d in p['dist'] if n == name), None)
 clark_air = min(((n, d, p) for p in PROJ for n, d in p['dist'] if 'Airport' in n), key=lambda t: float(t[1].split()[0]), default=None)
 sm_clark = sorted(((d, p) for p in PROJ for n, d in p['dist'] if n == 'SM Clark'), key=lambda t: float(t[0].split()[0]))
@@ -84,10 +85,10 @@ trs = []
 for p, L, x, on in best:
     xp = x.get('xp') or {}
     if on and 'cash' in xp:
-        cash = f'<s>{peso(x["cash"])}</s> <b>{peso(xp["cash"])}</b>'
-        mo = f'{peso(xp["b15"])}/mo' if 'b15' in xp else f'{peso(x["bank"])}/mo'
+        cash = f'<s>{peso(x["tcp"])}</s> <b>{peso(xp["cash"])}</b>'
+        mo = f'{peso(xp["b15"])}/mo' if 'b15' in xp else 'Ask me'
     else:
-        cash = f'<b>{peso(x["cash"])}</b>'; mo = f'{peso(x["bank"])}/mo'
+        cash = 'Ask me'; mo = 'Ask me'
     trs.append(f'<tr><td><a href="{p["file"]}">{esc(p["short"])}</a><br><span>{esc(p["town"])}</span></td>'
                f'<td data-l="Lot">Blk {x["b"]} Lot {x["l"]}<br><span>{x["area"]:g} sqm{(" · " + tag(x)) if tag(x) else ""}</span></td>'
                f'<td data-l="TCP">{peso(x["tcp"])}<br><span>{k(x["tcp"]/x["area"])}/sqm</span></td><td data-l="Cash">{cash}</td><td data-l="Bank est.">{mo}</td></tr>')
@@ -102,9 +103,7 @@ for p in PROJ:
 <ul>
 <li><b>{p["n"]} lots available</b>, {p["area"][0]:g}–{p["area"][1]:g} sqm (typical {esc(pr.get("typicalLot","").replace(" sqm±"," sqm"))})</li>
 <li>TCP {mil(p["tcp"][0])}–{mil(p["tcp"][1])} · {k(p["sqm"][0])}–{k(p["sqm"][1])} per sqm</li>
-<li>Spot cash (official promo) from {mil(p["cash"])}</li>
 {promo_line}
-<li>Bank financing from about {peso(p["bank"])}/mo (official price list)</li>
 <li>{esc(p["near"])}</li>
 </ul>
 <p class="more"><a href="{p["file"]}">See all {p["n"]} lots, site plan and drone video →</a></p></article>''')
@@ -121,9 +120,8 @@ faq = [
       + (f', or {peso(t[2]["xp"]["cash"])} cash with the exclusive promo' if t[3] and t[2].get("xp", {}).get("cash") else '')
       + f'. Prices are from the Filinvest price list as of {t[1].get("priceListAsOfText","")} and change when units are sold.')(cheap[0])),
     ('How much is the monthly payment for a lot in Pampanga?',
-     f'With bank financing, monthly amortization starts at about {peso(bank_lo)} on the official price list'
-     + (f', or about {peso(xb15_lo)} with the exclusive bank promo (87.5% loan at 6.75% over 15 years)' if xb15_lo else '')
-     + '. Final rates depend on the bank on approval. Deferred cash over 36 months with no bank is also available.'),
+     (f'With the exclusive bank promo, monthly amortization starts at about {peso(xb15_lo)} (87.5% loan at 6.75% over 15 years). '
+      'Final rates depend on the bank on approval.' if xb15_lo else 'Message me for a computation; final rates depend on the bank on approval.')),
     ('How much is the reservation fee?', f'{peso(rf)} for all lots at Hampton Orchards and Claremont Phase 5. It is deducted from your price.'),
     ('Where are these lots located?',
      'Hampton Orchards Phase 2 is in Brgy. Calibutbut, Bacolor, between Angeles City and San Fernando. '
@@ -131,26 +129,25 @@ faq = [
     ('Is there an affordable lot for sale near Clark?',
      'Yes. ' + ' '.join(f'{p["name"]} ({p["town"]}): {p["near"]}.' for p in PROJ) + ' Distances are from the developer vicinity maps.'),
     ('Can I buy a lot in Pampanga on installment?',
-     f'Yes. Reserve with {peso(rf)}, then choose: bank financing from about {peso(mo_lo)}/mo; '
-     f'a down payment spread monthly from {peso(dpP["dp"])}/mo ({dpP["short"]}, {dpP["dplabel"]}); '
-     f'or deferred cash over 36 months with no bank loan, from {peso(dfP["dfr"])}/mo ({dfP["short"]}).'),
+     (f'Yes. Reserve with {peso(rf)}, pay 10% spot down payment, then 2.5% over 6 months from {peso(dpP["xdp"])}/mo ({dpP["short"]}), '
+      f'and the 87.5% balance by bank loan from about {peso(mo_lo)}/mo.' if dpP and mo_lo else f'Yes. Reserve with {peso(rf)}, then message me for a computation.')),
     ('Magkano ang lote sa Pampanga?',
      f'Sa Filinvest, nagsisimula sa {mil(tcp_lo)} TCP ang lote ({cheap_area} sqm)'
      + (f', o {mil(xcash_lo)} cash gamit ang exclusive promo hanggang {until}' if xcash_lo else '')
-     + f'. Puwede rin bank financing, mga {peso(bank_lo)} kada buwan. Reservation fee: {peso(rf)}.'),
+     + (f'. Puwede rin bank financing, mga {peso(mo_lo)} kada buwan' if mo_lo else '') + f'. Reservation fee: {peso(rf)}.'),
     ('Puwede bang hulugan ang lote?',
-     f'Oo. Pagkatapos ng {peso(rf)} reservation, puwedeng hulugan ang down payment simula {peso(dpP["dp"])} kada buwan ({dpP["short"]}), '
-     f'tapos bank loan na mga {peso(mo_lo)} kada buwan. Puwede rin deferred cash sa loob ng 36 months, walang bangko.'),
+     (f'Oo. Pagkatapos ng {peso(rf)} reservation at 10% spot down payment, puwedeng hulugan ang 2.5% sa loob ng 6 months simula {peso(dpP["xdp"])} kada buwan ({dpP["short"]}), '
+      f'tapos bank loan na mga {peso(mo_lo)} kada buwan.' if dpP and mo_lo else f'Oo. Pagkatapos ng {peso(rf)} reservation, message me para sa computation.')),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
 faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
 
-title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo'
+title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo' if mo_lo else f'Affordable Lot in Pampanga Near Clark, from {mil(tcp_lo)}'
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
         f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}, {k(sqm_lo)}–{k(sqm_hi)}/sqm'
         + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
-        + f', installment from {peso(mo_lo)}/mo. Lots near Clark, for families, OFWs and investors.')
+        + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Lots near Clark, for families, OFWs and investors.')
 
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": title, "description": desc, "inLanguage": "en-PH",
@@ -254,7 +251,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
 <main class="wrap">
   <div class="stats">
     <div class="stat"><b>{mil(xcash_lo) if xcash_lo else mil(tcp_lo)}</b><span>{"lowest cash price (promo)" if xcash_lo else "lowest TCP"}</span></div>
-    <div class="stat"><b>{peso(xb15_lo or bank_lo)}/mo</b><span>lowest bank estimate</span></div>
+    <div class="stat"><b>{peso(xb15_lo) + "/mo" if xb15_lo else "Ask me"}</b><span>lowest bank estimate</span></div>
     <div class="stat"><b>{k(sqm_lo)}–{k(sqm_hi)}</b><span>per sqm (TCP)</span></div>
     <div class="stat"><b>{total} lots</b><span>available in 2 projects</span></div>
   </div>
@@ -268,7 +265,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <thead><tr><th>Project</th><th>Lot</th><th>TCP</th><th>Cash price</th><th>Bank est.</th></tr></thead>
     <tbody>{''.join(trs)}</tbody>
   </table></div>
-  <p class="note">TCP includes miscellaneous fees and VAT. Crossed-out price: official spot cash; bold: exclusive promo cash, net of the {peso(rf)} reservation fee. Bank estimate: 87.5% loan at 6.75% over 15 years, subject to bank approval. Price lists as of {esc(asof)}. Units sell fast, so message me to confirm availability.</p>
+  <p class="note">TCP includes miscellaneous fees and VAT. Crossed-out price: TCP; bold: exclusive promo cash, net of the {peso(rf)} reservation fee. Bank estimate: 87.5% loan at 6.75% over 15 years, subject to bank approval. Price lists as of {esc(asof)}. Units sell fast, so message me to confirm availability.</p>
 
   <h2>Lots for sale near Clark</h2>
   <div class="card">
@@ -280,9 +277,9 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   <div class="card">
     <p>You don't need the full amount in cash. After the {peso(rf)} reservation fee, you can pick one of these:</p>
     <ul>
-      <li><b>Bank financing:</b> from about {peso(mo_lo)}/mo{" with the exclusive promo" if xb15_lo else ""} ({peso(bank_lo)}/mo on the official price list).</li>
-      <li><b>Down payment in monthly parts:</b> from {peso(dpP["dp"])}/mo at {esc(dpP["short"])} ({esc(dpP["dplabel"])}).</li>
-      <li><b>Deferred cash, no bank:</b> 36 monthly payments, from {peso(dfP["dfr"])}/mo at {esc(dfP["short"])}.</li>
+      {f'<li><b>Spot cash:</b> from {mil(xcash_lo)} with the exclusive promo.</li>' if xcash_lo else ''}
+      {f'<li><b>Down payment:</b> 10% spot, then 2.5% over 6 months, from {peso(dpP["xdp"])}/mo at {esc(dpP["short"])}.</li>' if dpP else ''}
+      {f'<li><b>Bank financing:</b> 87.5% balance, from about {peso(mo_lo)}/mo over 15 years with the exclusive promo.</li>' if mo_lo else ''}
     </ul>
     <p>Murang lote na hulugan? Message me your target monthly budget and I'll send the lots that fit, with a sample computation.</p>
   </div>
