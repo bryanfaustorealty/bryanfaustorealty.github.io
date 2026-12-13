@@ -28,7 +28,7 @@ def promo_on(L):
     return bool(x and TODAY <= datetime.date.fromisoformat(x['until']))
 
 PAGES = [
-  dict(file='index.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0524_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
+  dict(file='hampton-orchards.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0524_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
        title='Hampton Orchards Phase 2 Lots for Sale, Bacolor, Pampanga | Filinvest',
        kind='lot', town='Bacolor', what='residential lots', brand='Aspire by Filinvest', project='Hampton Orchards Phase 2'),
   dict(file='claremont-phase-4.html', site='data/claremont-ph4/site.json', lots='data/claremont-ph4/lots.json', key='lots', hero='media/claremont-ph4/hero-wide.jpg', heroV='media/claremont-ph4/houses_0440_s011.jpg', cardSub='House and lot · Mabalacat, Pampanga · Filinvest', yc=.30, og='media/og-claremont-ph4.jpg',
@@ -147,10 +147,53 @@ def build(p):
     og_image(p['heroV'], p['og'], p['project'], p['cardSub'], p.get('yc', .45))
     return url, desc
 
-out = [build(p) for p in PAGES]
+def build_home():
+    """Main page: SEO head + plain-HTML project list (index.html, built by make_home.py)."""
+    rows = []; total = 0; lows = []
+    for p in PAGES:
+        L = J(p['lots']); u = L[p['key']]; total += len(u); low = min(x['tcp'] for x in u); lows.append(low)
+        extra = ''
+        if promo_on(L):
+            c = [x['xp']['cash'] for x in u if x.get('xp') and 'cash' in x['xp']]; b = [x['xp']['btcp'] for x in u if x.get('xp')]
+            extra = f" · exclusive promo until {L['exclusive']['untilText']}: " + (f"cash from {mil(min(c))}" if c else f"bank from {mil(min(b))}")
+        rows.append((p, len(u), low, extra))
+    title = 'Filinvest Lots, House and Lot and Condos in Pampanga and Makati | Bryan Eduard Fausto'
+    desc = (f"{total} available Filinvest units: lots at Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat), "
+            f"Opal house and lot at Claremont Phase 4, and condos at 100 West Makati. TCP from {mil(min(lows))}. "
+            "Updated prices, promos, site plans and drone footage. Bryan Eduard Fausto, Sales Consultant (MFR Realty Corp.).")
+    S = J('data/site.json'); ag = S['agent']; wi = S.get('websiteInfo', {})
+    img = BASE + 'media/og-claremont-ph4.jpg'
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto",
+         "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
+         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
+         "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
+         "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"]},
+        {"@type": "WebSite", "@id": BASE + "#site", "url": BASE, "name": "Bryan Eduard Fausto · Filinvest properties", "inLanguage": "en-PH"},
+        {"@type": "ItemList", "name": "Filinvest projects", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": BASE + p['file'], "name": p['project']} for i, (p, *_ ) in enumerate(rows)]}]}
+    head = '\n'.join(['<!--seo:head-->', f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(desc)}">',
+        f'<link rel="canonical" href="{BASE}">', '<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="theme-color" content="#0F172A">',
+        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Bryan Eduard Fausto · Sales Consultant, MFR Realty Corp.">',
+        '<meta property="og:locale" content="en_PH">', f'<meta property="og:url" content="{BASE}">', f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(desc)}">', f'<meta property="og:image" content="{BASE}media/og-home.jpg">',
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(desc)}">', f'<meta name="twitter:image" content="{BASE}media/og-home.jpg">',
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', '<!--/seo:head-->'])
+    lis = ''.join(f'<li><a href="{p["file"]}">{esc(p["project"])}</a> · {esc(p["what"])} · {esc(p["town"])} · {n} available · TCP from {peso(low)}{esc(x)}</li>' for p, n, low, x in rows)
+    static = f'<!--seo:list--><div class="seo-list"><ul>{lis}</ul></div><!--/seo:list-->'
+    f = os.path.join(SITE, 'index.html'); h = open(f, encoding='utf-8').read()
+    h = re.sub(r'<!--seo:head-->.*?<!--/seo:head-->', lambda m: head, h, flags=re.S)
+    h = re.sub(r'<!--seo:list-->.*?<!--/seo:list-->', lambda m: static, h, flags=re.S)
+    open(f, 'w', encoding='utf-8').write(h)
+    og_image('media/claremont-ph4/houses_0440_s011.jpg', 'media/og-home.jpg', 'Filinvest lots, homes and condos', 'Pampanga and Makati · Bryan Eduard Fausto, Sales Consultant', .30)
+    return BASE, desc
+
+out = [build_home()] + [build(p) for p in PAGES]
 open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9]):
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
