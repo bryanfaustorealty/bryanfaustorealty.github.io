@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build SEO parts of Bryan's property site from its data files.
+
+Run from the site root:  python3 seo.py [SITE_DIR]
+- <title>, meta description, canonical, Open Graph / Twitter tags, JSON-LD
+  (between <!--seo:head--> markers, replaced on every run)
+- a plain-HTML list of available units inside #grid (scripts replace it on load,
+  search engines and no-JS readers see real units and prices)
+- media/og-*.jpg share images (1200x630) from each page's hero-wide.jpg
+- robots.txt and sitemap.xml
+- loading="lazy" on below-the-fold images
+Safe to re-run: only content between markers is rewritten.
+"""
+import json, os, re, sys, datetime, html
+from PIL import Image
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
+BASE = 'https://bryanfaustorealty.github.io/'
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+
+def peso(n): return '₱' + f'{round(n):,}'
+def mil(n): return '₱' + (f'{n/1e6:.2f}'.rstrip('0').rstrip('.')) + 'M'
+def J(p): return json.load(open(os.path.join(SITE, p), encoding='utf-8'))
+def esc(s): return html.escape(str(s), quote=True)
+
+def promo_on(L):
+    x = L.get('exclusive')
+    return bool(x and TODAY <= datetime.date.fromisoformat(x['until']))
+
+PAGES = [
+  dict(file='index.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0524_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
+       title='Hampton Orchards Phase 2 Lots for Sale, Bacolor, Pampanga | Filinvest',
+       kind='lot', town='Bacolor', what='residential lots', brand='Aspire by Filinvest', project='Hampton Orchards Phase 2'),
+  dict(file='claremont-phase-4.html', site='data/claremont-ph4/site.json', lots='data/claremont-ph4/lots.json', key='lots', hero='media/claremont-ph4/hero-wide.jpg', heroV='media/claremont-ph4/houses_0440_s011.jpg', cardSub='House and lot · Mabalacat, Pampanga · Filinvest', yc=.30, og='media/og-claremont-ph4.jpg',
+       title='Claremont Phase 4 House and Lot for Sale, Mabalacat, Pampanga | Filinvest',
+       kind='hl', town='Mabalacat City', what='Opal house-and-lot units', brand='Futura by Filinvest', project='Claremont Phase 4'),
+  dict(file='claremont-phase-5.html', site='data/claremont-ph5/site.json', lots='data/claremont-ph5/lots.json', key='lots', hero='media/claremont-ph5/hero-wide.jpg', heroV='media/claremont-ph5/road_0437_s009.jpg', cardSub='Lots for sale · Mabalacat, Pampanga · Filinvest', yc=.35, og='media/og-claremont-ph5.jpg',
+       title='Claremont Phase 5 Lots for Sale, Mabalacat, Pampanga | Filinvest',
+       kind='lot', town='Mabalacat City', what='residential lots', brand='Futura by Filinvest', project='Claremont Phase 5'),
+  dict(file='100west.html', site='data/100west/site.json', lots='data/100west/units.json', key='units', hero='media/100west/hero-wide.jpg', heroV='media/100west/tower_0503_s003.jpg', cardSub='Condo units · Gil Puyat Ave, Makati · Filinvest', yc=.45, og='media/og-100west.jpg',
+       title='100 West Makati Condo for Sale, Gil Puyat Ave, Makati | Filinvest',
+       kind='condo', town='Makati City', what='1BR and 2BR condo units', brand='Aspire by Filinvest', project='100 West Makati'),
+]
+
+def og_image(src, dst, title, sub, yc=0.45):
+    """1200x630 share card: sharp landscape crop of the vertical hero frame + name strip."""
+    from PIL import ImageDraw, ImageFont, ImageFilter
+    im = Image.open(os.path.join(SITE, src)).convert('RGB')
+    tw, th = 1200, 630; s = tw / im.width
+    im = im.resize((tw, round(im.height * s)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
+    t = min(max(0, round(im.height * yc - th / 2)), im.height - th)
+    card = im.crop((0, t, tw, t + th))
+    grad = Image.new('L', (1, th)); grad.putdata([0 if y < th * .5 else min(235, int((y - th * .5) / (th * .5) * 260)) for y in range(th)])
+    card.paste(Image.new('RGB', (tw, th), (11, 18, 32)), (0, 0), grad.resize((tw, th)))
+    F = '/usr/share/fonts/opentype/inter/'
+    d = ImageDraw.Draw(card)
+    d.text((56, th - 150), title, font=ImageFont.truetype(F + 'Inter-Bold.otf', 60), fill='white')
+    d.text((58, th - 76), sub, font=ImageFont.truetype(F + 'Inter-Medium.otf', 30), fill=(203, 213, 225))
+    card.save(os.path.join(SITE, dst), 'JPEG', quality=82, progressive=True)
+
+def unit_line(p, u):
+    if p['kind'] == 'condo':
+        return f"Unit {u['u']} · {u['type']} · {u['area']:g} sqm · {u['floor']}F · TCP {peso(u['tcp'])} · cash {peso(u['cash'])}"
+    s = f"Block {u['b']} · Lot {u['l']} · {u['area']:g} sqm"
+    if p['kind'] == 'hl': s += f" · {u.get('model','Opal')}"
+    s += f" · TCP {peso(u['tcp'])} · spot cash {peso(u['cash'])}"
+    return s
+
+def build(p):
+    S = J(p['site']); L = J(p['lots']); units = L[p['key']]; pr = S['project']; ag = S['agent']; wi = S.get('websiteInfo', {})
+    url = BASE + ('' if p['file'] == 'index.html' else p['file'])
+    on = promo_on(L)
+    tcps = [u['tcp'] for u in units]; low = min(tcps); high = max(tcps)
+    areas = [u['area'] for u in units]
+    promo_low = min((u['xp']['btcp'] for u in units if u.get('xp')), default=None) if on else None
+    cash_low = min((u['xp']['cash'] for u in units if u.get('xp') and 'cash' in u['xp']), default=None) if on else None
+    sizes = f"{min(areas):g}–{max(areas):g} sqm" if min(areas) != max(areas) else f"{min(areas):g} sqm"
+    desc = f"{len(units)} available {p['what']} at {p['project']}, {p['town']}, Pampanga" if p['kind'] != 'condo' else f"{len(units)} available {p['what']} at {p['project']}, {pr['location']}"
+    desc += f" from {p['brand']}. {sizes}, TCP from {mil(low)}."
+    if on and cash_low: desc += f" Exclusive promo until {L['exclusive']['untilText']}: cash from {mil(cash_low)}."
+    elif on and promo_low: desc += f" Exclusive bank promo until {L['exclusive']['untilText']}: from {mil(promo_low)}."
+    desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + " Inquire with Bryan Fausto."
+    img = BASE + p['og']; name = p['project']
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "RealEstateAgent", "@id": BASE + "#agent", "name": f"{ag['name']} Fausto · {ag['title']}",
+         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
+         "parentOrganization": {"@type": "Organization", "name": wi.get('brokerName') or 'MFR Realty Corp.'},
+         "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"],
+         "knowsAbout": ["Filinvest", "Hampton Orchards", "Claremont", "100 West Makati"]},
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": p['title'], "description": desc,
+         "inLanguage": "en-PH", "primaryImageOfPage": img, "dateModified": TODAY.isoformat(),
+         "about": {"@id": url + "#product"}},
+        {"@type": "Product", "@id": url + "#product", "name": f"{name} – {p['what']}", "brand": {"@type": "Brand", "name": p['brand']},
+         "description": pr.get('intro') or desc, "image": [img],
+         "offers": {"@type": "AggregateOffer", "priceCurrency": "PHP", "lowPrice": low, "highPrice": high,
+                    "offerCount": len(units), "availability": "https://schema.org/InStock",
+                    "seller": {"@id": BASE + "#agent"}, "url": url}},
+        {"@type": "Place", "name": name, "address": {"@type": "PostalAddress", "streetAddress": pr['location'],
+         "addressLocality": p['town'], "addressRegion": "Metro Manila" if p['kind'] == 'condo' else "Pampanga", "addressCountry": "PH"}}]}
+    head = '\n'.join([
+        '<!--seo:head-->',
+        f'<title>{esc(p["title"])}</title>',
+        f'<meta name="description" content="{esc(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        '<meta name="robots" content="index,follow,max-image-preview:large">',
+        '<meta name="theme-color" content="#0F172A">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Bryan Fausto Realty">',
+        '<meta property="og:locale" content="en_PH">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:title" content="{esc(p["title"])}">',
+        f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:image" content="{img}">',
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="Drone view of {esc(name)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(p["title"])}">',
+        f'<meta name="twitter:description" content="{esc(desc)}">',
+        f'<meta name="twitter:image" content="{img}">',
+        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>',
+        '<!--/seo:head-->'])
+    f = os.path.join(SITE, p['file']); h = open(f, encoding='utf-8').read()
+    if '<!--seo:head-->' in h:
+        h = re.sub(r'<!--seo:head-->.*?<!--/seo:head-->', lambda m: head, h, flags=re.S)
+    else:
+        h, n = re.subn(r'<title>[^<]*</title>', lambda m: head, h, count=1); assert n == 1
+    h = h.replace('<html lang="en">', '<html lang="en-PH">')
+    # plain-HTML unit list inside #grid (replaced by script on load)
+    lis = ''.join(f'<li>{esc(unit_line(p, u))}</li>' for u in sorted(units, key=lambda u: u['tcp']))
+    note = f'<p>{len(units)} available · prices from the Filinvest price list as of {esc(L.get("priceListAsOfText",""))}.</p>'
+    static = f'<!--seo:list--><div class="seo-list">{note}<ul>{lis}</ul></div><!--/seo:list-->'
+    if '<!--seo:list-->' in h:
+        h = re.sub(r'<!--seo:list-->.*?<!--/seo:list-->', lambda m: static, h, flags=re.S)
+    else:
+        h, n = re.subn(r'(<div class="grid" id="grid">)<p[^>]*>Loading available [^<]*</p>', lambda m: m.group(1) + static, h, count=1); assert n == 1, p['file']
+    if '.seo-list{' not in h:
+        h = h.replace('</style>', '.seo-list{grid-column:1/-1;color:var(--mute);font-size:14px}.seo-list ul{margin:8px 0 0;padding-left:18px;columns:2 280px}\n</style>', 1)
+    # lazy-load images below the hero (static markup and card/stage templates)
+    def lazy(m):
+        tag = m.group(0)
+        if 'loading=' in tag or 'hero' in tag or 'logo' in tag: return tag
+        return tag.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
+    parts = h.split('</section>', 1)  # first section is the hero: leave it eager
+    parts[1] = re.sub(r'<img [^>]*>', lazy, parts[1])
+    h = '</section>'.join(parts)
+    open(f, 'w', encoding='utf-8').write(h)
+    og_image(p['heroV'], p['og'], p['project'], p['cardSub'], p.get('yc', .45))
+    return url, desc
+
+out = [build(p) for p in PAGES]
+open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9]):
+    sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
+sm.append('</urlset>')
+open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
+for u, d in out: print(u, '\n  ', d)
