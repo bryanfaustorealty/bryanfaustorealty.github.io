@@ -29,7 +29,7 @@ page = f'''<!DOCTYPE html>
 {header_css}
 <header><div class="wrap">
   <a class="brand" href="./" style="text-decoration:none"><b id="agentName">Bryan Eduard</b><span id="agentTitle">Sales Consultant · MFR Realty Corp.</span></a>
-  <nav><a class="navx" href="#projects">Projects</a><a class="navx" href="#how">How it works</a><a class="cta" href="#contact">Inquire</a></nav>
+  <nav><a class="navx" href="#projects">Projects</a><a class="navx" href="#how">How it works</a><a class="navx" href="about.html">About</a><a class="cta" href="#contact">Inquire</a></nav>
 </div></header>
 
 {hero_css}
@@ -100,7 +100,7 @@ page = f'''<!DOCTYPE html>
     <div class="panel" id="panel"></div>
   </div>
   <img loading="lazy" decoding="async" class="talk" src="media/talk-to-us.jpg" alt="Talk to us: Bryan Eduard, Sales Consultant">
-  <p class="xlink" style="grid-column:1/-1;margin:0;font-size:15px;line-height:1.8">Projects: <a href="hampton-orchards.html" style="color:#fff;font-weight:600">Hampton Orchards Phase 2 →</a> · <a href="claremont-phase-4.html" style="color:#fff;font-weight:600">Claremont Phase 4 →</a> · <a href="claremont-phase-5.html" style="color:#fff;font-weight:600">Claremont Phase 5 →</a> · <a href="100west.html" style="color:#fff;font-weight:600">100 West Makati →</a></p>
+  <p class="xlink" style="grid-column:1/-1;margin:0;font-size:15px;line-height:1.8">Projects: <a href="hampton-orchards.html" style="color:#fff;font-weight:600">Hampton Orchards Phase 2 →</a> · <a href="claremont-phase-4.html" style="color:#fff;font-weight:600">Claremont Phase 4 →</a> · <a href="claremont-phase-5.html" style="color:#fff;font-weight:600">Claremont Phase 5 →</a> · <a href="100west.html" style="color:#fff;font-weight:600">100 West Makati →</a> · <a href="about.html" style="color:#fff;font-weight:600">About Bryan Eduard Fausto →</a></p>
   <p class="legal" id="legal"></p>
 </div></section>
 <div class="phonebar" id="phonebar"></div>

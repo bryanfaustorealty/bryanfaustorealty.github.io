@@ -85,7 +85,7 @@ def build(p):
     img = BASE + p['og']; name = p['project']
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "RealEstateAgent", "@id": BASE + "#agent", "sameAs": SAME, "name": f"{ag['name']} Fausto", "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
-         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
+         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE + "about.html", "image": BASE + "media/avatar.jpg",
          "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
          "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"],
          "knowsAbout": ["Filinvest", "Hampton Orchards", "Claremont", "100 West Makati"]},
@@ -168,7 +168,7 @@ def build_home():
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "RealEstateAgent", "@id": BASE + "#agent", "sameAs": SAME, "name": f"{ag['name']} Fausto",
          "jobTitle": f"{ag['title']} under supervising broker {wi.get('brokerName') or 'MFR Realty Corp.'}",
-         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE, "image": BASE + "media/avatar.jpg",
+         "telephone": ag.get('phoneE164'), "email": ag.get('email'), "url": BASE + "about.html", "image": BASE + "media/avatar.jpg",
          "parentOrganization": {"@type": "RealEstateAgent", "name": wi.get('brokerName') or 'MFR Realty Corp.', "description": f"Supervising broker, PRC License No. {wi.get('brokerPrcNo','')}"},
          "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Makati City", "Metro Manila"]},
         {"@type": "WebSite", "@id": BASE + "#site", "url": BASE, "name": "Bryan Eduard Fausto · Filinvest properties", "inLanguage": "en-PH"},
@@ -195,8 +195,10 @@ def build_home():
 out = [build_home()] + [build(p) for p in PAGES]
 open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9]):
+out.append((BASE + 'about.html', ''))
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 for u, d in out: print(u, '\n  ', d)
+import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_about.py')], cwd=SITE, check=True)
