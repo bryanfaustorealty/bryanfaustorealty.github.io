@@ -39,10 +39,10 @@ page = f'''<!DOCTYPE html>
 {hero_css}
 <style>.hero .chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}}.hero .chips span{{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}}</style>
 <section class="hero" aria-label="Drone view of Filinvest projects">
-  <picture><source media="(max-width:700px)" srcset="media/claremont-ph4/houses_0440_s011.jpg"><img src="media/claremont-ph4/hero-wide.jpg" alt="Drone view of Opal model homes at Claremont, Mabalacat"></picture>
-  <video id="heroVid" class="motion" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="media/claremont-ph4/hero-wide.jpg"></video>
+  <picture><source media="(max-width:700px)" srcset="media/home-hero.jpg"><img src="media/home-hero-wide.jpg" alt="Drone views of Hampton Orchards, Claremont Phase 4 and 5, and 100 West Makati"></picture>
+  <video id="heroVid" class="motion" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="media/home-hero-wide.jpg"></video>
   <div class="cap"><div class="wrap">
-    <span class="pill">Filinvest · Updated daily</span>
+    <span class="pill" id="heroPill" aria-hidden="true">Filinvest · Updated daily</span>
     <h1>Lots, homes and condos by Filinvest</h1>
     <p>Pampanga and Makati · Available units, prices and exclusive promos in one place</p>
     <div class="chips" id="heroChips"></div>
@@ -121,10 +121,12 @@ const P=[
  {{key:'condo',href:'100west.html',name:'100 West Makati',loc:'Gil Puyat Ave, Makati City',type:'Condo',img:'media/100west/tower_0503_s003.jpg',lots:'data/100west/units.json',site:'data/100west/site.json',k:'units',brand:'Aspire by Filinvest'}}];
 const F=[['','All'],['lot','Lots'],['hl','House and lot'],['condo','Condos']];let flt='';
 const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const setHero=()=>{{if(still.matches)return;const s=mq.matches?'media/claremont-ph4/houses_0440_s011.mp4':'media/claremont-ph4/hero-wide.mp4';if(hv.getAttribute('src')!==s){{hv.src=s;hv.poster=mq.matches?'media/claremont-ph4/houses_0440_s011.jpg':'media/claremont-ph4/hero-wide.jpg';hv.play().catch(()=>{{}})}}}};
+const setHero=()=>{{if(still.matches)return;const s=mq.matches?'media/home-hero.mp4':'media/home-hero-wide.mp4';if(hv.getAttribute('src')!==s){{hv.src=s;hv.poster=mq.matches?'media/home-hero.jpg':'media/home-hero-wide.jpg';hv.play().catch(()=>{{}})}}}};
+const HS=[[3.2,'Hampton Orchards · Bacolor'],[6.1,'Claremont Phase 4 · Mabalacat'],[9.0,'Claremont Phase 5 · Mabalacat'],[99,'100 West · Makati']],hp=$('#heroPill');
+hv.addEventListener('timeupdate',()=>{{const t=hv.currentTime,n='Now showing: '+HS.find(x=>t<x[0])[1];if(hp.textContent!==n)hp.textContent=n}});
 setHero();mq.addEventListener('change',setHero);
 const xOn=L=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
-Promise.all(P.map(p=>Promise.all([fetch(p.lots,{cache:'no-cache'}).then(r=>r.json()),fetch(p.site,{cache:'no-cache'}).then(r=>r.json())]))).then(rs=>{{
+Promise.all(P.map(p=>Promise.all([fetch(p.lots,{{cache:'no-cache'}}).then(r=>r.json()),fetch(p.site,{{cache:'no-cache'}}).then(r=>r.json())]))).then(rs=>{{
   rs.forEach(([L,S],i)=>{{const p=P[i],u=L[p.k];p.n=u.length;p.low=Math.min(...u.map(x=>x.tcp));
     const ar=u.map(x=>x.area);p.size=Math.min(...ar)===Math.max(...ar)?Math.min(...ar)+' sqm':Math.round(Math.min(...ar))+'–'+Math.round(Math.max(...ar))+' sqm';
     if(xOn(L)){{const c=u.filter(x=>x.xp&&x.xp.cash).map(x=>x.xp.cash),b=u.filter(x=>x.xp&&x.xp.btcp).map(x=>x.xp.btcp);
