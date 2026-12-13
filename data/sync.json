@@ -64,10 +64,11 @@
   "priceListAsOf": "2026-12-12",
   "clipsUsed": {
    "hero": "DJI_20260825085254_0503_D_v5_s003.mp4",
-   "pools": "DJI_20260825085614_0508_D_v5_s002.mp4",
-   "rooftop": "DJI_20260825085614_0508_D_v5_s001.mp4"
+   "pools": "IMG_5806_v5_s003.mp4 (phone clip, infinity pool to kiddie pool; Bryan 2026-12-13: use phone clips)",
+   "rooftop": "DJI_20260825085614_0508_D_v5_s001.mp4",
+   "fitness center": "IMG_9196_v5_s000.mp4, 0.1-1.1 s only (the sharp part before the fast pan), slowed to 0.4x; the rest of the clip is blurry"
   },
-  "note": "Phone clips (IMG_5806, IMG_5943, IMG_2519, IMG_6292, IMG_035208) fail the smooth-motion rule; IMG_9196 and *_s000 pieces are excluded."
+  "note": "Bryan 2026-12-13 asked for phone clips for the pool and fitness center. Other phone clips: IMG_2519 (top-down pool, has swimmers), IMG_5943 (night pool), IMG_6292_s000 (amenity deck/kids' play area, person in background) are alternates. IMG_9196 is the only gym clip; *_s000 pieces are excluded except IMG_9196 (only piece)."
  },
  "pending": "Hampton inventory has document-150.pdf (uploaded 2026-12-13 02:05Z), newer than document-147 on the site; apply on next sync.",
  "manualPlaces": "Pampanga pages (Hampton, Claremont Ph4/Ph5): \"PNR Clark station & terminal hub\", under construction at SM Clark, added on Bryan's instruction 2026-12-13; distance = SM Clark distance on each vicinity map. Keep it when rebuilding access data.",

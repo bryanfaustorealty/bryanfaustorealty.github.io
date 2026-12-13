@@ -260,9 +260,9 @@
   {
    "id": "pool",
    "n": "Infinity & kiddie pools (12th floor)",
-   "kind": "Drone footage",
-   "v": "media/100west/pool_0508_s002.mp4",
-   "p": "media/100west/pool_0508_s002.jpg"
+   "kind": "Actual video",
+   "v": "media/100west/pool_5806_s003.mp4",
+   "p": "media/100west/pool_5806_s003.jpg"
   },
   {
    "id": "roof",
@@ -273,7 +273,10 @@
   },
   {
    "id": "gym",
-   "n": "Fitness center & yoga studio"
+   "n": "Fitness center & yoga studio",
+   "kind": "Actual video (slow motion)",
+   "v": "media/100west/gym_9196_s000.mp4",
+   "p": "media/100west/gym_9196_s000.jpg"
   },
   {
    "id": "kids",
