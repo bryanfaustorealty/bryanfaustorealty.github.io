@@ -196,9 +196,11 @@ out = [build_home()] + [build(p) for p in PAGES]
 open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 out.append((BASE + 'about.html', ''))
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8]):
+out.append((BASE + 'affordable-lots-pampanga.html', ''))
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 for u, d in out: print(u, '\n  ', d)
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_about.py')], cwd=SITE, check=True)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_lots_pampanga.py')], cwd=SITE, check=True)
