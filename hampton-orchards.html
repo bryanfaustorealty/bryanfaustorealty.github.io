@@ -331,7 +331,7 @@ function tick(){
   const endTxt=new Date(end+'T12:00:00+08:00').toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
   $('#promo').innerHTML=(left>0?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14px">${xOn()?'Exclusive promo ends in':'Promo ends in'}</b><div class="cd" role="timer" aria-label="${d?d+(d===1?' day':' days')+' left':'Last day'}"><span><b>${d||'Last'}</b>${d>1?'days':'day'}</span></div></div>`
     :`<b style="font-size:14px">The promo that ended ${esc(endTxt)} is over. Message me for current offers.</b>`)
-    +`<ul>${xOn()?`<li><b>${esc(L.exclusive.text)}</b></li>`:''}${L.promos.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`}
+    +(xOn()?`<ul><li><b>${esc(L.exclusive.text)}</b></li></ul>`:'')}
 
 const has=(r,t)=>r.tags.includes(t);
 const P=[
