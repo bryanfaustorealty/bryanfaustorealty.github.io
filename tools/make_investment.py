@@ -33,6 +33,7 @@ for key, file, name, kind, town, sitef, lotsf, lk, brand in [
                   tcp=min(x['tcp'] for x in u), promo=promo, plabel=plabel,
                   until=L['exclusive']['untilText'] if o else '', rf=L.get('reservationFee', 20000), pr=S['project']))
 Pd = {p['key']: p for p in P}
+HMAX = max(x['area'] for x in J('data/lots.json')['lots'])
 total = sum(p['n'] for p in P)
 entry = min(P, key=lambda p: p['promo'] or p['tcp'])
 
@@ -41,7 +42,7 @@ def price_cell(p):
             if p['promo'] else f'{peso(p["tcp"])}<br><span>official TCP</span>')
 
 GOAL = {
-    'hampton': 'Land banking: hold a larger lot (typical 156 sqm) in a completed development, build later',
+    'hampton': f'Upgraders and land banking: big lots (typical 156 sqm, up to {HMAX:g}) in a low-density community',
     'ph5': 'Lowest entry price: smaller lots near Clark, cash or bank terms',
     'ph4': 'Own or rent out a finished 3-bedroom home near Clark',
     '100w': 'Ready-for-occupancy unit you can use or lease right after turnover, in Makati',
@@ -76,7 +77,7 @@ faq = [
 ]
 
 title = 'Real Estate Investment in Pampanga and Makati: Lots, House and Lot, Condo'
-desc = (f'{total} Filinvest properties for investors: lots in Bacolor and Mabalacat near Clark, house and lot in Mabalacat, and RFO condos in Makati. '
+desc = (f'{total} Filinvest properties for investors: lots in Bacolor and Mabalacat near Clark, house and lot in Mabalacat, and RFO condos in Makati. Big lots in a low-density community for upgraders. '
         f'Investment from {mil(entry["promo"] or entry["tcp"])}, with cash and bank terms. For OFWs, first-time investors and land banking.')
 
 ld_graph = [{"@type": "ItemList", "name": "Filinvest investment properties in Pampanga and Makati", "itemListElement": [
@@ -100,6 +101,7 @@ body = f'''  <div class="stats">
   <h2>Lot investment in Pampanga</h2>
   <div class="card">
     <p><b><a href="hampton-orchards.html">Hampton Orchards Phase 2</a></b> (Bacolor) and <b><a href="claremont-phase-5.html">Claremont Phase 5</a></b> (Mabalacat, near Clark) are lot-only, exclusive gated Filinvest subdivisions, each with a guarded entrance, clubhouse and pools. A lot has no building to maintain, and you can build when you're ready or hold it as land.</p>
+    <p><b>Upgrading to a bigger property?</b> Hampton Orchards is the low-density choice, with bigger lots and fewer homes per hectare.</p>
     <p>See prices and payment terms in <a href="affordable-lots-pampanga.html">affordable lots in Pampanga</a>.</p>
   </div>
 

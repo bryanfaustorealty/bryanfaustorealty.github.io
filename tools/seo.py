@@ -32,7 +32,8 @@ def promo_on(L):
 PAGES = [
   dict(file='hampton-orchards.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0524_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
        title='Hampton Orchards Phase 2 Lots for Sale, Bacolor, Pampanga | Filinvest',
-       kind='lot', town='Bacolor', what='residential lots', brand='Aspire by Filinvest', project='Hampton Orchards Phase 2'),
+       kind='lot', town='Bacolor', what='residential lots', brand='Aspire by Filinvest', project='Hampton Orchards Phase 2',
+       extra=' Low-density community with big lots, for upgraders.'),
   dict(file='claremont-phase-4.html', site='data/claremont-ph4/site.json', lots='data/claremont-ph4/lots.json', key='lots', hero='media/claremont-ph4/hero-wide.jpg', heroV='media/claremont-ph4/houses_0440_s011.jpg', cardSub='House and lot · Mabalacat, Pampanga · Filinvest', yc=.30, og='media/og-claremont-ph4.jpg',
        title='Claremont Phase 4 House and Lot for Sale, Mabalacat, Pampanga | Filinvest',
        kind='hl', town='Mabalacat City', what='Opal house-and-lot units', brand='Futura by Filinvest', project='Claremont Phase 4'),
@@ -83,6 +84,7 @@ def build(p):
     sizes = f"{min(areas):g}–{max(areas):g} sqm" if min(areas) != max(areas) else f"{min(areas):g} sqm"
     desc = f"{len(units)} available {p['what']} at {p['project']}, {p['town']}, Pampanga" if p['kind'] != 'condo' else f"{len(units)} available {p['what']} at {p['project']}, {pr['location']}"
     desc += f" from {p['brand']}" + (", an exclusive gated subdivision" if p['kind'] != 'condo' else "") + f". {sizes}, TCP from {mil(low)}."
+    desc += p.get('extra', '')
     if on and cash_low: desc += f" Exclusive promo until {L['exclusive']['untilText']}: cash from {mil(cash_low)}."
     elif on and promo_low: desc += f" Exclusive bank promo until {L['exclusive']['untilText']}: from {mil(promo_low)}."
     desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + (" For homebuyers, OFWs and investors." ) + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."

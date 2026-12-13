@@ -60,6 +60,14 @@ for p in PROJ:
              asof=L.get('priceListAsOfText', ''), rf=L.get('reservationFee', 20000))
 
 total = sum(p['n'] for p in PROJ)
+# density and big-lot figures (Hampton): homes per hectare from the fact sheet, lot sizes from the price list
+def _num(s): return float(str(s).split()[0].replace(',', ''))
+H = PROJ[0]; Hpr = H['pr']
+h_density = round(_num(Hpr.get('totalUnits') or Hpr['phaseUnits']) / _num(Hpr.get('totalArea') or Hpr['phaseArea']))
+C = PROJ[1]; Cpr = C['pr']
+c_density = round(_num(Cpr['phaseUnits']) / _num(Cpr['phaseArea'])) if Cpr.get('phaseUnits') and Cpr.get('phaseArea') else None
+h_big = sorted((x for p_, L_, x, on_ in allunits if p_ is H), key=lambda x: -x['area'])
+h_big_n = sum(1 for x in h_big if x['area'] >= 180)
 tcp_lo = min(p['tcp'][0] for p in PROJ)
 sqm_lo = min(p['sqm'][0] for p in PROJ); sqm_hi = max(p['sqm'][1] for p in PROJ)
 promo = [p for p in PROJ if p['on'] and p['xcash']]
@@ -142,6 +150,12 @@ faq = [
      'It can be, if you can hold it for several years and the payments fit your budget. A lot in a developed subdivision near Clark is easier to build on or resell than raw land, '
      'since roads, utilities and the title are handled by the developer. No one can guarantee future prices.'),
     ('Is this an exclusive subdivision?', 'Yes. Hampton Orchards and Claremont are gated Filinvest subdivisions with a guarded entrance, a clubhouse and adult and kiddie pools, which makes them among the exclusive subdivisions in Pampanga in this price range.'),
+    ('Is there a big lot for sale in Pampanga?',
+     f'Yes. Hampton Orchards Phase 2 in Bacolor has lots from {H["area"][0]:g} to {H["area"][1]:g} sqm (typical {Hpr.get("typicalLot","").replace(" sqm±"," sqm")}), '
+     f'with {h_big_n} lots of 180 sqm or more available now. It suits upgraders who want room for a bigger house and garden.'),
+    ('Which subdivision is low density?',
+     f'Hampton Orchards has about {h_density} homes per hectare (932 homes on 32 hectares)'
+     + (f', compared with about {c_density} at Claremont Phase 5' if c_density else '') + '. Fewer homes per hectare means bigger lots and quieter streets.'),
     ('Who do I pay?',
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
@@ -151,7 +165,7 @@ title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo' 
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
         f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}, {k(sqm_lo)}–{k(sqm_hi)}/sqm'
         + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
-        + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Exclusive gated subdivisions near Clark, for families, OFWs and investment.')
+        + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Exclusive gated subdivisions near Clark, big lots in a low-density community for upgraders, for families, OFWs and investment.')
 
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#page", "url": URL, "name": title, "description": desc, "inLanguage": "en-PH",
@@ -270,6 +284,17 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <tbody>{''.join(trs)}</tbody>
   </table></div>
   <p class="note">TCP includes miscellaneous fees and VAT. Crossed-out price: TCP; bold: exclusive promo cash, net of the {peso(rf)} reservation fee. Bank estimate: 87.5% loan at 6.75% over 15 years, subject to bank approval. Price lists as of {esc(asof)}. Units sell fast, so message me to confirm availability.</p>
+
+  <h2>Big lots in a low-density community, for upgraders</h2>
+  <div class="card">
+    <p>Moving up from a townhouse, a small lot or a condo? <b><a href="hampton-orchards.html">Hampton Orchards</a></b> is the low-density choice: about {h_density} homes per hectare{f", against about {c_density} at Claremont Phase 5" if c_density else ""}, with a typical lot of {esc(Hpr.get("typicalLot","").replace(" sqm±"," sqm"))} and lots up to {H["area"][1]:g} sqm.</p>
+    <ul>
+      <li><b>Room to build bigger:</b> space for a larger house, a garden, a carport for two cars or a future extension.</li>
+      <li><b>Fewer neighbors, quieter streets:</b> fewer homes per hectare in a {esc(Hpr.get("theme","Spanish Mediterranean"))}-themed gated subdivision with a clubhouse, pools and a mango orchard.</li>
+      <li><b>{h_big_n} lots of 180 sqm or more</b> available now, the biggest at {h_big[0]["area"]:g} sqm (Block {h_big[0]["b"]} Lot {h_big[0]["l"]}).</li>
+    </ul>
+    <p>Prefer a lower entry price? <a href="claremont-phase-5.html">Claremont Phase 5</a> has smaller lots (typical {esc(Cpr.get("typicalLot","").replace(" sqm±"," sqm"))}) near Clark.</p>
+  </div>
 
   <h2>Lots for sale near Clark</h2>
   <div class="card">

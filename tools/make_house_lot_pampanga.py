@@ -92,6 +92,7 @@ faq = [
 ]
 
 from guide_common import faq_html, faq_ld
+HMAX = max(x['area'] for x in J('data/lots.json')['lots'])
 title = (f'Affordable House and Lot in Pampanga Near Clark, from {peso(b15_lo)}/mo' if b15_lo
          else f'Affordable House and Lot in Pampanga Near Clark, from {mil(tcp_lo)}')
 desc = (f'{n} Filinvest house and lot units for sale at Claremont Phase 4, Mabalacat City, Pampanga, near Clark. '
@@ -169,7 +170,7 @@ body = f'''  <div class="stats">
   <div class="card">
     <p><b>A lot</b> costs less upfront and lets you build on your own timeline and design, but you'll pay for and manage the construction separately.</p>
     <p><b>A house and lot</b> costs more upfront, but one loan covers everything and you move in after turnover, without managing a contractor.</p>
-    <p>If a lot fits your plans better, see <a href="affordable-lots-pampanga.html">affordable lots in Pampanga</a>.</p>
+    <p>Upgrading and want more space? <a href="hampton-orchards.html">Hampton Orchards</a> has big lots (up to {HMAX:g} sqm) in a low-density community where you can build your own bigger home. If a lot fits your plans better, see <a href="affordable-lots-pampanga.html">affordable lots in Pampanga</a>.</p>
   </div>
 
   <h2>For OFWs, families abroad and investors</h2>
