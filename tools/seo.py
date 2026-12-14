@@ -231,3 +231,5 @@ import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_lots_pampanga.py')], cwd=SITE, check=True)
 for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py', 'make_investment.py', 'make_guides_hub.py', 'sitefoot.py'):
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), b)], cwd=SITE, check=True)
+# Site plans with available lots pinned (sent by the Messenger bot). Never fails the sync.
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_pinned_plans.py')], cwd=SITE, check=False)
