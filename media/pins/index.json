@@ -11,7 +11,9 @@
   ],
   "ranges": [
    {
-    "img": "media/pins/hampton-156-156.jpg",
+    "imgs": [
+     "media/pins/hampton-156-156.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -60,7 +62,9 @@
     "max": 156
    },
    {
-    "img": "media/pins/hampton-156-164.jpg",
+    "imgs": [
+     "media/pins/hampton-156-164.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -116,7 +120,9 @@
     "max": 164
    },
    {
-    "img": "media/pins/hampton-156-165.jpg",
+    "imgs": [
+     "media/pins/hampton-156-165.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -186,7 +192,9 @@
     "max": 165
    },
    {
-    "img": "media/pins/hampton-156-167.jpg",
+    "imgs": [
+     "media/pins/hampton-156-167.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -263,7 +271,9 @@
     "max": 167
    },
    {
-    "img": "media/pins/hampton-156-180.jpg",
+    "imgs": [
+     "media/pins/hampton-156-180.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -347,7 +357,9 @@
     "max": 180
    },
    {
-    "img": "media/pins/hampton-156-192.jpg",
+    "imgs": [
+     "media/pins/hampton-156-192.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -445,7 +457,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-164-164.jpg",
+    "imgs": [
+     "media/pins/hampton-164-164.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -459,7 +473,9 @@
     "max": 164
    },
    {
-    "img": "media/pins/hampton-164-165.jpg",
+    "imgs": [
+     "media/pins/hampton-164-165.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -487,7 +503,9 @@
     "max": 165
    },
    {
-    "img": "media/pins/hampton-164-167.jpg",
+    "imgs": [
+     "media/pins/hampton-164-167.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -522,7 +540,9 @@
     "max": 167
    },
    {
-    "img": "media/pins/hampton-164-180.jpg",
+    "imgs": [
+     "media/pins/hampton-164-180.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -564,7 +584,9 @@
     "max": 180
    },
    {
-    "img": "media/pins/hampton-164-192.jpg",
+    "imgs": [
+     "media/pins/hampton-164-192.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -620,7 +642,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-165-165.jpg",
+    "imgs": [
+     "media/pins/hampton-165-165.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -641,7 +665,9 @@
     "max": 165
    },
    {
-    "img": "media/pins/hampton-165-167.jpg",
+    "imgs": [
+     "media/pins/hampton-165-167.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -669,7 +695,9 @@
     "max": 167
    },
    {
-    "img": "media/pins/hampton-165-180.jpg",
+    "imgs": [
+     "media/pins/hampton-165-180.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -704,7 +732,9 @@
     "max": 180
    },
    {
-    "img": "media/pins/hampton-165-192.jpg",
+    "imgs": [
+     "media/pins/hampton-165-192.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -753,7 +783,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-167-167.jpg",
+    "imgs": [
+     "media/pins/hampton-167-167.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -767,7 +799,9 @@
     "max": 167
    },
    {
-    "img": "media/pins/hampton-167-180.jpg",
+    "imgs": [
+     "media/pins/hampton-167-180.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -788,7 +822,9 @@
     "max": 180
    },
    {
-    "img": "media/pins/hampton-167-192.jpg",
+    "imgs": [
+     "media/pins/hampton-167-192.jpg"
+    ],
     "lots": [
      {
       "b": 19,
@@ -823,7 +859,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-180-180.jpg",
+    "imgs": [
+     "media/pins/hampton-180-180.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -837,7 +875,9 @@
     "max": 180
    },
    {
-    "img": "media/pins/hampton-180-192.jpg",
+    "imgs": [
+     "media/pins/hampton-180-192.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -865,7 +905,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-192-192.jpg",
+    "imgs": [
+     "media/pins/hampton-192-192.jpg"
+    ],
     "lots": [
      {
       "b": 22,
@@ -886,7 +928,9 @@
     "max": 192
    },
    {
-    "img": "media/pins/hampton-288-288.jpg",
+    "imgs": [
+     "media/pins/hampton-288-288.jpg"
+    ],
     "lots": [
      {
       "b": 6,
@@ -901,7 +945,9 @@
    }
   ],
   "options": {
-   "img": "media/pins/hampton-options.jpg",
+   "imgs": [
+    "media/pins/hampton-options.jpg"
+   ],
    "lots": [
     {
      "b": 6,
@@ -947,126 +993,128 @@
   ],
   "ranges": [
    {
-    "img": "media/pins/claremont-ph4-88-88.jpg",
+    "imgs": [
+     "media/pins/claremont-ph4-88-88.jpg"
+    ],
     "lots": [
      {
       "b": 2,
       "l": 49,
       "area": 88,
-      "price": 4397100,
-      "priceLabel": "spot cash"
+      "price": 3472400,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 2,
       "l": 52,
       "area": 88,
-      "price": 4397100,
-      "priceLabel": "spot cash"
+      "price": 3472400,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 2,
       "l": 53,
       "area": 88,
-      "price": 4397100,
-      "priceLabel": "spot cash"
+      "price": 3472400,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 2,
       "l": 13,
       "area": 88,
-      "price": 4480300,
-      "priceLabel": "spot cash"
+      "price": 3537600,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 15,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 19,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 21,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 27,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 29,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 3,
       "l": 33,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 11,
       "l": 52,
       "area": 88,
-      "price": 4562500,
-      "priceLabel": "spot cash"
+      "price": 3602000,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 14,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 20,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 22,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 24,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 36,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      },
      {
       "b": 4,
       "l": 38,
       "area": 88,
-      "price": 4645600,
-      "priceLabel": "spot cash"
+      "price": 3667300,
+      "priceLabel": "bank promo price"
      }
     ],
     "min": 88,
@@ -1074,42 +1122,44 @@
    }
   ],
   "options": {
-   "img": "media/pins/claremont-ph4-options.jpg",
+   "imgs": [
+    "media/pins/claremont-ph4-options.jpg"
+   ],
    "lots": [
     {
      "b": 2,
      "l": 49,
      "area": 88,
-     "price": 4397100,
-     "priceLabel": "spot cash"
+     "price": 3472400,
+     "priceLabel": "bank promo price"
     },
     {
      "b": 3,
      "l": 15,
      "area": 88,
-     "price": 4562500,
-     "priceLabel": "spot cash"
+     "price": 3602000,
+     "priceLabel": "bank promo price"
     },
     {
      "b": 3,
      "l": 29,
      "area": 88,
-     "price": 4562500,
-     "priceLabel": "spot cash"
+     "price": 3602000,
+     "priceLabel": "bank promo price"
     },
     {
      "b": 4,
      "l": 20,
      "area": 88,
-     "price": 4645600,
-     "priceLabel": "spot cash"
+     "price": 3667300,
+     "priceLabel": "bank promo price"
     },
     {
      "b": 4,
      "l": 38,
      "area": 88,
-     "price": 4645600,
-     "priceLabel": "spot cash"
+     "price": 3667300,
+     "priceLabel": "bank promo price"
     }
    ]
   }
@@ -1123,7 +1173,9 @@
   ],
   "ranges": [
    {
-    "img": "media/pins/claremont-ph5-110-110.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-110-110.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -1151,7 +1203,9 @@
     "max": 110
    },
    {
-    "img": "media/pins/claremont-ph5-110-120.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-110-120.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -1228,7 +1282,9 @@
     "max": 120
    },
    {
-    "img": "media/pins/claremont-ph5-110-132.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-110-132.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -1389,7 +1445,9 @@
     "max": 132
    },
    {
-    "img": "media/pins/claremont-ph5-110-141.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-110-141.jpg"
+    ],
     "lots": [
      {
       "b": 5,
@@ -1564,7 +1622,9 @@
     "max": 141
    },
    {
-    "img": "media/pins/claremont-ph5-120-120.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-120-120.jpg"
+    ],
     "lots": [
      {
       "b": 18,
@@ -1620,7 +1680,9 @@
     "max": 120
    },
    {
-    "img": "media/pins/claremont-ph5-120-132.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-120-132.jpg"
+    ],
     "lots": [
      {
       "b": 18,
@@ -1760,7 +1822,9 @@
     "max": 132
    },
    {
-    "img": "media/pins/claremont-ph5-120-141.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-120-141.jpg"
+    ],
     "lots": [
      {
       "b": 18,
@@ -1914,7 +1978,9 @@
     "max": 141
    },
    {
-    "img": "media/pins/claremont-ph5-132-132.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-132-132.jpg"
+    ],
     "lots": [
      {
       "b": 3,
@@ -2005,7 +2071,9 @@
     "max": 132
    },
    {
-    "img": "media/pins/claremont-ph5-132-141.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-132-141.jpg"
+    ],
     "lots": [
      {
       "b": 3,
@@ -2110,7 +2178,9 @@
     "max": 141
    },
    {
-    "img": "media/pins/claremont-ph5-141-141.jpg",
+    "imgs": [
+     "media/pins/claremont-ph5-141-141.jpg"
+    ],
     "lots": [
      {
       "b": 17,
@@ -2132,7 +2202,9 @@
    }
   ],
   "options": {
-   "img": "media/pins/claremont-ph5-options.jpg",
+   "imgs": [
+    "media/pins/claremont-ph5-options.jpg"
+   ],
    "lots": [
     {
      "b": 18,
@@ -2167,6 +2239,137 @@
      "l": 17,
      "area": 141,
      "price": 3188600,
+     "priceLabel": "spot cash"
+    }
+   ]
+  }
+ },
+ "100west": {
+  "kind": "units",
+  "types": {
+   "1BR": {
+    "imgs": [
+     "media/100west/plan-1br.jpg"
+    ],
+    "lots": [
+     {
+      "u": "1924",
+      "type": "1BR",
+      "floor": 19,
+      "area": 29.79,
+      "price": 6030800,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "1620",
+      "type": "1BR",
+      "floor": 16,
+      "area": 31.74,
+      "price": 6457000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "3714",
+      "type": "1BR",
+      "floor": 37,
+      "area": 32.46,
+      "price": 7502600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "3406",
+      "type": "1BR",
+      "floor": 34,
+      "area": 32.79,
+      "price": 6744500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "1404",
+      "type": "1BR",
+      "floor": 14,
+      "area": 32.85,
+      "price": 7057600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "3735",
+      "type": "1BR",
+      "floor": 37,
+      "area": 37.13,
+      "price": 8553000,
+      "priceLabel": "spot cash"
+     }
+    ]
+   },
+   "2BR": {
+    "imgs": [
+     "media/100west/plan-2br.jpg"
+    ],
+    "lots": [
+     {
+      "u": "1512",
+      "type": "2BR",
+      "floor": 15,
+      "area": 47.86,
+      "price": 11834900,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "1612",
+      "type": "2BR",
+      "floor": 16,
+      "area": 47.86,
+      "price": 11851000,
+      "priceLabel": "spot cash"
+     }
+    ]
+   }
+  },
+  "options": {
+   "imgs": [
+    "media/100west/plan-1br.jpg",
+    "media/100west/plan-2br.jpg"
+   ],
+   "lots": [
+    {
+     "u": "1924",
+     "type": "1BR",
+     "floor": 19,
+     "area": 29.79,
+     "price": 6030800,
+     "priceLabel": "spot cash"
+    },
+    {
+     "u": "3406",
+     "type": "1BR",
+     "floor": 34,
+     "area": 32.79,
+     "price": 6744500,
+     "priceLabel": "spot cash"
+    },
+    {
+     "u": "2235",
+     "type": "1BR",
+     "floor": 22,
+     "area": 37.13,
+     "price": 7490600,
+     "priceLabel": "spot cash"
+    },
+    {
+     "u": "1435",
+     "type": "1BR",
+     "floor": 14,
+     "area": 37.13,
+     "price": 7950400,
+     "priceLabel": "spot cash"
+    },
+    {
+     "u": "1612",
+     "type": "2BR",
+     "floor": 16,
+     "area": 47.86,
+     "price": 11851000,
      "priceLabel": "spot cash"
     }
    ]

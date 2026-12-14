@@ -39,13 +39,19 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-def price(x):
-    """(amount, label) the bot quotes: Excel spot cash first, then the other promo prices."""
+def price(x, ex=None):
+    """(amount, label) the bot quotes. Excel prices only when the project has them (Bryan's rule):
+    Excel spot cash, or the Excel bank promo when the promo is bank-only (Claremont Phase 4).
+    Projects with no Excel computation (100 West) use the price list's spot cash."""
     xp = x.get('xp') or {}
-    for v, lab in ((xp.get('cash'), 'spot cash'), (x.get('cash'), 'spot cash'), (xp.get('btcp'), 'promo price'), (x.get('tcp'), 'TCP')):
-        if v:
-            return v, lab
-    return None, ''
+    if xp:
+        if xp.get('cash') and not (ex or {}).get('bankOnly'):
+            return xp['cash'], 'spot cash'
+        if xp.get('btcp'):
+            return xp['btcp'], 'bank promo price'
+    if x.get('cash'):
+        return x['cash'], 'spot cash'
+    return x.get('tcp'), 'TCP'
 
 
 def render(plan, lots, out, width=None, sizes=False):
@@ -122,13 +128,13 @@ def render(plan, lots, out, width=None, sizes=False):
     pass
 
 
-def options(lots, n=5):
+def options(lots, n=5, ex=None):
     """At least n lots spread across the price range (Bryan's rule): lowest, median, closest to the
     average, highest, then the lots halfway between them until there are n."""
-    by = sorted(lots, key=lambda x: (price(x)[0] or 9e12, x['area']))
+    by = sorted(lots, key=lambda x: (price(x, ex)[0] or 9e12, x.get('area', 0)))
     if len(by) <= n:
         return by
-    vals = [price(x)[0] or 0 for x in by]
+    vals = [price(x, ex)[0] or 0 for x in by]
     mean = sum(vals) / len(vals)
     picks = {0, len(by) // 2, len(by) - 1, min(range(len(by)), key=lambda i: abs(vals[i] - mean))}
     while len(picks) < n:  # fill the widest gap in the price order
@@ -141,19 +147,24 @@ def options(lots, n=5):
     return [by[i] for i in sorted(picks)]
 
 
-def entry(img, lots):
+def entry(img, lots, ex=None):
     out = []
-    for x in sorted(lots, key=lambda x: (x['area'], price(x)[0] or 0)):
-        v, lab = price(x)
-        out.append({'b': x['b'], 'l': x['l'], 'area': x['area'], 'price': v, 'priceLabel': lab})
-    return {'img': img, 'lots': out}
+    for x in sorted(lots, key=lambda x: (x.get('area', 0), price(x, ex)[0] or 0)):
+        v, lab = price(x, ex)
+        if 'u' in x:
+            out.append({'u': x['u'], 'type': x['type'], 'floor': x.get('floor'), 'area': x['area'], 'price': v, 'priceLabel': lab})
+        else:
+            out.append({'b': x['b'], 'l': x['l'], 'area': x['area'], 'price': v, 'priceLabel': lab})
+    return {'imgs': img if isinstance(img, list) else [img], 'lots': out}
 
 
 os.makedirs(os.path.join(SITE, PINS), exist_ok=True)
 index = {}
 for key, plan, data, out in PLANS:
     try:
-        lots = [x for x in json.load(open(os.path.join(SITE, data), encoding='utf-8'))['lots'] if 'x' in x and 'y' in x]
+        D = json.load(open(os.path.join(SITE, data), encoding='utf-8'))
+        ex = D.get('exclusive')
+        lots = [x for x in D['lots'] if 'x' in x and 'y' in x]
         render(plan, lots, out)
         for f in os.listdir(os.path.join(SITE, PINS)):  # drop sets for sizes that are gone
             if f.startswith(key + '-') and f.endswith('.jpg'):
@@ -165,12 +176,26 @@ for key, plan, data, out in PLANS:
                 sel = [x for x in lots if a <= x['area'] <= b]
                 img = f'{PINS}/{key}-{a}-{b}.jpg'
                 render(plan, sel, img, BOT_WIDTH, sizes=True)
-                ranges.append(dict(entry(img, sel), min=a, max=b))
-        opt = options(lots)
+                ranges.append(dict(entry(img, sel, ex), min=a, max=b))
+        opt = options(lots, ex=ex)
         img = f'{PINS}/{key}-options.jpg'
         render(plan, opt, img, BOT_WIDTH, sizes=True)
-        index[key] = {'sizes': sizes, 'ranges': ranges, 'options': entry(img, opt)}
+        index[key] = {'sizes': sizes, 'ranges': ranges, 'options': entry(img, opt, ex)}
     except Exception as e:  # one bad project must not stop the others or the sync
         print('make_pinned_plans: skipped', key, '-', e)
+# 100 West (condo): no site plan, so the bot sends the unit-type floor plan plus units of that type.
+try:
+    U = json.load(open(os.path.join(SITE, 'data/100west/units.json'), encoding='utf-8'))['units']
+    plan_img = {'1BR': 'media/100west/plan-1br.jpg', '2BR': 'media/100west/plan-2br.jpg'}
+    types = {}
+    for t in sorted({u['type'] for u in U}):
+        sel = [u for u in U if u['type'] == t]
+        sel = options(sel, n=6) if len(sel) > 6 else sel
+        types[t] = entry([plan_img[t]] if t in plan_img else [], sel)
+    opt = options(U)
+    index['100west'] = {'kind': 'units', 'types': types,
+                        'options': entry([plan_img[t] for t in sorted({u['type'] for u in opt}) if t in plan_img], opt)}
+except Exception as e:
+    print('make_pinned_plans: skipped 100west -', e)
 json.dump(index, open(os.path.join(SITE, PINS, 'index.json'), 'w', encoding='utf-8'), indent=1)
-print('make_pinned_plans: index', {k: len(v['ranges']) + 1 for k, v in index.items()}, 'bot images')
+print('make_pinned_plans: index', {k: len(v.get('ranges', [])) + 1 for k, v in index.items()}, 'bot images')
