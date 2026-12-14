@@ -3,18 +3,25 @@
 
 Run from the site root:  python3 tools/make_pinned_plans.py
 (seo.py runs it after every sync, so the pins follow the lots.json files.)
-Writes media/.../site-plan-available.jpg next to each site-plan.jpg.
+Writes media/.../site-plan-available.jpg next to each site-plan.jpg (all available lots, for the site),
+plus the Messenger bot's sets in media/pins/ (the bot never sends the all-lots plan on its own):
+  <key>-<a>-<b>.jpg  lots from a sqm up to b sqm, for every range of the available sizes up to MAX_SPAN wide
+  <key>-options.jpg  5 options when the client has no size in mind (lowest price per size first)
+  index.json         which lots each image pins, so the bot lists exactly those
 Pins use each lot's x/y (percent of the image), the same positions the project pages use.
 If Pillow is missing it prints a warning and exits 0, so the sync never fails on it.
 """
 import json, os, sys
 
 SITE = '.'
-PLANS = [  # (site plan image, lots file, output)
-    ('media/site-plan.jpg', 'data/lots.json', 'media/site-plan-available.jpg'),
-    ('media/claremont-ph4/site-plan.jpg', 'data/claremont-ph4/lots.json', 'media/claremont-ph4/site-plan-available.jpg'),
-    ('media/claremont-ph5/site-plan.jpg', 'data/claremont-ph5/lots.json', 'media/claremont-ph5/site-plan-available.jpg'),
+PLANS = [  # (bot key, site plan image, lots file, output)
+    ('hampton', 'media/site-plan.jpg', 'data/lots.json', 'media/site-plan-available.jpg'),
+    ('claremont-ph4', 'media/claremont-ph4/site-plan.jpg', 'data/claremont-ph4/lots.json', 'media/claremont-ph4/site-plan-available.jpg'),
+    ('claremont-ph5', 'media/claremont-ph5/site-plan.jpg', 'data/claremont-ph5/lots.json', 'media/claremont-ph5/site-plan-available.jpg'),
 ]
+PINS = 'media/pins'
+BOT_WIDTH = 1600
+MAX_SPAN = 40  # size ranges up to 40 sqm wide (e.g. 150 to 190); wider asks get the closest range  # bot images are smaller so Messenger loads them fast
 GREEN, DARK = (22, 163, 74), (20, 83, 45)
 
 try:
@@ -32,7 +39,16 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-def render(plan, data, out):
+def price(x):
+    """(amount, label) the bot quotes: Excel spot cash first, then the other promo prices."""
+    xp = x.get('xp') or {}
+    for v, lab in ((xp.get('cash'), 'spot cash'), (x.get('cash'), 'spot cash'), (xp.get('btcp'), 'promo price'), (x.get('tcp'), 'TCP')):
+        if v:
+            return v, lab
+    return None, ''
+
+
+def render(plan, lots, out, width=None):
     im = Image.open(os.path.join(SITE, plan)).convert('RGB')
     # Soften the map a little so the pins stand out.
     im = ImageEnhance.Color(im).enhance(0.6)
@@ -41,7 +57,6 @@ def render(plan, data, out):
     d = ImageDraw.Draw(im)
     s = W / 2400
     f = font(int(30 * s))
-    lots = json.load(open(os.path.join(SITE, data), encoding='utf-8'))['lots']
     pins = [(x['x'] / 100 * W, x['y'] / 100 * H, x) for x in lots if 'x' in x and 'y' in x]
     # Ring around each lot; the lot number and size stay readable inside it.
     # Narrow lots (e.g. 88 sqm rows) get a smaller ring so it doesn't spill onto the next lot.
@@ -103,12 +118,57 @@ def render(plan, data, out):
     d2.text((100 * s, band / 2 - 24 * s), 'Available lots (green circle)', font=lg, fill=DARK)
     d2.line([0, band - lw, W, band - lw], fill=(210, 220, 214), width=lw)
     im = out_im
-    im.save(os.path.join(SITE, out), quality=85)
-    print('make_pinned_plans:', out, len(pins), 'lots pinned')
+    if width and im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im.save(os.path.join(SITE, out), quality=85 if not width else 80)
+    pass
 
 
-for plan, data, out in PLANS:
+def options(lots, n=5):
+    """At least n lots: the lowest-priced lot of each size first (variety), then the next cheapest."""
+    by = sorted(lots, key=lambda x: (price(x)[0] or 9e12))
+    pick, seen = [], set()
+    for x in by:
+        if x['area'] not in seen:
+            pick.append(x); seen.add(x['area'])
+    for x in by:
+        if len(pick) >= n:
+            break
+        if x not in pick:
+            pick.append(x)
+    return sorted(pick[:max(n, len(seen))] if len(seen) > n else pick[:n], key=lambda x: (x['b'], x['l']))
+
+
+def entry(img, lots):
+    out = []
+    for x in sorted(lots, key=lambda x: (x['area'], price(x)[0] or 0)):
+        v, lab = price(x)
+        out.append({'b': x['b'], 'l': x['l'], 'area': x['area'], 'price': v, 'priceLabel': lab})
+    return {'img': img, 'lots': out}
+
+
+os.makedirs(os.path.join(SITE, PINS), exist_ok=True)
+index = {}
+for key, plan, data, out in PLANS:
     try:
-        render(plan, data, out)
-    except Exception as e:  # one bad file must not stop the others or the sync
-        print('make_pinned_plans: skipped', out, '-', e)
+        lots = [x for x in json.load(open(os.path.join(SITE, data), encoding='utf-8'))['lots'] if 'x' in x and 'y' in x]
+        render(plan, lots, out)
+        for f in os.listdir(os.path.join(SITE, PINS)):  # drop sets for sizes that are gone
+            if f.startswith(key + '-') and f.endswith('.jpg'):
+                os.remove(os.path.join(SITE, PINS, f))
+        sizes = sorted({x['area'] for x in lots})
+        ranges = []
+        for i, a in enumerate(sizes):
+            for b in [b for b in sizes[i:] if b - a <= MAX_SPAN]:
+                sel = [x for x in lots if a <= x['area'] <= b]
+                img = f'{PINS}/{key}-{a}-{b}.jpg'
+                render(plan, sel, img, BOT_WIDTH)
+                ranges.append(dict(entry(img, sel), min=a, max=b))
+        opt = options(lots)
+        img = f'{PINS}/{key}-options.jpg'
+        render(plan, opt, img, BOT_WIDTH)
+        index[key] = {'sizes': sizes, 'ranges': ranges, 'options': entry(img, opt)}
+    except Exception as e:  # one bad project must not stop the others or the sync
+        print('make_pinned_plans: skipped', key, '-', e)
+json.dump(index, open(os.path.join(SITE, PINS, 'index.json'), 'w', encoding='utf-8'), indent=1)
+print('make_pinned_plans: index', {k: len(v['ranges']) + 1 for k, v in index.items()}, 'bot images')
