@@ -219,12 +219,13 @@ out.append((BASE + 'affordable-lots-pampanga.html', ''))
 out.append((BASE + 'affordable-house-and-lot-pampanga.html', ''))
 out.append((BASE + 'affordable-condo-makati.html', ''))
 out.append((BASE + 'real-estate-investment-pampanga-makati.html', ''))
-for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]):
+out.append((BASE + 'guides.html', ''))
+for (u, _), pr in zip(out, [1.0, 0.9, 0.9, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9, 0.7]):
     sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>')
 sm.append('</urlset>')
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
 for u, d in out: print(u, '\n  ', d)
 import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_about.py')], cwd=SITE, check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_lots_pampanga.py')], cwd=SITE, check=True)
-for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py', 'make_investment.py'):
+for b in ('make_house_lot_pampanga.py', 'make_condo_makati.py', 'make_investment.py', 'make_guides_hub.py', 'sitefoot.py'):
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), b)], cwd=SITE, check=True)
