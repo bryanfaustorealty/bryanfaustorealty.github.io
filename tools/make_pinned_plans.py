@@ -43,9 +43,15 @@ def render(plan, data, out):
     f = font(int(30 * s))
     lots = json.load(open(os.path.join(SITE, data), encoding='utf-8'))['lots']
     pins = [(x['x'] / 100 * W, x['y'] / 100 * H, x) for x in lots if 'x' in x and 'y' in x]
-    r = 16 * s
+    # Ring around each lot; the lot number and size stay readable inside it.
+    # Narrow lots (e.g. 88 sqm rows) get a smaller ring so it doesn't spill onto the next lot.
+    def ring(i):
+        cx, cy, _ = pins[i]
+        near = min([((cx - a) ** 2 + (cy - b) ** 2) ** 0.5 for j, (a, b, _) in enumerate(pins) if j != i] or [1e9])
+        return max(14 * s, min(34 * s, near * 0.46))
+    radii = [ring(i) for i in range(len(pins))]
     placed = []
-    for cx, cy, _ in pins:
+    for (cx, cy, _), r in zip(pins, radii):
         placed.append((cx - r, cy - r, cx + r, cy + r))
 
     def hit(b):
@@ -53,7 +59,7 @@ def render(plan, data, out):
 
     px, py = 10 * s, 6 * s
     lw = max(2, int(3 * s))
-    for cx, cy, x in pins:
+    for (cx, cy, x), r in zip(pins, radii):
         label = f"B{x['b']} L{x['l']}"
         tw = d.textlength(label, font=f)
         bw, bh = tw + 2 * px, f.size + 2 * py
@@ -70,20 +76,31 @@ def render(plan, data, out):
         ok = lambda a, b: 0 <= a and a + bw <= W and 0 <= b and b + bh <= H and not hit((a - 3 * s, b - 3 * s, a + bw + 3 * s, b + bh + 3 * s))
         lx, ly = next(((a, b) for a, b in cands if ok(a, b)), cands[0])
         bx = (lx, ly, lx + bw, ly + bh)
-        d.line([cx, cy, min(max(cx, bx[0]), bx[2]), min(max(cy, bx[1]), bx[3])], fill=DARK, width=lw)
+        ex, ey = min(max(cx, bx[0]), bx[2]), min(max(cy, bx[1]), bx[3])
+        dd = max(1, ((ex - cx) ** 2 + (ey - cy) ** 2) ** 0.5)
+        if dd > r:
+            d.line([cx + (ex - cx) * r / dd, cy + (ey - cy) * r / dd, ex, ey], fill=DARK, width=lw)
         d.rounded_rectangle(bx, radius=10 * s, fill='white', outline=DARK, width=lw)
         d.text((lx + px, ly + py - 2 * s), label, font=f, fill=DARK)
         placed.append((bx[0] - 3 * s, bx[1] - 3 * s, bx[2] + 3 * s, bx[3] + 3 * s))
-    for cx, cy, _ in pins:  # pins on top of the leader lines
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GREEN, outline='white', width=int(4 * s))
+    # See-through green fill plus a solid ring, so the printed lot size is not covered.
+    ov = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for (cx, cy, _), r in zip(pins, radii):
+        od.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GREEN + (55,))
+    im.paste(Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'))
+    d = ImageDraw.Draw(im)
+    for (cx, cy, _), r in zip(pins, radii):
+        d.ellipse([cx - r - 2 * s, cy - r - 2 * s, cx + r + 2 * s, cy + r + 2 * s], outline='white', width=int(3 * s))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GREEN, width=max(3, int(min(6 * s, r / 4))))
     # Legend in a white band above the plan, so it never covers the logo.
     lg = font(int(40 * s))
     band = int(120 * s)
     out_im = Image.new('RGB', (W, H + band), 'white')
     out_im.paste(im, (0, band))
     d2 = ImageDraw.Draw(out_im)
-    d2.ellipse([40 * s, band / 2 - 20 * s, 80 * s, band / 2 + 20 * s], fill=GREEN)
-    d2.text((100 * s, band / 2 - 24 * s), 'Available lots (green)', font=lg, fill=DARK)
+    d2.ellipse([40 * s, band / 2 - 20 * s, 80 * s, band / 2 + 20 * s], fill=(200, 235, 210), outline=GREEN, width=int(6 * s))
+    d2.text((100 * s, band / 2 - 24 * s), 'Available lots (green circle)', font=lg, fill=DARK)
     d2.line([0, band - lw, W, band - lw], fill=(210, 220, 214), width=lw)
     im = out_im
     im.save(os.path.join(SITE, out), quality=85)
