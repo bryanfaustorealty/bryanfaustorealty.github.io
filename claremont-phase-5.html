@@ -73,7 +73,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 @media(max-width:700px){.hero{height:82svh;min-height:540px}.hero h1{font-size:38px}}
 </style>
 <section class="hero" aria-label="Claremont Phase 5 drone view">
-  <picture><source media="(max-width:700px)" srcset="media/claremont-ph5/road_0437_s009.jpg"><img src="media/claremont-ph5/hero-wide.jpg" alt="Drone view down the main road of Claremont Phase 5, with open lots on both sides"></picture>
+  <picture><source media="(max-width:700px)" srcset="media/claremont-ph5/road_0437_t11.jpg"><img src="media/claremont-ph5/hero-wide.jpg" alt="Drone view down the main road of Claremont Phase 5, with open lots on both sides"></picture>
   <video id="heroVid" class="motion" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="media/claremont-ph5/hero-wide.jpg"></video>
   <div class="cap"><div class="wrap">
     <span class="pill">Lot Only · Residential</span>
@@ -290,7 +290,7 @@ let L,S,st={sort:'price',persona:null,all:false,sel:null,amen:'gate',pin:null};
 
 // hero video by screen size
 const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/claremont-ph5/road_0437_s009.mp4':'media/claremont-ph5/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/claremont-ph5/road_0437_s009.jpg':'media/claremont-ph5/hero-wide.jpg';hv.play().catch(()=>{})}};
+const setHero=()=>{if(still.matches)return;const src=mq.matches?'media/claremont-ph5/road_0437_t11.mp4':'media/claremont-ph5/hero-wide.mp4';if(hv.getAttribute('src')!==src){hv.src=src;hv.poster=mq.matches?'media/claremont-ph5/road_0437_t11.jpg':'media/claremont-ph5/hero-wide.jpg';hv.play().catch(()=>{})}};
 setHero();mq.addEventListener('change',setHero);
 
 Promise.all([fetch('data/claremont-ph5/lots.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/claremont-ph5/site.json',{cache:'no-cache'}).then(r=>r.json())]).then(([l,s])=>{L=l;S=s;init()}).catch(()=>{$('#grid').innerHTML='<p>Could not load the lot list. Please refresh the page.</p>'});
@@ -386,7 +386,7 @@ function drawStage(){
   const a=S.amenities.find(x=>x.id===st.amen),mot=!still.matches;
   const media=a.v||a.p;
   $('#stage').innerHTML=(media?`<img loading="lazy" decoding="async" class="bgb" src="${esc(a.p)}" alt="" aria-hidden="true"><img loading="lazy" decoding="async" class="fg${a.v?'':' cover'}" src="${esc(a.p)}" alt="${esc(a.n)} at Claremont">${a.v&&mot?`<video src="${esc(a.v)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true" poster="${esc(a.p)}"></video>`:''}`
-    :`<img loading="lazy" decoding="async" class="bgb" src="media/claremont-ph5/road_0437_s009.jpg" alt="" aria-hidden="true"><div class="soon"><b style="font-size:18px">Clip coming soon</b><span style="font-size:14px;color:#CBD5E1">Message me and I'll send photos of the ${esc(a.n.toLowerCase())}.</span></div>`)
+    :`<img loading="lazy" decoding="async" class="bgb" src="media/claremont-ph5/road_0437_t11.jpg" alt="" aria-hidden="true"><div class="soon"><b style="font-size:18px">Clip coming soon</b><span style="font-size:14px;color:#CBD5E1">Message me and I'll send photos of the ${esc(a.n.toLowerCase())}.</span></div>`)
     +`<div class="scap"><div><b>${esc(a.n)}</b><small>${esc(a.kind||'No clip yet')}</small></div>${a.at&&a.at.length?'<button class="ghost" data-showmap>Show on site plan</button>':''}</div>`;
   const v=$('#stage video');if(v)v.play().catch(()=>{});
   $('#amen').innerHTML=S.amenities.map(x=>`<li><button data-am="${x.id}" aria-pressed="${x.id===st.amen}">${esc(x.n)}<i class="${x.v?'v':x.p?'p':''}">${x.v?'Video':x.p?'Photo':'Soon'}</i></button></li>`).join('')}

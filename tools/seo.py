@@ -37,7 +37,7 @@ PAGES = [
   dict(file='claremont-phase-4.html', site='data/claremont-ph4/site.json', lots='data/claremont-ph4/lots.json', key='lots', hero='media/claremont-ph4/hero-wide.jpg', heroV='media/claremont-ph4/houses_0440_s011.jpg', cardSub='House and lot · Mabalacat, Pampanga · Filinvest', yc=.30, og='media/og-claremont-ph4.jpg',
        title='Claremont Phase 4 House and Lot for Sale, Mabalacat, Pampanga | Filinvest',
        kind='hl', town='Mabalacat City', what='Opal house-and-lot units', brand='Futura by Filinvest', project='Claremont Phase 4'),
-  dict(file='claremont-phase-5.html', site='data/claremont-ph5/site.json', lots='data/claremont-ph5/lots.json', key='lots', hero='media/claremont-ph5/hero-wide.jpg', heroV='media/claremont-ph5/road_0437_s009.jpg', cardSub='Lots for sale · Mabalacat, Pampanga · Filinvest', yc=.35, og='media/og-claremont-ph5.jpg',
+  dict(file='claremont-phase-5.html', site='data/claremont-ph5/site.json', lots='data/claremont-ph5/lots.json', key='lots', hero='media/claremont-ph5/hero-wide.jpg', heroV='media/claremont-ph5/road_0437_t11.jpg', cardSub='Lots for sale · Mabalacat, Pampanga · Filinvest', yc=.35, og='media/og-claremont-ph5.jpg',
        title='Claremont Phase 5 Lots for Sale, Mabalacat, Pampanga | Filinvest',
        kind='lot', town='Mabalacat City', what='residential lots', brand='Futura by Filinvest', project='Claremont Phase 5'),
   dict(file='100west.html', site='data/100west/site.json', lots='data/100west/units.json', key='units', hero='media/100west/hero-wide.jpg', heroV='media/100west/tower_0503_s003.jpg', cardSub='Condo units · Gil Puyat Ave, Makati · Filinvest', yc=.45, og='media/og-100west.jpg',
@@ -160,7 +160,9 @@ def build(p):
                            ('condo', ('affordable-condo-makati.html', 'Affordable condo in Makati'))) if kk != p['kind'] for g in [gg]]
     G += [('real-estate-investment-pampanga-makati.html', 'Real estate investment')]
     guides = '<!--seo:guides--><span style="display:block;margin-top:8px"><b>Buyer guides:</b> ' + ' · '.join(f'<a href="{a}" style="color:#fff;font-weight:600">{t} →</a>' for a, t in G) + '</span><!--/seo:guides-->'
-    if '<!--seo:guides-->' in h:
+    if '<!--site:footer-->' in h:
+        pass  # guide links now live in the site footer (tools/sitefoot.py)
+    elif '<!--seo:guides-->' in h:
         h = re.sub(r'<!--seo:guides-->.*?<!--/seo:guides-->', lambda m: guides, h, flags=re.S)
     else:
         h, nn = re.subn(r'(<p class="xlink"[^>]*>.*?)(</p>)', lambda m: m.group(1) + guides + m.group(2), h, count=1, flags=re.S); assert nn == 1, p['file']
