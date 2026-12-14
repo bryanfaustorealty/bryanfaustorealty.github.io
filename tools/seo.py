@@ -30,7 +30,7 @@ def promo_on(L):
     return bool(x and TODAY <= datetime.date.fromisoformat(x['until']))
 
 PAGES = [
-  dict(file='hampton-orchards.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0524_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
+  dict(file='hampton-orchards.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0085_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
        title='Hampton Orchards Phase 2 Lots for Sale, Bacolor, Pampanga | Filinvest',
        kind='lot', town='Bacolor', what='residential lots', brand='Aspire by Filinvest', project='Hampton Orchards Phase 2',
        extra=' Low-density community with big lots, for upgraders.'),
