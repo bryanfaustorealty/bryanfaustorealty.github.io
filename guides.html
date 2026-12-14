@@ -4,8 +4,12 @@
 <!--ga--><script async src="https://www.googletagmanager.com/gtag/js?id=G-57LHDGH7SX"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-57LHDGH7SX');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/m\.me|facebook\.com|messenger/i.test(h)?'messenger':/^viber:/i.test(h)?'viber':/^tel:/i.test(h)?'call':/^mailto:/i.test(h)?'email':'';if(!m)return;gtag('event','generate_lead',{method:m,link_text:(a.textContent||'').trim().slice(0,60),page:location.pathname});},true);
-</script><!--/ga-->
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=/m\.me|facebook\.com|messenger/i.test(h)?'messenger':/^viber:/i.test(h)?'viber':/^tel:/i.test(h)?'call':/^mailto:/i.test(h)?'email':'';if(!m)return;gtag('event','generate_lead',{method:m,link_text:(a.textContent||'').trim().slice(0,60),page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:m,content_category:location.pathname});},true);
+</script><!-- Meta Pixel Code --><script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1958182601829464');fbq('track','PageView');
+</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1958182601829464&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+<!--/ga-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buyer Guides: Lots, House and Lot, and Condos in Pampanga and Makati | Bryan Eduard Fausto</title>
