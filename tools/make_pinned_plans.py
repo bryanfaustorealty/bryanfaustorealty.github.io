@@ -20,7 +20,7 @@ PLANS = [  # (bot key, site plan image, lots file, output)
     ('claremont-ph5', 'media/claremont-ph5/site-plan.jpg', 'data/claremont-ph5/lots.json', 'media/claremont-ph5/site-plan-available.jpg'),
 ]
 PINS = 'media/pins'
-BOT_WIDTH = 2400  # full detail so the plan's own lot numbers stay sharp on a phone
+BOT_WIDTH = None  # original size: the plan stays as sharp as the original
 MAX_SPAN = 40  # size ranges up to 40 sqm wide (e.g. 150 to 190); wider asks get the closest range  # bot images are smaller so Messenger loads them fast
 GREEN, DARK = (22, 163, 74), (20, 83, 45)
 
@@ -50,9 +50,7 @@ def price(x):
 
 def render(plan, lots, out, width=None, sizes=False):
     im = Image.open(os.path.join(SITE, plan)).convert('RGB')
-    # Soften the map a little so the pins stand out.
-    im = ImageEnhance.Color(im).enhance(0.6)
-    im = Image.blend(im, Image.new('RGB', im.size, 'white'), 0.25)
+    # Keep the plan exactly as sharp as the original (Bryan's rule): no fading or washing out.
     W, H = im.size
     d = ImageDraw.Draw(im)
     s = W / 2400
@@ -108,23 +106,6 @@ def render(plan, lots, out, width=None, sizes=False):
     for (cx, cy, _), r in zip(pins, radii):
         d.ellipse([cx - r - 2 * s, cy - r - 2 * s, cx + r + 2 * s, cy + r + 2 * s], outline='white', width=int(3 * s))
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GREEN, width=max(3, int(min(6 * s, r / 4))))
-    if sizes and placed:
-        # Bot images: crop to the pinned lots so they show up large after Messenger shrinks the image.
-        x0 = min(b[0] for b in placed); y0 = min(b[1] for b in placed)
-        x1 = max(b[2] for b in placed); y1 = max(b[3] for b in placed)
-        pad = 140 * s
-        x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
-        for lo, hi, full, minspan in ((0, 2, W, 0.38 * W), (1, 3, H, 0.38 * H)):
-            box = [x0, y0, x1, y1]
-            if box[hi] - box[lo] < minspan:  # never zoom in so far the client loses the context
-                c = (box[lo] + box[hi]) / 2
-                box[lo], box[hi] = c - minspan / 2, c + minspan / 2
-            if box[lo] < 0: box[hi] -= box[lo]; box[lo] = 0
-            if box[hi] > full: box[lo] -= box[hi] - full; box[hi] = full
-            box[lo] = max(0, box[lo])
-            x0, y0, x1, y1 = box
-        im = im.crop((int(x0), int(y0), int(x1), int(y1)))
-        W, H = im.size
     # Legend in a white band above the plan, so it never covers the logo.
     lg = font(int(40 * s))
     band = int(120 * s)
@@ -137,7 +118,7 @@ def render(plan, lots, out, width=None, sizes=False):
     im = out_im
     if width and im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    im.save(os.path.join(SITE, out), quality=85)
+    im.save(os.path.join(SITE, out), quality=88)
     pass
 
 
