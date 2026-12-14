@@ -6,7 +6,7 @@ Run from the site root:  python3 tools/make_pinned_plans.py
 Writes media/.../site-plan-available.jpg next to each site-plan.jpg (all available lots, for the site),
 plus the Messenger bot's sets in media/pins/ (the bot never sends the all-lots plan on its own):
   <key>-<a>-<b>.jpg  lots from a sqm up to b sqm, for every range of the available sizes up to MAX_SPAN wide
-  <key>-options.jpg  5 options when the client has no size in mind (lowest price per size first)
+  <key>-options.jpg  5 options when the client has no size in mind: lowest, median, nearest the average, highest, plus one between
   index.json         which lots each image pins, so the bot lists exactly those
 Pins use each lot's x/y (percent of the image), the same positions the project pages use.
 If Pillow is missing it prints a warning and exits 0, so the sync never fails on it.
@@ -125,18 +125,22 @@ def render(plan, lots, out, width=None):
 
 
 def options(lots, n=5):
-    """At least n lots: the lowest-priced lot of each size first (variety), then the next cheapest."""
-    by = sorted(lots, key=lambda x: (price(x)[0] or 9e12))
-    pick, seen = [], set()
-    for x in by:
-        if x['area'] not in seen:
-            pick.append(x); seen.add(x['area'])
-    for x in by:
-        if len(pick) >= n:
-            break
-        if x not in pick:
-            pick.append(x)
-    return sorted(pick[:max(n, len(seen))] if len(seen) > n else pick[:n], key=lambda x: (x['b'], x['l']))
+    """At least n lots spread across the price range (Bryan's rule): lowest, median, closest to the
+    average, highest, then the lots halfway between them until there are n."""
+    by = sorted(lots, key=lambda x: (price(x)[0] or 9e12, x['area']))
+    if len(by) <= n:
+        return by
+    vals = [price(x)[0] or 0 for x in by]
+    mean = sum(vals) / len(vals)
+    picks = {0, len(by) // 2, len(by) - 1, min(range(len(by)), key=lambda i: abs(vals[i] - mean))}
+    while len(picks) < n:  # fill the widest gap in the price order
+        idx = sorted(picks)
+        a, b = max(zip(idx, idx[1:]), key=lambda p: p[1] - p[0])
+        if b - a < 2:
+            picks.add(next(i for i in range(len(by)) if i not in picks))
+        else:
+            picks.add((a + b) // 2)
+    return [by[i] for i in sorted(picks)]
 
 
 def entry(img, lots):

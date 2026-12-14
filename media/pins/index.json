@@ -911,6 +911,13 @@
      "priceLabel": "spot cash"
     },
     {
+     "b": 12,
+     "l": 15,
+     "area": 156,
+     "price": 3306200,
+     "priceLabel": "spot cash"
+    },
+    {
      "b": 19,
      "l": 5,
      "area": 164,
@@ -918,31 +925,10 @@
      "priceLabel": "spot cash"
     },
     {
-     "b": 19,
-     "l": 11,
-     "area": 165,
-     "price": 3179100,
-     "priceLabel": "spot cash"
-    },
-    {
-     "b": 19,
-     "l": 9,
-     "area": 167,
-     "price": 3217400,
-     "priceLabel": "spot cash"
-    },
-    {
      "b": 5,
      "l": 4,
      "area": 180,
      "price": 3466700,
-     "priceLabel": "spot cash"
-    },
-    {
-     "b": 22,
-     "l": 11,
-     "area": 192,
-     "price": 3996800,
      "priceLabel": "spot cash"
     },
     {
@@ -1098,31 +1084,31 @@
      "priceLabel": "spot cash"
     },
     {
-     "b": 2,
-     "l": 52,
-     "area": 88,
-     "price": 4397100,
-     "priceLabel": "spot cash"
-    },
-    {
-     "b": 2,
-     "l": 53,
-     "area": 88,
-     "price": 4397100,
-     "priceLabel": "spot cash"
-    },
-    {
-     "b": 2,
-     "l": 13,
-     "area": 88,
-     "price": 4480300,
-     "priceLabel": "spot cash"
-    },
-    {
      "b": 3,
      "l": 15,
      "area": 88,
      "price": 4562500,
+     "priceLabel": "spot cash"
+    },
+    {
+     "b": 3,
+     "l": 29,
+     "area": 88,
+     "price": 4562500,
+     "priceLabel": "spot cash"
+    },
+    {
+     "b": 4,
+     "l": 20,
+     "area": 88,
+     "price": 4645600,
+     "priceLabel": "spot cash"
+    },
+    {
+     "b": 4,
+     "l": 38,
+     "area": 88,
+     "price": 4645600,
      "priceLabel": "spot cash"
     }
    ]
@@ -2149,13 +2135,6 @@
    "img": "media/pins/claremont-ph5-options.jpg",
    "lots": [
     {
-     "b": 5,
-     "l": 9,
-     "area": 110,
-     "price": 2222900,
-     "priceLabel": "spot cash"
-    },
-    {
      "b": 18,
      "l": 8,
      "area": 120,
@@ -2163,24 +2142,31 @@
      "priceLabel": "spot cash"
     },
     {
-     "b": 17,
-     "l": 12,
+     "b": 1,
+     "l": 18,
      "area": 120,
-     "price": 2208300,
+     "price": 2536000,
      "priceLabel": "spot cash"
     },
     {
-     "b": 3,
-     "l": 14,
+     "b": 6,
+     "l": 3,
      "area": 132,
-     "price": 2383100,
+     "price": 2623400,
+     "priceLabel": "spot cash"
+    },
+    {
+     "b": 2,
+     "l": 5,
+     "area": 132,
+     "price": 2743500,
      "priceLabel": "spot cash"
     },
     {
      "b": 17,
-     "l": 2,
+     "l": 17,
      "area": 141,
-     "price": 2854900,
+     "price": 3188600,
      "priceLabel": "spot cash"
     }
    ]
