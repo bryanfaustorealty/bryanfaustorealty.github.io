@@ -20,7 +20,7 @@ PLANS = [  # (bot key, site plan image, lots file, output)
     ('claremont-ph5', 'media/claremont-ph5/site-plan.jpg', 'data/claremont-ph5/lots.json', 'media/claremont-ph5/site-plan-available.jpg'),
 ]
 PINS = 'media/pins'
-BOT_WIDTH = 1600
+BOT_WIDTH = 2400  # full detail so the plan's own lot numbers stay sharp on a phone
 MAX_SPAN = 40  # size ranges up to 40 sqm wide (e.g. 150 to 190); wider asks get the closest range  # bot images are smaller so Messenger loads them fast
 GREEN, DARK = (22, 163, 74), (20, 83, 45)
 
@@ -48,7 +48,7 @@ def price(x):
     return None, ''
 
 
-def render(plan, lots, out, width=None):
+def render(plan, lots, out, width=None, sizes=False):
     im = Image.open(os.path.join(SITE, plan)).convert('RGB')
     # Soften the map a little so the pins stand out.
     im = ImageEnhance.Color(im).enhance(0.6)
@@ -75,7 +75,7 @@ def render(plan, lots, out, width=None):
     px, py = 10 * s, 6 * s
     lw = max(2, int(3 * s))
     for (cx, cy, x), r in zip(pins, radii):
-        label = f"B{x['b']} L{x['l']}"
+        label = f"B{x['b']} L{x['l']} · {x['area']} sqm" if sizes else f"B{x['b']} L{x['l']}"
         tw = d.textlength(label, font=f)
         bw, bh = tw + 2 * px, f.size + 2 * py
         g = r + 10 * s
@@ -108,6 +108,23 @@ def render(plan, lots, out, width=None):
     for (cx, cy, _), r in zip(pins, radii):
         d.ellipse([cx - r - 2 * s, cy - r - 2 * s, cx + r + 2 * s, cy + r + 2 * s], outline='white', width=int(3 * s))
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GREEN, width=max(3, int(min(6 * s, r / 4))))
+    if sizes and placed:
+        # Bot images: crop to the pinned lots so they show up large after Messenger shrinks the image.
+        x0 = min(b[0] for b in placed); y0 = min(b[1] for b in placed)
+        x1 = max(b[2] for b in placed); y1 = max(b[3] for b in placed)
+        pad = 140 * s
+        x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
+        for lo, hi, full, minspan in ((0, 2, W, 0.38 * W), (1, 3, H, 0.38 * H)):
+            box = [x0, y0, x1, y1]
+            if box[hi] - box[lo] < minspan:  # never zoom in so far the client loses the context
+                c = (box[lo] + box[hi]) / 2
+                box[lo], box[hi] = c - minspan / 2, c + minspan / 2
+            if box[lo] < 0: box[hi] -= box[lo]; box[lo] = 0
+            if box[hi] > full: box[lo] -= box[hi] - full; box[hi] = full
+            box[lo] = max(0, box[lo])
+            x0, y0, x1, y1 = box
+        im = im.crop((int(x0), int(y0), int(x1), int(y1)))
+        W, H = im.size
     # Legend in a white band above the plan, so it never covers the logo.
     lg = font(int(40 * s))
     band = int(120 * s)
@@ -120,7 +137,7 @@ def render(plan, lots, out, width=None):
     im = out_im
     if width and im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    im.save(os.path.join(SITE, out), quality=85 if not width else 80)
+    im.save(os.path.join(SITE, out), quality=85)
     pass
 
 
@@ -166,11 +183,11 @@ for key, plan, data, out in PLANS:
             for b in [b for b in sizes[i:] if b - a <= MAX_SPAN]:
                 sel = [x for x in lots if a <= x['area'] <= b]
                 img = f'{PINS}/{key}-{a}-{b}.jpg'
-                render(plan, sel, img, BOT_WIDTH)
+                render(plan, sel, img, BOT_WIDTH, sizes=True)
                 ranges.append(dict(entry(img, sel), min=a, max=b))
         opt = options(lots)
         img = f'{PINS}/{key}-options.jpg'
-        render(plan, opt, img, BOT_WIDTH)
+        render(plan, opt, img, BOT_WIDTH, sizes=True)
         index[key] = {'sizes': sizes, 'ranges': ranges, 'options': entry(img, opt)}
     except Exception as e:  # one bad project must not stop the others or the sync
         print('make_pinned_plans: skipped', key, '-', e)
