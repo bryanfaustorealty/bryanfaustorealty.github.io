@@ -362,7 +362,7 @@ function card(r,cur){
   return `<article class="lot" id="lot-${r.u}">
   <div class="thumb"><img src="media/100west/plan-${r.type==='2BR'?'2br':'1br'}.jpg" alt="${r.type==='2BR'?'2-bedroom':'1-bedroom'} layout, artist's illustration" loading="lazy"><span class="tag0">Available</span></div>
   <div class="in">
-   <div class="lt"><b>Unit ${esc(r.u)} · ${esc(r.type)}</b><span>${r.area} sqm · ${ord(r.floor)} floor<br>${peso(Math.round(r.tcp/r.area))}/sqm (bank)</span></div>
+   <div class="lt"><b>Unit ${esc(r.u)} · ${esc(r.type)}</b><span>${r.area} sqm · ${ord(r.floor)} floor</span></div>
    ${r.parking?`<div style="font-size:13px;color:var(--mute)">${esc(r.parking)}</div>`:''}
    ${r.tags.length?`<div class="tags">${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>`:''}
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
