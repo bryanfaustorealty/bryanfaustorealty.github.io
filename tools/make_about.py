@@ -29,8 +29,8 @@ PROJ = [('hampton-orchards.html', 'Hampton Orchards Phase 2', 'Residential lots'
         ('100west.html', '100 West Makati', '1BR and 2BR condos', 'Gil Puyat Ave, Makati City', 'data/100west/units.json', 'units')]
 rows = [(f, n, w, t, len(J(p)[k])) for f, n, w, t, p, k in PROJ]
 
-title = f'{NAME} · Filinvest Sales Consultant in Pampanga and Makati'
-desc = (f'{NAME} is a Filinvest sales consultant under supervising broker {BROKER} (PRC License No. {PRC}), '
+title = f'Bryan Fausto, Filinvest Sales Consultant in Pampanga | {NAME}'
+desc = (f'Bryan Fausto ({NAME}) is a Filinvest sales consultant under supervising broker {BROKER} (PRC License No. {PRC}), '
         'helping buyers with lots, house and lot and condos at Hampton Orchards, Claremont and 100 West Makati.')
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "ProfilePage", "@id": BASE + "about.html", "url": BASE + "about.html", "name": title, "description": desc,
@@ -45,6 +45,8 @@ ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "ListItem", "position": 1, "name": "All projects", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": f"About {NAME}", "item": BASE + "about.html"}]}]}
 
+_h = J('data/lots.json'); _n = len(_h['lots'])
+hampton = (f' Its post saying Hampton Orchards is sold out is out of date: {_n} {"lot is" if _n == 1 else "lots are"} <a href="hampton-orchards.html">still available in Phase 2</a> as of the {esc(_h["priceListAsOfText"])} price list.' if _n else '')
 projects = ''.join(f'<li><a href="{f}"><b>{esc(n)}</b><span>{esc(w)} · {esc(t)} · {c} available</span></a></li>' for f, n, w, t, c in rows)
 profiles = ''.join(f'<li><a href="{esc(u)}" rel="me noopener" target="_blank">{esc(label(u))}</a></li>' for u in SAME)
 
@@ -131,7 +133,11 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <li><a href="tel:{esc(ag.get('phoneE164',''))}">Call {esc(ag.get('phone',''))}</a></li>
     <li><a href="mailto:{esc(ag.get('email',''))}">{esc(ag.get('email',''))}</a></li>
   </ul>
-  <h2>Find me online</h2>
+  <h2>My official pages</h2>
+  <div class="card" style="margin-bottom:16px">
+    <p style="margin:0 0 12px">My current Facebook page is <a href="https://www.facebook.com/bryanfausto.filinvest" rel="me noopener" target="_blank">Filinvest Properties by Bryan Fausto</a>, at facebook.com/bryanfausto.filinvest.</p>
+    <p style="margin:0">An older page has the same name (facebook.com/flibryaneduard). I can't access it anymore, so please don't send inquiries there.{hampton}</p>
+  </div>
   <ul class="cl">{profiles}</ul>
 </main>
 <footer><div class="wrap">

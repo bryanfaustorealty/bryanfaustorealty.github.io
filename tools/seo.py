@@ -17,7 +17,7 @@ from PIL import Image
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = 'https://bryanfaustorealty.github.io/'
 # Bryan's official profiles: Google Business Profile, current Facebook, Instagram
-SAME = ['https://share.google/mae2B3dtgJzcltWYS', 'https://www.facebook.com/bryanfausto.filinvest', 'https://www.instagram.com/bryaneduard.realty/', 'https://www.tiktok.com/@bryanfausto.realty', 'https://www.youtube.com/@bryanfausto.realty']
+SAME = ['https://share.google/mae2B3dtgJzcltWYS', 'https://www.facebook.com/bryanfausto.filinvest', 'https://www.instagram.com/bryaneduard.realty/', 'https://www.tiktok.com/@bryanfausto.realty', 'https://www.youtube.com/@bryanfausto.realty', 'https://www.threads.com/@bryaneduard.realty', 'https://ph.linkedin.com/in/befaustophpamp']
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
 
 def peso(n): return '₱' + f'{round(n):,}'
@@ -72,6 +72,31 @@ def unit_line(p, u, on=False):
     s = f"Block {u['b']} · Lot {u['l']} · {u['area']:g} sqm"
     if p['kind'] == 'hl': s += f" · {u.get('model','Opal')}"
     return s + tail
+
+def hampton_facts(S, L, units, on):
+    """Plain-HTML questions and answers for the Hampton page (Dec 15, 2026).
+    Gives the page its own text: Google had filed it as a duplicate of the home page.
+    It also answers "is Hampton sold out?" (an old Facebook page says so). Every figure comes from the data files."""
+    pr = S['project']; dist = {x['n']: x['d'] for x in pr['access']['places']}
+    tcps = [u['tcp'] for u in units]; areas = [u['area'] for u in units]; asof = L.get('priceListAsOfText', '')
+    if units:
+        avail = (f"No. As of the {asof} Filinvest price list, {len(units)} {'lot is' if len(units)==1 else 'lots are'} still available in Phase 2. "
+                 "Older posts online that say Hampton Orchards is sold out are out of date.")
+        cash = [u['xp']['cash'] for u in units if on and u.get('xp') and 'cash' in u['xp']]
+        price = f"Lot prices run from {peso(min(tcps))} to {peso(max(tcps))} total contract price, for {min(areas):g} to {max(areas):g} sqm."
+        if cash: price += f" With the exclusive promo until {L['exclusive']['untilText']}, spot cash starts at {peso(min(cash))}."
+    else:
+        avail = f"No lots are listed on the {asof} Filinvest price list. Message me and I'll tell you if one opens up."; price = None
+    am = [a['n'].lower() for a in S['amenities']]
+    qa = [('Is Hampton Orchards sold out?', avail)]
+    if price: qa.append(('How much is a lot in Hampton Orchards?', price))
+    qa += [('Where is Hampton Orchards?', f"It's in {pr['location']}, between Angeles and San Fernando. SM Telabastagan is {dist['SM Telabastagan']} away, the NLEX Angeles exit {dist['Angeles Exit (NLEX)']}, SM Clark {dist['SM Clark']} and Clark International Airport {dist['Clark International Airport']}."),
+           ('How big is the subdivision?', f"The whole community covers {pr['totalArea']} with {pr['totalUnits']}. Phase 2 is {pr['phaseArea']} with {pr['phaseUnits']}, and the typical lot is {pr['typicalLot'].replace('±', '')}, more or less. The theme is {pr['theme']}."),
+           ('What amenities does it have?', f"{', '.join(am[:-1])} and {am[-1]}.".capitalize())]
+    items = ''.join(f'<div><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in qa)
+    return ('<!--seo:facts--><style>#faq{padding-block:0 48px}#faq h2{font-size:30px;margin-bottom:20px}#faq .qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 32px}'
+            '#faq h3{margin:0 0 6px;font-size:18px;line-height:1.3;color:var(--navy)}#faq p{margin:0;font-size:16px;line-height:1.6}</style>'
+            f'<section id="faq" class="wrap" aria-labelledby="faqH"><h2 id="faqH">About Hampton Orchards lots</h2><div class="qa">{items}</div></section><!--/seo:facts-->\n')
 
 def build(p):
     S = J(p['site']); L = J(p['lots']); units = L[p['key']]; pr = S['project']; ag = S['agent']; wi = S.get('websiteInfo', {})
@@ -166,6 +191,10 @@ def build(p):
         h = re.sub(r'<!--seo:guides-->.*?<!--/seo:guides-->', lambda m: guides, h, flags=re.S)
     else:
         h, nn = re.subn(r'(<p class="xlink"[^>]*>.*?)(</p>)', lambda m: m.group(1) + guides + m.group(2), h, count=1, flags=re.S); assert nn == 1, p['file']
+    if p['file'] == 'hampton-orchards.html':
+        h = re.sub(r'<!--seo:facts-->.*?<!--/seo:facts-->\n', '', h, flags=re.S)
+        assert h.count('<style>\n#contact{') == 1
+        h = h.replace('<style>\n#contact{', hampton_facts(S, L, units, on) + '<style>\n#contact{', 1)
     open(f, 'w', encoding='utf-8').write(h)
     og_image(p['heroV'], p['og'], p['project'], p['cardSub'], p.get('yc', .45))
     return url, desc
