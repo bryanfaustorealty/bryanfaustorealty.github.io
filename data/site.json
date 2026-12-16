@@ -281,8 +281,9 @@
   {
    "id": "play",
    "n": "Children's playground",
-   "kind": "Actual photo (fact sheet) · no clip in Drive yet",
-   "p": "media/photo-playground.jpg"
+   "kind": "Drone footage",
+   "p": "media/playground_1216.jpg",
+   "v": "media/playground_1216.mp4"
   },
   {
    "id": "orchard",
@@ -305,8 +306,8 @@
    "id": "court",
    "n": "Multi-purpose court",
    "kind": "Drone footage",
-   "v": "media/court_untitled_s001.mp4",
-   "p": "media/court_untitled_s001.jpg"
+   "v": "media/court_1216.mp4",
+   "p": "media/court_1216.jpg"
   },
   {
    "id": "gazebo",
