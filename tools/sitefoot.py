@@ -16,6 +16,7 @@ import os, re, sys, html
 
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 MSG = 'https://m.me/bryanfausto.filinvest'
+FB = 'https://www.facebook.com/bryanfausto.filinvest'
 
 # (heading, [(href, label)], (see-all href, see-all label) or None)
 GROUPS = [
@@ -30,7 +31,7 @@ GROUPS = [
                       ('affordable-condo-makati.html', 'Affordable condo in Makati'),
                       ('real-estate-investment-pampanga-makati.html', 'Real estate investment')],
      ('guides.html', 'All buyer guides')),
-    ('Bryan Eduard Fausto', [('about.html', 'About Bryan'), (MSG, 'Message me on Messenger')], None),
+    ('Bryan Eduard Fausto', [('about.html', 'About Bryan'), (MSG, 'Message me on Messenger'), (FB, 'Follow my Facebook Page')], None),
 ]
 
 CSS = ('nav.sf{display:block;gap:0;grid-column:1/-1;font:15px/1.5 Inter,system-ui,sans-serif;color:#E2E8F0;text-align:left}'
