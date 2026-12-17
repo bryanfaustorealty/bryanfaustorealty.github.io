@@ -342,7 +342,7 @@ function tick(){
 
 const has=(r,t)=>r.tags.includes(t);
 const P=[
- {id:'starter',label:'First condo on a budget',note:'1-bedroom units under ₱7M total contract price.',test:r=>r.tcp<7000000,why:r=>'one of the lowest prices in the tower at '+peso(r.tcp)},
+ {id:'starter',label:'First condo on a budget',note:'1-bedroom units under ₱7.5M total contract price.',test:r=>r.tcp<7500000,why:r=>'one of the lowest prices in the tower at '+peso(r.tcp)},
  {id:'family',label:'Room for family',note:'2-bedroom units, or 1-bedroom units of 37 sqm and up.',test:r=>r.type==='2BR'||r.area>=37,why:r=>r.type==='2BR'?'two bedrooms in '+r.area+' sqm':r.area+' sqm, one of the larger 1-bedroom units'},
  {id:'view',label:'High-floor view',note:'Units on the 30th floor and up.',test:r=>r.floor>=30,why:r=>'on the '+ord(r.floor)+' floor'},
  {id:'park',label:'With parking',note:'Units that already include a parking slot.',test:r=>has(r,'parking'),why:()=>'a podium parking slot is included'}];
