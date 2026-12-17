@@ -144,6 +144,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
     <div class="chips persona" id="persona"></div>
     <div class="note" id="pnote" hidden></div>
   </div>
+  <p id="asof" style="margin:0;font-size:14px;font-weight:600;color:var(--mute)" hidden></p>
   <div class="grid" id="grid"><!--seo:list--><div class="seo-list"><p>10 available · prices from the Filinvest price list as of December 17, 2026.</p><ul><li>Unit 1620 · 1BR · 31.74 sqm · 16F · TCP ₱7,147,000</li><li>Unit 3406 · 1BR · 32.79 sqm · 34F · TCP ₱7,464,200</li><li>Unit 1406 · 1BR · 32.79 sqm · 14F · TCP ₱7,795,400</li><li>Unit 1404 · 1BR · 32.85 sqm · 14F · TCP ₱7,809,500</li><li>Unit 2235 · 1BR · 37.13 sqm · 22F · TCP ₱8,287,000</li><li>Unit 3714 · 1BR · 32.46 sqm · 37F · TCP ₱8,300,300</li><li>Unit 1822 · 1BR · 46.4 sqm · 18F · TCP ₱9,426,000</li><li>Unit 3735 · 1BR · 37.13 sqm · 37F · TCP ₱9,458,800</li><li>Unit 1512 · 2BR · 47.86 sqm · 15F · TCP ₱13,360,000</li><li>Unit 1612 · 2BR · 47.86 sqm · 16F · TCP ₱13,378,200</li></ul></div><!--/seo:list--></div>
   <button class="more" id="more" hidden></button>
   <div class="box" id="parking"></div>
@@ -312,6 +313,7 @@ function init(){
   const a=S.agent,p=S.project,lots=L.lots;
   const wi=S.websiteInfo;$('#agentName').textContent=wi.headerName||a.name;$('#agentTitle').textContent=wi.headerTitle||a.title;
   const ar=lots.map(r=>r.area),tc=lots.map(r=>r.tcp);
+  if(L.priceListAsOfText){$('#asof').textContent='Price list as of '+L.priceListAsOfText;$('#asof').hidden=false}
   $('#facts').innerHTML=[['Unit types',[...new Set(lots.map(r=>r.type))].sort().join(' · ')],['Total contract price','from '+peso(Math.round(Math.min(...tc)/1e4)/100)+'M'],['Available units',lots.length+' units'],['Reservation fee','from '+peso(Math.min(...lots.map(r=>r.res)))]]
     .map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
   tick();setInterval(tick,600000);

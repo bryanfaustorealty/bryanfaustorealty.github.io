@@ -149,6 +149,7 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
     <div class="chips persona" id="persona"></div>
     <div class="note" id="pnote" hidden></div>
   </div>
+  <p id="asof" style="margin:0;font-size:14px;font-weight:600;color:var(--mute)" hidden></p>
   <div class="grid" id="grid"><!--seo:list--><div class="seo-list"><p>14 available · prices from the Filinvest price list as of December 17, 2026.</p><ul><li>Block 19 · Lot 5 · 164 sqm · TCP ₱4,580,600 · promo cash ₱3,159,900</li><li>Block 19 · Lot 11 · 165 sqm · TCP ₱4,608,200 · promo cash ₱3,179,100</li><li>Block 19 · Lot 9 · 167 sqm · TCP ₱4,663,500 · promo cash ₱3,217,400</li><li>Block 6 · Lot 7 · 156 sqm · TCP ₱4,791,300 · promo cash ₱3,306,200</li><li>Block 6 · Lot 19 · 156 sqm · TCP ₱4,791,300 · promo cash ₱3,306,200</li><li>Block 7 · Lot 19 · 156 sqm · TCP ₱4,791,300 · promo cash ₱3,306,200</li><li>Block 11 · Lot 15 · 156 sqm · TCP ₱4,791,300 · promo cash ₱3,306,200</li><li>Block 12 · Lot 15 · 156 sqm · TCP ₱4,791,300 · promo cash ₱3,306,200</li><li>Block 25 · Lot 12 · 156 sqm · TCP ₱5,006,300 · promo cash ₱3,455,400</li><li>Block 5 · Lot 4 · 180 sqm · TCP ₱5,022,500 · promo cash ₱3,466,700</li><li>Block 22 · Lot 11 · 192 sqm · TCP ₱5,885,100 · promo cash ₱3,996,800</li><li>Block 15 · Lot 21 · 165 sqm · TCP ₱5,975,300 · promo cash ₱4,058,400</li><li>Block 21 · Lot 34 · 192 sqm · TCP ₱6,149,700 · promo cash ₱4,177,400</li><li>Block 6 · Lot 28 · 288 sqm · TCP ₱8,801,900 · promo cash ₱5,987,700</li></ul></div><!--/seo:list--></div>
   <button class="more" id="more" hidden></button>
 </section>
@@ -312,6 +313,7 @@ function init(){
   const a=S.agent,p=S.project,lots=L.lots;
   const wi=S.websiteInfo;$('#agentName').textContent=wi.headerName||a.name;$('#agentTitle').textContent=wi.headerTitle||a.title;
   const ar=lots.map(r=>r.area),tc=lots.map(r=>r.tcp);
+  if(L.priceListAsOfText){$('#asof').textContent='Price list as of '+L.priceListAsOfText;$('#asof').hidden=false}
   $('#facts').innerHTML=[['Lot sizes',Math.min(...ar)+'–'+Math.max(...ar)+' sqm'],['Total contract price','from '+peso(Math.round(Math.min(...tc)/1e4)/100)+'M'],['Available lots',lots.length+' lots'],['Reservation fee',peso(L.reservationFee)]]
     .map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
   tick();setInterval(tick,600000);
