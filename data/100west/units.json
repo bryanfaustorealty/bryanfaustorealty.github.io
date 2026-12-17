@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > 100West > inventory > document-153.pdf",
- "sourceFileId": "1y_Gp3iUk_FGRxzls_OKAT7BsLewq7Tey",
- "priceListAsOf": "2026-12-12",
- "priceListAsOfText": "December 12, 2026",
+ "source": "Drive > Projects > 100West > inventory > 100 West Price List 2026-12-17.pdf",
+ "sourceFileId": "1AZlszEdnCra-KnlpokZrtlmTFTiPff2F",
+ "priceListAsOf": "2026-12-17",
+ "priceListAsOfText": "December 17, 2026",
  "reservationFee": 23000,
  "labels": {
   "promo": {
@@ -97,21 +97,6 @@
    "tags": []
   },
   {
-   "u": "1435",
-   "floor": 14,
-   "type": "1BR",
-   "area": 37.13,
-   "tcp": 8794200,
-   "res": 23000,
-   "cash": 7950400,
-   "def": 302064.75,
-   "dp": 27780.67,
-   "bank": 62288.83,
-   "bank30": 52806.06,
-   "terms": "promo",
-   "tags": []
-  },
-  {
    "u": "1512",
    "floor": 15,
    "type": "2BR",
@@ -177,36 +162,6 @@
     "parking"
    ],
    "parking": "Includes podium parking slot P068 (₱1,500,000)"
-  },
-  {
-   "u": "1924",
-   "floor": 19,
-   "type": "1BR",
-   "area": 29.79,
-   "tcp": 6677000,
-   "res": 23000,
-   "cash": 6030800,
-   "def": 229184.82,
-   "dp": 20723.33,
-   "bank": 47292.82,
-   "bank30": 40093.02,
-   "terms": "promo",
-   "tags": []
-  },
-  {
-   "u": "2223",
-   "floor": 22,
-   "type": "1BR",
-   "area": 29.59,
-   "tcp": 6685300,
-   "res": 23000,
-   "cash": 6038300,
-   "def": 229471.68,
-   "dp": 20751.0,
-   "bank": 47351.61,
-   "bank30": 40142.86,
-   "terms": "promo",
-   "tags": []
   },
   {
    "u": "2235",

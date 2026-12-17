@@ -1169,7 +1169,8 @@
    110,
    120,
    132,
-   141
+   141,
+   152
   ],
   "ranges": [
    {
@@ -1237,6 +1238,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1247,6 +1255,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1268,6 +1283,13 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1316,6 +1338,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1326,6 +1355,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1347,6 +1383,13 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1479,6 +1522,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1489,6 +1539,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1510,6 +1567,13 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1609,13 +1673,6 @@
       "area": 141,
       "price": 2854900,
       "priceLabel": "spot cash"
-     },
-     {
-      "b": 17,
-      "l": 17,
-      "area": 141,
-      "price": 3188600,
-      "priceLabel": "spot cash"
      }
     ],
     "min": 110,
@@ -1635,6 +1692,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1645,6 +1709,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1666,6 +1737,13 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1693,6 +1771,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1703,6 +1788,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1724,6 +1816,13 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1835,6 +1934,13 @@
      },
      {
       "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
       "l": 12,
       "area": 120,
       "price": 2208300,
@@ -1845,6 +1951,13 @@
       "l": 1,
       "area": 120,
       "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
       "priceLabel": "spot cash"
      },
      {
@@ -1866,6 +1979,183 @@
       "l": 14,
       "area": 120,
       "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 4,
+      "l": 6,
+      "area": 120,
+      "price": 2754400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 3,
+      "l": 14,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 3,
+      "l": 16,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 7,
+      "l": 8,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 6,
+      "l": 3,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 6,
+      "l": 9,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 13,
+      "l": 7,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 14,
+      "l": 11,
+      "area": 132,
+      "price": 2671400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 2,
+      "l": 3,
+      "area": 132,
+      "price": 2743500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 2,
+      "l": 5,
+      "area": 132,
+      "price": 2743500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 14,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 18,
+      "l": 18,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 18,
+      "l": 22,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
+      "l": 2,
+      "area": 141,
+      "price": 2854900,
+      "priceLabel": "spot cash"
+     }
+    ],
+    "min": 120,
+    "max": 141
+   },
+   {
+    "imgs": [
+     "media/pins/claremont-ph5-120-152.jpg"
+    ],
+    "lots": [
+     {
+      "b": 18,
+      "l": 8,
+      "area": 120,
+      "price": 1989800,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
+      "l": 10,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
+      "l": 12,
+      "area": 120,
+      "price": 2208300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 18,
+      "l": 1,
+      "area": 120,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 2,
+      "area": 120,
+      "price": 2492300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 3,
+      "area": 120,
+      "price": 2492300,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 18,
+      "area": 120,
+      "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 15,
+      "l": 14,
+      "area": 120,
+      "price": 2536000,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 1,
+      "area": 120,
+      "price": 2601500,
       "priceLabel": "spot cash"
      },
      {
@@ -1967,15 +2257,15 @@
       "priceLabel": "spot cash"
      },
      {
-      "b": 17,
-      "l": 17,
-      "area": 141,
-      "price": 3188600,
+      "b": 12,
+      "l": 2,
+      "area": 152,
+      "price": 3162200,
       "priceLabel": "spot cash"
      }
     ],
     "min": 120,
-    "max": 141
+    "max": 152
    },
    {
     "imgs": [
@@ -2165,17 +2455,117 @@
       "area": 141,
       "price": 2854900,
       "priceLabel": "spot cash"
-     },
-     {
-      "b": 17,
-      "l": 17,
-      "area": 141,
-      "price": 3188600,
-      "priceLabel": "spot cash"
      }
     ],
     "min": 132,
     "max": 141
+   },
+   {
+    "imgs": [
+     "media/pins/claremont-ph5-132-152.jpg"
+    ],
+    "lots": [
+     {
+      "b": 3,
+      "l": 14,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 3,
+      "l": 16,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 7,
+      "l": 8,
+      "area": 132,
+      "price": 2383100,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 6,
+      "l": 3,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 6,
+      "l": 9,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 13,
+      "l": 7,
+      "area": 132,
+      "price": 2623400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 14,
+      "l": 11,
+      "area": 132,
+      "price": 2671400,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 2,
+      "l": 3,
+      "area": 132,
+      "price": 2743500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 2,
+      "l": 5,
+      "area": 132,
+      "price": 2743500,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 1,
+      "l": 14,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 18,
+      "l": 18,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 18,
+      "l": 22,
+      "area": 132,
+      "price": 2791600,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 17,
+      "l": 2,
+      "area": 141,
+      "price": 2854900,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 12,
+      "l": 2,
+      "area": 152,
+      "price": 3162200,
+      "priceLabel": "spot cash"
+     }
+    ],
+    "min": 132,
+    "max": 152
    },
    {
     "imgs": [
@@ -2188,17 +2578,49 @@
       "area": 141,
       "price": 2854900,
       "priceLabel": "spot cash"
-     },
-     {
-      "b": 17,
-      "l": 17,
-      "area": 141,
-      "price": 3188600,
-      "priceLabel": "spot cash"
      }
     ],
     "min": 141,
     "max": 141
+   },
+   {
+    "imgs": [
+     "media/pins/claremont-ph5-141-152.jpg"
+    ],
+    "lots": [
+     {
+      "b": 17,
+      "l": 2,
+      "area": 141,
+      "price": 2854900,
+      "priceLabel": "spot cash"
+     },
+     {
+      "b": 12,
+      "l": 2,
+      "area": 152,
+      "price": 3162200,
+      "priceLabel": "spot cash"
+     }
+    ],
+    "min": 141,
+    "max": 152
+   },
+   {
+    "imgs": [
+     "media/pins/claremont-ph5-152-152.jpg"
+    ],
+    "lots": [
+     {
+      "b": 12,
+      "l": 2,
+      "area": 152,
+      "price": 3162200,
+      "priceLabel": "spot cash"
+     }
+    ],
+    "min": 152,
+    "max": 152
    }
   ],
   "options": {
@@ -2221,24 +2643,24 @@
      "priceLabel": "spot cash"
     },
     {
-     "b": 6,
-     "l": 3,
-     "area": 132,
-     "price": 2623400,
+     "b": 15,
+     "l": 14,
+     "area": 120,
+     "price": 2536000,
      "priceLabel": "spot cash"
     },
     {
      "b": 2,
-     "l": 5,
+     "l": 3,
      "area": 132,
      "price": 2743500,
      "priceLabel": "spot cash"
     },
     {
-     "b": 17,
-     "l": 17,
-     "area": 141,
-     "price": 3188600,
+     "b": 12,
+     "l": 2,
+     "area": 152,
+     "price": 3162200,
      "priceLabel": "spot cash"
     }
    ]
@@ -2252,14 +2674,6 @@
      "media/100west/plan-1br.jpg"
     ],
     "lots": [
-     {
-      "u": "1924",
-      "type": "1BR",
-      "floor": 19,
-      "area": 29.79,
-      "price": 6030800,
-      "priceLabel": "spot cash"
-     },
      {
       "u": "1620",
       "type": "1BR",
@@ -2285,11 +2699,19 @@
       "priceLabel": "spot cash"
      },
      {
-      "u": "1404",
+      "u": "1406",
       "type": "1BR",
       "floor": 14,
-      "area": 32.85,
-      "price": 7057600,
+      "area": 32.79,
+      "price": 7044800,
+      "priceLabel": "spot cash"
+     },
+     {
+      "u": "2235",
+      "type": "1BR",
+      "floor": 22,
+      "area": 37.13,
+      "price": 7490600,
       "priceLabel": "spot cash"
      },
      {
@@ -2333,35 +2755,35 @@
    ],
    "lots": [
     {
-     "u": "1924",
+     "u": "1620",
      "type": "1BR",
-     "floor": 19,
-     "area": 29.79,
-     "price": 6030800,
+     "floor": 16,
+     "area": 31.74,
+     "price": 6457000,
      "priceLabel": "spot cash"
     },
     {
-     "u": "3406",
+     "u": "3714",
      "type": "1BR",
-     "floor": 34,
-     "area": 32.79,
-     "price": 6744500,
+     "floor": 37,
+     "area": 32.46,
+     "price": 7502600,
      "priceLabel": "spot cash"
     },
     {
-     "u": "2235",
-     "type": "1BR",
-     "floor": 22,
-     "area": 37.13,
-     "price": 7490600,
-     "priceLabel": "spot cash"
-    },
-    {
-     "u": "1435",
+     "u": "1406",
      "type": "1BR",
      "floor": 14,
-     "area": 37.13,
-     "price": 7950400,
+     "area": 32.79,
+     "price": 7044800,
+     "priceLabel": "spot cash"
+    },
+    {
+     "u": "1822",
+     "type": "1BR",
+     "floor": 18,
+     "area": 46.4,
+     "price": 8503200,
      "priceLabel": "spot cash"
     },
     {

@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > claremont > ph5 > inventory > document-152.pdf",
- "sourceFileId": "1MER_ByxmeGSphbJ9pYylXEky7mZAjqWw",
- "priceListAsOf": "2026-12-12",
- "priceListAsOfText": "December 12, 2026",
+ "source": "Drive > Projects > claremont > ph5 > inventory > Claremont Phase 5 Price List 2026-12-17.pdf",
+ "sourceFileId": "1x5MS3jnQDaiHtbq-RyWqRhdgrNF0nrzW",
+ "priceListAsOf": "2026-12-17",
+ "priceListAsOfText": "December 17, 2026",
  "reservationFee": 20000,
  "labels": {
   "cash": "Spot cash (30% off, 30 days)",
@@ -41,6 +41,60 @@
   }
  ],
  "lots": [
+  {
+   "b": 1,
+   "l": 1,
+   "area": 120,
+   "tcp": 3895900,
+   "cash": 2803200,
+   "dp": 8116.46,
+   "bank": 26142.1,
+   "bank30": 22162.26,
+   "x": 49.83,
+   "y": 74.33,
+   "tags": [
+    "quiet"
+   ],
+   "def": 107489.72,
+   "xp": {
+    "cash": 2601500,
+    "save": 201700,
+    "btcp": 3126500,
+    "spot": 292650,
+    "dp": 13027.08,
+    "b15": 24208.36,
+    "b20": 3335000,
+    "b15d": 3543400,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
+   "b": 1,
+   "l": 2,
+   "area": 120,
+   "tcp": 3733500,
+   "cash": 2685500,
+   "dp": 7778.13,
+   "bank": 25052.37,
+   "bank30": 21238.43,
+   "x": 49.83,
+   "y": 71.52,
+   "tags": [
+    "quiet"
+   ],
+   "def": 102986.01,
+   "xp": {
+    "cash": 2492300,
+    "save": 193200,
+    "btcp": 2996200,
+    "spot": 279620,
+    "dp": 12484.17,
+    "b15": 23199.45,
+    "b20": 3196000,
+    "b15d": 3395700,
+    "tlpSource": "derived from official price list"
+   }
+  },
   {
    "b": 1,
    "l": 3,
@@ -418,6 +472,34 @@
    }
   },
   {
+   "b": 12,
+   "l": 2,
+   "area": 152,
+   "tcp": 4729100,
+   "cash": 3407000,
+   "dp": 9852.29,
+   "bank": 31733.01,
+   "bank30": 26902.01,
+   "x": 62.8,
+   "y": 47.0,
+   "tags": [
+    "big",
+    "corner"
+   ],
+   "def": 130602.13,
+   "xp": {
+    "cash": 3162200,
+    "save": 244800,
+    "btcp": 3733500,
+    "spot": 353350,
+    "dp": 15556.25,
+    "b15": 28908.33,
+    "b20": 3982400,
+    "b15d": 4231300,
+    "tlpSource": "derived from official price list"
+   }
+  },
+  {
    "b": 13,
    "l": 7,
    "area": 132,
@@ -526,6 +608,33 @@
   },
   {
    "b": 17,
+   "l": 10,
+   "area": 120,
+   "tcp": 3366200,
+   "cash": 2379700,
+   "dp": 7012.92,
+   "bank": 22587.73,
+   "bank30": 19149.0,
+   "x": 69.25,
+   "y": 75.21,
+   "tags": [
+    "quiet"
+   ],
+   "def": 92848.33,
+   "xp": {
+    "cash": 2208300,
+    "save": 171400,
+    "btcp": 2657500,
+    "spot": 245750,
+    "dp": 11072.92,
+    "b15": 20576.91,
+    "b20": 2834700,
+    "b15d": 3011900,
+    "tlpSource": "same price-list figures as Block 17 Lot 12 (Excel TLP)"
+   }
+  },
+  {
+   "b": 17,
    "l": 12,
    "area": 120,
    "tcp": 3366200,
@@ -548,34 +657,6 @@
     "b15": 20576.91,
     "b20": 2834700,
     "b15d": 3011900,
-    "tlpSource": "TLP"
-   }
-  },
-  {
-   "b": 17,
-   "l": 17,
-   "area": 141,
-   "tcp": 4768400,
-   "cash": 3435500,
-   "dp": 9934.17,
-   "bank": 31996.72,
-   "bank30": 27125.58,
-   "x": 61.1,
-   "y": 71.7,
-   "tags": [
-    "big",
-    "corner"
-   ],
-   "def": 131689.32,
-   "xp": {
-    "cash": 3188600,
-    "save": 246900,
-    "btcp": 3764500,
-    "spot": 356450,
-    "dp": 15685.42,
-    "b15": 29148.36,
-    "b20": 4015500,
-    "b15d": 4266400,
     "tlpSource": "TLP"
    }
   },
