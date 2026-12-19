@@ -1006,6 +1006,13 @@
      },
      {
       "b": 2,
+      "l": 51,
+      "area": 88,
+      "price": 3472400,
+      "priceLabel": "bank promo price"
+     },
+     {
+      "b": 2,
       "l": 52,
       "area": 88,
       "price": 3472400,
@@ -1016,13 +1023,6 @@
       "l": 53,
       "area": 88,
       "price": 3472400,
-      "priceLabel": "bank promo price"
-     },
-     {
-      "b": 2,
-      "l": 13,
-      "area": 88,
-      "price": 3537600,
       "priceLabel": "bank promo price"
      },
      {
