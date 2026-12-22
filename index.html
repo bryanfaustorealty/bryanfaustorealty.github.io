@@ -92,6 +92,13 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
 .fchips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 .fchips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--card)}
+.ftools{display:flex;flex-wrap:wrap;gap:8px}
+.prov{position:relative;display:inline-flex}
+.prov select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 38px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.prov svg{position:absolute;right:14px;top:50%;margin-top:-7px;pointer-events:none;color:var(--mute)}
+.none{grid-column:1/-1;margin:0;padding:28px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center}
+.none button{display:inline-flex;min-height:40px;align-items:center;margin-left:6px;padding:0 6px;border:0;background:none;color:var(--navy);font-weight:600;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.ftools,.prov,.prov select{width:100%}.prov select{min-height:44px;font-size:16px}}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .pc{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
 .pc:hover{box-shadow:0 8px 24px rgba(15,23,42,.12);transform:translateY(-2px)}
@@ -118,7 +125,8 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 </style>
 <section id="projects" aria-labelledby="pH"><div class="wrap">
   <div class="sh"><div><h2 id="pH">Projects</h2><p>Tap a project to see every available unit, its price, location and drone footage.</p></div>
-    <div class="fchips" id="fchips" role="group" aria-label="Filter projects"></div></div>
+    <div class="ftools"><div class="prov"><select id="prov" aria-label="Filter by province"><option value="">All provinces</option></select><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+    <div class="fchips" id="fchips" role="group" aria-label="Filter by property type"></div></div></div>
   <div class="pgrid" id="pgrid"><!--seo:list--><div class="seo-list"><ul><li><a href="hampton-orchards.html">Hampton Orchards Phase 2</a> · residential lots · Bacolor · 14 available · TCP from ₱4,580,600 · exclusive promo until Dec 31, 2026: cash from ₱3.16M</li><li><a href="claremont-phase-4.html">Claremont Phase 4</a> · Opal house-and-lot units · Mabalacat City · 17 available · TCP from ₱3,905,500 · exclusive promo until Dec 31, 2026: bank from ₱3.47M</li><li><a href="claremont-phase-5.html">Claremont Phase 5</a> · residential lots · Mabalacat City · 27 available · TCP from ₱3,036,200 · exclusive promo until Dec 31, 2026: cash from ₱1.99M</li><li><a href="100west.html">100 West Makati</a> · 1BR and 2BR condo units · Makati City · 10 available · TCP from ₱7,147,000</li></ul></div><!--/seo:list--></div>
 </div></section>
 
@@ -172,11 +180,12 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mil=v=>'₱'+(v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';
 const P=[
- {key:'lot',href:'hampton-orchards.html',name:'Hampton Orchards Phase 2',loc:'Bacolor, Pampanga',type:'Lot only',img:'media/hero_0085_s001.jpg',lots:'data/lots.json',site:'data/site.json',k:'lots',brand:'Aspire by Filinvest'},
- {key:'hl',href:'claremont-phase-4.html',name:'Claremont Phase 4',loc:'Mabalacat, Pampanga · near Clark',type:'House and lot',img:'media/claremont-ph4/houses_0440_s011.jpg',lots:'data/claremont-ph4/lots.json',site:'data/claremont-ph4/site.json',k:'lots',brand:'Futura by Filinvest'},
- {key:'lot',href:'claremont-phase-5.html',name:'Claremont Phase 5',loc:'Mabalacat, Pampanga · near Clark',type:'Lot only',img:'media/claremont-ph5/road_0437_t11.jpg',lots:'data/claremont-ph5/lots.json',site:'data/claremont-ph5/site.json',k:'lots',brand:'Futura by Filinvest'},
- {key:'condo',href:'100west.html',name:'100 West Makati',loc:'Gil Puyat Ave, Makati City',type:'Condo',img:'media/100west/tower_0503_s003.jpg',lots:'data/100west/units.json',site:'data/100west/site.json',k:'units',brand:'Aspire by Filinvest'}];
-const F=[['','All'],['lot','Lots'],['hl','House and lot'],['condo','Condos']];let flt='';
+ {key:'lot',href:'hampton-orchards.html',name:'Hampton Orchards Phase 2',loc:'Bacolor, Pampanga',prov:'Pampanga',type:'Lot only',img:'media/hero_0085_s001.jpg',lots:'data/lots.json',site:'data/site.json',k:'lots',brand:'Aspire by Filinvest'},
+ {key:'hl',href:'claremont-phase-4.html',name:'Claremont Phase 4',loc:'Mabalacat, Pampanga · near Clark',prov:'Pampanga',type:'House and lot',img:'media/claremont-ph4/houses_0440_s011.jpg',lots:'data/claremont-ph4/lots.json',site:'data/claremont-ph4/site.json',k:'lots',brand:'Futura by Filinvest'},
+ {key:'lot',href:'claremont-phase-5.html',name:'Claremont Phase 5',loc:'Mabalacat, Pampanga · near Clark',prov:'Pampanga',type:'Lot only',img:'media/claremont-ph5/road_0437_t11.jpg',lots:'data/claremont-ph5/lots.json',site:'data/claremont-ph5/site.json',k:'lots',brand:'Futura by Filinvest'},
+ {key:'condo',href:'100west.html',name:'100 West Makati',loc:'Gil Puyat Ave, Makati City',prov:'Metro Manila',type:'Condo',img:'media/100west/tower_0503_s003.jpg',lots:'data/100west/units.json',site:'data/100west/site.json',k:'units',brand:'Aspire by Filinvest'}];
+const F=[['','All'],['lot','Lots'],['hl','House and lot'],['condo','Condos']];let flt='',prov='';
+$('#prov').insertAdjacentHTML('beforeend',[...new Set(P.map(p=>p.prov))].map(v=>`<option>${esc(v)}</option>`).join(''));
 const hv=$('#heroVid'),mq=matchMedia('(max-width:700px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const setHero=()=>{if(still.matches)return;const s=mq.matches?'media/home-hero.mp4':'media/home-hero-wide.mp4';if(hv.getAttribute('src')!==s){hv.src=s;hv.poster=mq.matches?'media/home-hero.jpg':'media/home-hero-wide.jpg';hv.play().catch(()=>{})}};
 const HS=[[3.2,'Hampton Orchards · Bacolor'],[6.1,'Claremont Phase 4 · Mabalacat'],[9.0,'Claremont Phase 5 · Mabalacat'],[99,'100 West · Makati']],hp=$('#heroPill');
@@ -193,10 +202,13 @@ Promise.all(P.map(p=>Promise.all([fetch(p.lots,{cache:'no-cache'}).then(r=>r.jso
   $('#heroChips').innerHTML=`<span>${P.reduce((a,p)=>a+p.n,0)} units available</span><span>4 projects</span>`+(P.some(p=>p.promo)?`<span>Exclusive promos until ${esc(P.find(p=>p.promo).until)}</span>`:'');
 }).catch(()=>{});
 function draw(){
+  const hit=p=>(!flt||p.key===flt)&&(!prov||p.prov===prov);$('#prov').value=prov;
   $('#fchips').innerHTML=F.map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===flt}">${t}</button>`).join('');
-  $('#pgrid').innerHTML=P.map(p=>`<a class="pc" href="${p.href}"${flt&&p.key!==flt?' hidden':''}><div class="im"><img loading="lazy" decoding="async" src="${p.img}" alt="Drone view of ${esc(p.name)}"><span class="ty">${p.type}</span></div><div class="bd"><h3>${esc(p.name)}</h3><div class="loc">${esc(p.loc)} · ${p.brand}</div><div class="kv"><div><small>Available</small><strong>${p.n} units</strong></div><div><small>Total contract price</small><strong>from ${mil(p.low)}</strong></div><div><small>Size</small><strong>${p.size}</strong></div></div>${p.promo?`<span class="xb">${esc(p.promo)}</span>`:''}<span class="go">View available units →</span></div></a>`).join('');
+  $('#pgrid').innerHTML=P.map(p=>`<a class="pc" href="${p.href}"${hit(p)?'':' hidden'}><div class="im"><img loading="lazy" decoding="async" src="${p.img}" alt="Drone view of ${esc(p.name)}"><span class="ty">${p.type}</span></div><div class="bd"><h3>${esc(p.name)}</h3><div class="loc">${esc(p.loc)} · ${p.brand}</div><div class="kv"><div><small>Available</small><strong>${p.n} units</strong></div><div><small>Total contract price</small><strong>from ${mil(p.low)}</strong></div><div><small>Size</small><strong>${p.size}</strong></div></div>${p.promo?`<span class="xb">${esc(p.promo)}</span>`:''}<span class="go">View available units →</span></div></a>`).join('')+(P.some(hit)?'':`<p class="none" role="status">No ${esc(F.find(f=>f[0]===flt)[1].toLowerCase())} in ${esc(prov)} right now.<button type="button" data-reset>Show all projects</button></p>`);
 }
 $('#fchips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;draw()}});
+$('#prov').addEventListener('change',e=>{prov=e.target.value;draw()});
+$('#pgrid').addEventListener('click',e=>{if(e.target.closest('[data-reset]')){flt=prov='';draw();$('#prov').focus()}});
 function contact(S){
   const a=S.agent,w=S.websiteInfo,vib=(w.viber||a.phoneE164).replace(/[^+\d]/g,'');
   const L=t=>{const o={viber:'viber://chat?number='+encodeURIComponent(vib),call:'tel:'+a.phoneE164,mail:'mailto:'+a.email+'?subject='+encodeURIComponent('Property inquiry')+'&body='+encodeURIComponent(t)};if(w.messengerPage)o.fb='https://m.me/'+encodeURIComponent(w.messengerPage.replace(/^@/,'').trim())+'?text='+encodeURIComponent(t);return o};
