@@ -29,9 +29,13 @@ PROJ = [('hampton-orchards.html', 'Hampton Orchards Phase 2', 'Residential lots'
         ('100west.html', '100 West Makati', '1BR and 2BR condos', 'Gil Puyat Ave, Makati City', 'data/100west/units.json', 'units')]
 rows = [(f, n, w, t, len(J(p)[k])) for f, n, w, t, p, k in PROJ]
 
-title = f'Bryan Fausto, Filinvest Sales Consultant in Pampanga | {NAME}'
-desc = (f'Bryan Fausto ({NAME}) is a Filinvest sales consultant under supervising broker {BROKER} (PRC License No. {PRC}), '
-        'helping buyers with lots, house and lot and condos at Hampton Orchards, Claremont and 100 West Makati.')
+title = 'Bryan Fausto, Filinvest Pampanga | MFR Top Sales Agent 2025'
+desc = ('Bryan Fausto is a Filinvest sales consultant for lots, house and lot, and condos in Pampanga and Makati. '
+        'MFR Top Sales Agent for 2025. Ask about prices.')
+AWARDS = [('award-mfr-2025.jpg', 'Top 1 Sales Agent, full year 2025', 'MFR Real Estate Corporation, 2025 Annual Awards', 'March 12, 2026 · San Juan, Metro Manila',
+           'Bryan Eduard Fausto holding his Top Sales Agent 2025 certificate on stage at the MFR Real Estate Corporation annual awards'),
+          ('award-filinvest-q4-2025.jpg', 'Top Sales Agent, Q4 2025', 'Filinvest Land, Inc. Rockstar Awards', 'March 19, 2026 · Filinvest Mimosa+ Leisure City, Clark, Pampanga',
+           'Filinvest Land Rockstar Awards certificate naming Bryan Eduard Fausto Top Sales Agent for Q4 2025')]
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "ProfilePage", "@id": BASE + "about.html", "url": BASE + "about.html", "name": title, "description": desc,
      "inLanguage": "en-PH", "isPartOf": {"@id": BASE + "#site"}, "mainEntity": {"@id": BASE + "about.html#bryan"}},
@@ -39,6 +43,7 @@ ld = {"@context": "https://schema.org", "@graph": [
      "jobTitle": f"Sales Consultant under supervising broker {BROKER}", "url": BASE + "about.html", "image": BASE + "media/avatar.jpg",
      "telephone": ag.get('phoneE164'), "email": ag.get('email'), "sameAs": SAME,
      "worksFor": {"@type": "RealEstateAgent", "name": BROKER, "description": f"Supervising broker, PRC License No. {PRC}"},
+     "award": [f"{t}, {o}" for _, t, o, _, _ in AWARDS],
      "knowsAbout": ["Filinvest", "Hampton Orchards", "Claremont Mabalacat", "100 West Makati", "Pampanga real estate", "bank financing"],
      "areaServed": ["Pampanga", "Clark", "Angeles City", "San Fernando", "Mabalacat City", "Bacolor", "Makati City"]},
     {"@type": "BreadcrumbList", "itemListElement": [
@@ -47,6 +52,7 @@ ld = {"@context": "https://schema.org", "@graph": [
 
 _h = J('data/lots.json'); _n = len(_h['lots'])
 hampton = (f' Its post saying Hampton Orchards is sold out is out of date: {_n} {"lot is" if _n == 1 else "lots are"} <a href="hampton-orchards.html">still available in Phase 2</a> as of the {esc(_h["priceListAsOfText"])} price list.' if _n else '')
+awards = ''.join(f'<li><img src="media/{f}" alt="{esc(a)}" width="1200" height="760" loading="lazy" decoding="async"><div><b>{esc(t)}</b><span>{esc(o)}</span><span>{esc(d)}</span></div></li>' for f, t, o, d, a in AWARDS)
 projects = ''.join(f'<li><a href="{f}"><b>{esc(n)}</b><span>{esc(w)} · {esc(t)} · {c} available</span></a></li>' for f, n, w, t, c in rows)
 profiles = ''.join(f'<li><a href="{esc(u)}" rel="me noopener" target="_blank">{esc(label(u))}</a></li>' for u in SAME)
 
@@ -102,11 +108,16 @@ h2{{font-size:26px;margin:36px 0 12px;color:var(--navy)}}
 .pl{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .pl a{{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}}
 .pl a:hover{{border-color:var(--teal)}}.pl b{{display:block;color:var(--navy);font-size:18px}}.pl span{{font-size:14px;color:var(--mute)}}
+.aw{{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.aw li{{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}}
+.aw img{{display:block;width:100%;height:auto;aspect-ratio:30/19;object-fit:cover}}
+.aw div{{padding:14px 18px 16px}}.aw b{{display:block;color:var(--navy);font-size:18px}}.aw span{{display:block;font-size:14px;color:var(--mute)}}
+.badge{{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:var(--navy);color:var(--card);font-size:14px;font-weight:600}}
 .cl{{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}}
 .cl a{{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:15px}}
 .cl .solid{{background:var(--teal);border-color:var(--teal);color:#fff}}
 footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-block:28px;font-size:12px;line-height:1.6}}footer a{{color:#fff}}
-@media(max-width:640px){{.top{{flex-direction:column;align-items:flex-start;gap:16px}}.top img{{width:104px;height:104px}}h1{{font-size:34px}}.pl{{grid-template-columns:minmax(0,1fr)}}}}
+@media(max-width:640px){{.top{{flex-direction:column;align-items:flex-start;gap:16px}}.top img{{width:104px;height:104px}}h1{{font-size:34px}}.pl,.aw{{grid-template-columns:minmax(0,1fr)}}}}
 </style>
 </head>
 <body>
@@ -118,14 +129,17 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   <p class="crumb"><a href="./">All projects</a> › About</p>
   <div class="top">
     <img src="media/avatar.jpg" alt="{NAME}, Filinvest sales consultant" width="128" height="128">
-    <div><h1>{NAME}</h1><p class="role">Filinvest Sales Consultant · Supervising broker: {esc(BROKER)}, PRC License No. {esc(PRC)}</p></div>
+    <div><h1>{NAME}</h1><p class="role">Filinvest Sales Consultant · Supervising broker: {esc(BROKER)}, PRC License No. {esc(PRC)}</p><p class="badge">MFR Top Sales Agent 2025</p></div>
   </div>
   <div class="card">
-    <p style="margin:0 0 12px">Hi, I'm Bryan Eduard Fausto. I help home buyers and investors find and pay for Filinvest properties in Pampanga and Makati: residential lots, house and lot units and condos.</p>
-    <p style="margin:0 0 12px">I work as a sales consultant under the supervision of {esc(BROKER)} (PRC License No. {esc(PRC)}). I'll walk you through available units, current prices and promos, and your payment options (cash, deferred cash or bank financing), then help you book a site visit and reserve.</p>
+    <p style="margin:0 0 12px">Hi, I'm Bryan Fausto. I help home buyers and investors choose and pay for Filinvest properties: lots in Bacolor and Mabalacat, Pampanga, house and lot units near Clark, and condos in Makati.</p>
+    <p style="margin:0 0 12px">I was MFR Real Estate Corporation's Top 1 Sales Agent for 2025. Filinvest Land also named me a Top Sales Agent for Q4 2025 at its Rockstar Awards.</p>
+    <p style="margin:0 0 12px">I work as a sales consultant under the supervision of {esc(BROKER)} (PRC License No. {esc(PRC)}). Message me your budget and preferred size. I'll send the available units with a sample computation for cash or bank financing, and we can set a site visit.</p>
     <p style="margin:0">All payments are made only through Filinvest Land, Inc.'s official payment channels.</p>
   </div>
-  <h2>Projects I handle</h2>
+  <h2>Sales awards</h2>
+  <ul class="aw">{awards}</ul>
+  <h2>Filinvest projects I handle in Pampanga and Makati</h2>
   <ul class="pl">{projects}</ul>
   <h2>Contact me</h2>
   <ul class="cl">
@@ -135,8 +149,8 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   </ul>
   <h2>My official pages</h2>
   <div class="card" style="margin-bottom:16px">
-    <p style="margin:0 0 12px">My current Facebook page is <a href="https://www.facebook.com/bryanfausto.filinvest" rel="me noopener" target="_blank">Filinvest Properties by Bryan Fausto</a>, at facebook.com/bryanfausto.filinvest.</p>
-    <p style="margin:0">An older page has the same name (facebook.com/flibryaneduard). I can't access it anymore, so please don't send inquiries there.{hampton}</p>
+    <p style="margin:0 0 12px">My current Facebook page is <a href="https://www.facebook.com/bryanfausto.filinvest" rel="me noopener" target="_blank">Filinvest Pampanga and NCR - Bryan Fausto</a>, at facebook.com/bryanfausto.filinvest.</p>
+    <p style="margin:0">My older page, Filinvest Properties by Bryan Fausto, is at facebook.com/flibryaneduard. I can't access it anymore, so please don't send inquiries there.{hampton}</p>
   </div>
   <ul class="cl">{profiles}</ul>
 </main>
