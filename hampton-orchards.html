@@ -235,15 +235,17 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 .planwrap{position:relative;width:100%}.planwrap>img{width:100%;height:auto;display:block}
 .mk{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mk span{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+/* Selected lot: pulses for 3 seconds, then settles into an open ring so the lot shows inside it */
 .mk[aria-pressed=true]{z-index:3}
-.mk[aria-pressed=true] span{width:26px;height:26px;box-shadow:0 0 0 4px rgba(220,38,38,.35);animation:mkBeat 1.6s ease-in-out infinite}
-.mk[aria-pressed=true]::before,.mk[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(220,38,38,.3);border:2px solid var(--red);pointer-events:none;animation:mkPulse 2s cubic-bezier(.2,.6,.35,1) infinite}
-.mk[aria-pressed=true]::after{animation-delay:-1s}
 .mk span{position:relative;z-index:1}
-#planwrap:has(.mk[aria-pressed=true]) .mk[aria-pressed=false] span{opacity:.5}
-@keyframes mkPulse{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
-@keyframes mkBeat{50%{transform:scale(1.18)}}
-@media (prefers-reduced-motion:reduce){.mk[aria-pressed=true]::before{transform:scale(1.8)}.mk[aria-pressed=true]::after{display:none}}
+.mk[aria-pressed=true] span{width:28px;height:28px;background:transparent;border:3px solid var(--red);box-shadow:0 0 0 2px #fff;animation:mkBeat 1s ease-in-out 3,mkOpen 3.4s linear}
+.mk[aria-pressed=true]::before,.mk[aria-pressed=true]::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid var(--red);opacity:0;pointer-events:none;animation:mkPulse 1.5s cubic-bezier(.2,.6,.35,1) 2}
+.mk[aria-pressed=true]::after{animation-delay:.5s;animation-duration:1.25s}
+#planwrap:has(.mk[aria-pressed=true]) .mk[aria-pressed=false] span{opacity:.5;transform:scale(.6)}
+#planwrap.wait .mk,#planwrap.wait .mk *,#planwrap.wait .mk::before,#planwrap.wait .mk::after{animation-play-state:paused!important}
+@keyframes mkPulse{from{transform:scale(1);opacity:1}to{transform:scale(2.8);opacity:0}}
+@keyframes mkBeat{50%{transform:scale(1.12)}}
+@keyframes mkOpen{0%,88%{background:var(--red);border-color:#fff}100%{background:transparent;border-color:var(--red)}}
 .mk.dim{opacity:.35}
 .am{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:var(--teal);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .selbox{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -399,7 +401,7 @@ function drawPlan(){
 
 // Centers the chosen pin; re-aims if images loading above push the plan down, and stops if the visitor scrolls
 let spStop=()=>{};
-function scrollPlan(x){spStop();let on=true,last=-1,tries=0;const ev=['touchstart','wheel','keydown'],stop=()=>{on=false;ev.forEach(e=>removeEventListener(e,stop))};spStop=stop;
+function scrollPlan(x){spStop();let on=true,last=-1,tries=0;const ev=['touchstart','wheel','keydown'],wrap=$('#planwrap'),stop=()=>{on=false;wrap.classList.remove('wait');ev.forEach(e=>removeEventListener(e,stop))};spStop=stop;wrap.classList.add('wait'); // the pulse waits until the pin is on screen
   const how=still.matches?'auto':'smooth',off=()=>{const r=($('#planwrap .mk[aria-pressed=true]')||$('#planwrap .am')||$('#planbox')).getBoundingClientRect();return r.top+r.height/2-innerHeight*.42};
   const go=()=>{scrollTo({top:scrollY+off(),behavior:how});const b=$('#planbox');if(b.scrollWidth>b.clientWidth)b.scrollTo({left:x/100*b.scrollWidth-b.clientWidth/2,behavior:how})};
   const check=()=>{if(!on)return;const y=Math.round(scrollY);if(y===last){if(Math.abs(off())<30||++tries>4)return stop();go()}last=y;setTimeout(check,180)};
