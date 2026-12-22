@@ -235,7 +235,15 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 .planwrap{position:relative;width:100%}.planwrap>img{width:100%;height:auto;display:block}
 .mk{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mk span{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.mk[aria-pressed=true] span{width:26px;height:26px;box-shadow:0 0 0 4px rgba(220,38,38,.35)}
+.mk[aria-pressed=true]{z-index:3}
+.mk[aria-pressed=true] span{width:26px;height:26px;box-shadow:0 0 0 4px rgba(220,38,38,.35);animation:mkBeat 1.6s ease-in-out infinite}
+.mk[aria-pressed=true]::before,.mk[aria-pressed=true]::after{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(220,38,38,.3);border:2px solid var(--red);pointer-events:none;animation:mkPulse 2s cubic-bezier(.2,.6,.35,1) infinite}
+.mk[aria-pressed=true]::after{animation-delay:-1s}
+.mk span{position:relative;z-index:1}
+#planwrap:has(.mk[aria-pressed=true]) .mk[aria-pressed=false] span{opacity:.5}
+@keyframes mkPulse{from{transform:scale(1);opacity:1}to{transform:scale(3.4);opacity:0}}
+@keyframes mkBeat{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.mk[aria-pressed=true]::before{transform:scale(1.8)}.mk[aria-pressed=true]::after{display:none}}
 .mk.dim{opacity:.35}
 .am{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:var(--teal);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .selbox{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -389,7 +397,13 @@ function drawPlan(){
   const r=L.lots.find(r=>r.b+'-'+r.l===st.sel),k=r&&links(msg(r));
   $('#selbox').innerHTML=r?`<div class="selbox"><div><div style="font-size:18px;font-weight:700">Block ${r.b} · Lot ${r.l}</div><div style="font-size:14px;color:var(--mute)">${r.area} sqm · ${xOn()&&r.xp?'promo cash '+peso(r.xp.cash)+' (TCP '+peso(r.tcp)+')':peso(r.tcp)}${xOn()&&r.xp?' · about '+peso(Math.round(r.xp.b15))+'/mo by bank over 15 yrs':''}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-view style="padding:0 16px;border-color:#1E3A5F;color:var(--navy)">View lot details</button><a class="btn solid" style="padding:0 16px" href="${esc(k.fb||k.viber)}"${k.fb?' target="_blank" rel="noopener"':''}>${k.fb?'Inquire on Messenger':'Inquire on Viber'}</a></div></div>`:''}
 
-function scrollPlan(x){setTimeout(()=>{$('#plan').scrollIntoView({behavior:'smooth'});const b=$('#planbox');if(b.scrollWidth>b.clientWidth)b.scrollTo({left:x/100*b.scrollWidth-b.clientWidth/2,behavior:'smooth'})},30)}
+// Centers the chosen pin; re-aims if images loading above push the plan down, and stops if the visitor scrolls
+let spStop=()=>{};
+function scrollPlan(x){spStop();let on=true,last=-1,tries=0;const ev=['touchstart','wheel','keydown'],stop=()=>{on=false;ev.forEach(e=>removeEventListener(e,stop))};spStop=stop;
+  const how=still.matches?'auto':'smooth',off=()=>{const r=($('#planwrap .mk[aria-pressed=true]')||$('#planwrap .am')||$('#planbox')).getBoundingClientRect();return r.top+r.height/2-innerHeight*.42};
+  const go=()=>{scrollTo({top:scrollY+off(),behavior:how});const b=$('#planbox');if(b.scrollWidth>b.clientWidth)b.scrollTo({left:x/100*b.scrollWidth-b.clientWidth/2,behavior:how})};
+  const check=()=>{if(!on)return;const y=Math.round(scrollY);if(y===last){if(Math.abs(off())<30||++tries>4)return stop();go()}last=y;setTimeout(check,180)};
+  setTimeout(()=>{if(!on)return;ev.forEach(e=>addEventListener(e,stop,{passive:true}));go();setTimeout(check,250)},30)}
 function locate(id){st.sel=id;st.pin=null;draw();scrollPlan(L.lots.find(r=>r.b+'-'+r.l===id).x)}
 function viewSel(){const r=L.lots.find(r=>r.b+'-'+r.l===st.sel);if(!r)return;const cur=P.find(x=>x.id===st.persona);if(cur&&!cur.test(r))st.persona=null;st.all=true;draw();setTimeout(()=>{const e=document.getElementById('lot-'+st.sel);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},60)}
 function showAmen(){st.pin=st.amen;st.sel=null;drawPlan();const a=S.amenities.find(a=>a.id===st.amen);scrollPlan(S.spots[a.at[0]].x)}
