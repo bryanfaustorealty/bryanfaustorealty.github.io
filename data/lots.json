@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > Hampton Orchards > inventory > Hampton Orchards 2 Price List 2026-12-19.pdf",
- "sourceFileId": "1HFUMv68Brg7eEdRPAhdwVywmyJe6MKc0",
- "priceListAsOf": "2026-12-19",
- "priceListAsOfText": "December 19, 2026",
+ "source": "Drive > Projects > Hampton Orchards > inventory > Hampton Orchards 2 Price List 2026-12-23.pdf",
+ "sourceFileId": "1Xhqrr2w3G4d7sjvaUPHV7S3lMb1y6zWm",
+ "priceListAsOf": "2026-12-23",
+ "priceListAsOfText": "December 23, 2026",
  "reservationFee": 20000,
  "promos": [
   {
@@ -28,30 +28,6 @@
   }
  ],
  "lots": [
-  {
-   "b": 5,
-   "l": 4,
-   "area": 180,
-   "tcp": 5022500,
-   "cash": 3979400,
-   "def": 155128.75,
-   "dp": 80375.0,
-   "bank": 33701.77,
-   "x": 76.3,
-   "y": 37.0,
-   "tags": [
-    "edge"
-   ],
-   "xp": {
-    "cash": 3466700,
-    "save": 512700,
-    "btcp": 4136200,
-    "spot": 393620,
-    "dp": 17234.17,
-    "b15": 32026.42,
-    "tlpSource": "inventory sheet"
-   }
-  },
   {
    "b": 6,
    "l": 7,

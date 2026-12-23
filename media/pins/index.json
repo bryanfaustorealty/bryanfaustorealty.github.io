@@ -5,7 +5,6 @@
    164,
    165,
    167,
-   180,
    192,
    288
   ],
@@ -272,92 +271,6 @@
    },
    {
     "imgs": [
-     "media/pins/hampton-156-180.jpg"
-    ],
-    "lots": [
-     {
-      "b": 6,
-      "l": 7,
-      "area": 156,
-      "price": 3306200,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 6,
-      "l": 19,
-      "area": 156,
-      "price": 3306200,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 7,
-      "l": 19,
-      "area": 156,
-      "price": 3306200,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 11,
-      "l": 15,
-      "area": 156,
-      "price": 3306200,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 12,
-      "l": 15,
-      "area": 156,
-      "price": 3306200,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 25,
-      "l": 12,
-      "area": 156,
-      "price": 3455400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 5,
-      "area": 164,
-      "price": 3159900,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 11,
-      "area": 165,
-      "price": 3179100,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 15,
-      "l": 21,
-      "area": 165,
-      "price": 4058400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 9,
-      "area": 167,
-      "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 156,
-    "max": 180
-   },
-   {
-    "imgs": [
      "media/pins/hampton-156-192.jpg"
     ],
     "lots": [
@@ -429,13 +342,6 @@
       "l": 9,
       "area": 167,
       "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
       "priceLabel": "spot cash"
      },
      {
@@ -541,50 +447,6 @@
    },
    {
     "imgs": [
-     "media/pins/hampton-164-180.jpg"
-    ],
-    "lots": [
-     {
-      "b": 19,
-      "l": 5,
-      "area": 164,
-      "price": 3159900,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 11,
-      "area": 165,
-      "price": 3179100,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 15,
-      "l": 21,
-      "area": 165,
-      "price": 4058400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 9,
-      "area": 167,
-      "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 164,
-    "max": 180
-   },
-   {
-    "imgs": [
      "media/pins/hampton-164-192.jpg"
     ],
     "lots": [
@@ -614,13 +476,6 @@
       "l": 9,
       "area": 167,
       "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
       "priceLabel": "spot cash"
      },
      {
@@ -696,43 +551,6 @@
    },
    {
     "imgs": [
-     "media/pins/hampton-165-180.jpg"
-    ],
-    "lots": [
-     {
-      "b": 19,
-      "l": 11,
-      "area": 165,
-      "price": 3179100,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 15,
-      "l": 21,
-      "area": 165,
-      "price": 4058400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 19,
-      "l": 9,
-      "area": 167,
-      "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 165,
-    "max": 180
-   },
-   {
-    "imgs": [
      "media/pins/hampton-165-192.jpg"
     ],
     "lots": [
@@ -755,13 +573,6 @@
       "l": 9,
       "area": 167,
       "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
       "priceLabel": "spot cash"
      },
      {
@@ -800,29 +611,6 @@
    },
    {
     "imgs": [
-     "media/pins/hampton-167-180.jpg"
-    ],
-    "lots": [
-     {
-      "b": 19,
-      "l": 9,
-      "area": 167,
-      "price": 3217400,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 167,
-    "max": 180
-   },
-   {
-    "imgs": [
      "media/pins/hampton-167-192.jpg"
     ],
     "lots": [
@@ -834,13 +622,6 @@
       "priceLabel": "spot cash"
      },
      {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     },
-     {
       "b": 22,
       "l": 11,
       "area": 192,
@@ -856,52 +637,6 @@
      }
     ],
     "min": 167,
-    "max": 192
-   },
-   {
-    "imgs": [
-     "media/pins/hampton-180-180.jpg"
-    ],
-    "lots": [
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 180,
-    "max": 180
-   },
-   {
-    "imgs": [
-     "media/pins/hampton-180-192.jpg"
-    ],
-    "lots": [
-     {
-      "b": 5,
-      "l": 4,
-      "area": 180,
-      "price": 3466700,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 22,
-      "l": 11,
-      "area": 192,
-      "price": 3996800,
-      "priceLabel": "spot cash"
-     },
-     {
-      "b": 21,
-      "l": 34,
-      "area": 192,
-      "price": 4177400,
-      "priceLabel": "spot cash"
-     }
-    ],
-    "min": 180,
     "max": 192
    },
    {
@@ -957,10 +692,17 @@
      "priceLabel": "spot cash"
     },
     {
-     "b": 12,
+     "b": 11,
      "l": 15,
      "area": 156,
      "price": 3306200,
+     "priceLabel": "spot cash"
+    },
+    {
+     "b": 25,
+     "l": 12,
+     "area": 156,
+     "price": 3455400,
      "priceLabel": "spot cash"
     },
     {
@@ -968,13 +710,6 @@
      "l": 5,
      "area": 164,
      "price": 3159900,
-     "priceLabel": "spot cash"
-    },
-    {
-     "b": 5,
-     "l": 4,
-     "area": 180,
-     "price": 3466700,
      "priceLabel": "spot cash"
     },
     {
@@ -1028,13 +763,6 @@
      {
       "b": 3,
       "l": 15,
-      "area": 88,
-      "price": 3602000,
-      "priceLabel": "bank promo price"
-     },
-     {
-      "b": 3,
-      "l": 19,
       "area": 88,
       "price": 3602000,
       "priceLabel": "bank promo price"
@@ -1142,7 +870,7 @@
     },
     {
      "b": 3,
-     "l": 29,
+     "l": 33,
      "area": 88,
      "price": 3602000,
      "priceLabel": "bank promo price"

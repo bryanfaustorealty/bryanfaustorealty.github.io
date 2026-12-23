@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > claremont > ph4 > inventory > Claremont Phase 4 Price List 2026-12-19.pdf",
- "sourceFileId": "1z52v8dfAWO64895ACEzN3SDfvO6eW93o",
- "priceListAsOf": "2026-12-19",
- "priceListAsOfText": "December 19, 2026",
+ "source": "Drive > Projects > claremont > ph4 > inventory > Claremont Phase 4 Price List 2026-12-23.pdf",
+ "sourceFileId": "1DaGwhFjK1Ur6jnL786v3BhecWjlEF-uN",
+ "priceListAsOf": "2026-12-23",
+ "priceListAsOfText": "December 23, 2026",
  "reservationFee": 20000,
  "labels": {
   "cash": "Spot cash (5% off, 30 days)",
@@ -136,32 +136,6 @@
    "bank": 30126.6,
    "bank30": 25540.16,
    "x": 32.49,
-   "y": 72.47,
-   "tags": [
-    "quiet"
-   ],
-   "def": 200150.0,
-   "xp": {
-    "btcp": 3602000,
-    "spot": 346500,
-    "dp": 14979.17,
-    "b15": 27040.62,
-    "save": 894700,
-    "tlpSource": "workbook inventory"
-   }
-  },
-  {
-   "b": 3,
-   "l": 19,
-   "area": 88,
-   "floor": 54,
-   "model": "Opal Single Attached",
-   "tcp": 4496700,
-   "cash": 4562500,
-   "dp": 18165.42,
-   "bank": 30126.6,
-   "bank30": 25540.16,
-   "x": 29.56,
    "y": 72.47,
    "tags": [
     "quiet"
