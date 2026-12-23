@@ -236,11 +236,11 @@ nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:15px}nav a
 .planwrap{position:relative;width:100%}.planwrap>img{width:100%;height:auto;display:block}
 .mk{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mk span{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-/* Selected lot: soft map-style ripple (three see-through discs, a short rest, repeat); after 3 seconds the dot opens into a ring so the lot shows inside it */
+/* Selected lot: soft map-style ripple (three see-through discs), twice; after 3 seconds the dot opens into a ring so the lot shows inside it */
 .mk[aria-pressed=true]{z-index:3}
 .mk span{position:relative;z-index:1}
 .mk[aria-pressed=true] span{width:28px;height:28px;background:transparent;border:3px solid var(--red);box-shadow:0 0 0 2px #fff;animation:mkOpen 3.4s linear}
-.mk[aria-pressed=true]::before,.mk[aria-pressed=true]::after,.mk[aria-pressed=true] span::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;box-sizing:border-box;border-radius:50%;background:rgba(220,38,38,.15);border:1.5px solid rgba(220,38,38,.5);opacity:0;pointer-events:none;animation:mkPulse 3.4s linear infinite}
+.mk[aria-pressed=true]::before,.mk[aria-pressed=true]::after,.mk[aria-pressed=true] span::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;box-sizing:border-box;border-radius:50%;background:rgba(220,38,38,.15);border:1.5px solid rgba(220,38,38,.5);opacity:0;pointer-events:none;animation:mkPulse 3.4s linear 2}
 .mk[aria-pressed=true]::after{animation-delay:.35s}.mk[aria-pressed=true] span::before{animation-delay:.7s}
 #planwrap:has(.mk[aria-pressed=true]) .mk[aria-pressed=false] span{opacity:.5;transform:scale(.6)}
 #planwrap.wait .mk,#planwrap.wait .mk *,#planwrap.wait .mk span::before,#planwrap.wait .mk::before,#planwrap.wait .mk::after{animation-play-state:paused!important}
