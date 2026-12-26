@@ -1,8 +1,8 @@
 {
- "source": "Drive > Projects > claremont > ph4 > inventory > Claremont Phase 4 Price List 2026-12-23.pdf",
- "sourceFileId": "1DaGwhFjK1Ur6jnL786v3BhecWjlEF-uN",
- "priceListAsOf": "2026-12-23",
- "priceListAsOfText": "December 23, 2026",
+ "source": "Drive > Projects > claremont > ph4 > inventory > Claremont Phase 4 Price List 2026-12-26.pdf",
+ "sourceFileId": "1SasQk7AkWMysXVyBIE2CJFtQu70cofzr",
+ "priceListAsOf": "2026-12-26",
+ "priceListAsOfText": "December 26, 2026",
  "reservationFee": 20000,
  "labels": {
   "cash": "Spot cash (5% off, 30 days)",
@@ -70,32 +70,6 @@
     "b15": 26065.8,
     "save": 433100,
     "tlpSource": "same price-list figures as Block 2 Lots 49/52/53 (workbook TLP)"
-   }
-  },
-  {
-   "b": 2,
-   "l": 52,
-   "area": 88,
-   "floor": 54,
-   "model": "Opal Single Attached",
-   "tcp": 3905500,
-   "cash": 4397100,
-   "dp": 15702.08,
-   "bank": 26159.55,
-   "bank30": 22177.05,
-   "x": 30.12,
-   "y": 21.99,
-   "tags": [
-    "edge"
-   ],
-   "def": 192900.0,
-   "xp": {
-    "btcp": 3472400,
-    "spot": 333540,
-    "dp": 14439.17,
-    "b15": 26065.8,
-    "save": 433100,
-    "tlpSource": "workbook inventory"
    }
   },
   {
