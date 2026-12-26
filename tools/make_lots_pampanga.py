@@ -99,7 +99,7 @@ for p, L, x, on in best:
         cash = 'Ask me'; mo = 'Ask me'
     trs.append(f'<tr><td><a href="{p["file"]}">{esc(p["short"])}</a><br><span>{esc(p["town"])}</span></td>'
                f'<td data-l="Lot">Blk {x["b"]} Lot {x["l"]}<br><span>{x["area"]:g} sqm{(" · " + tag(x)) if tag(x) else ""}</span></td>'
-               f'<td data-l="TCP">{peso(x["tcp"])}<br><span>{k(x["tcp"]/x["area"])}/sqm</span></td><td data-l="Cash">{cash}</td><td data-l="Bank est.">{mo}</td></tr>')
+               f'<td data-l="TCP">{peso(x["tcp"])}</td><td data-l="Cash">{cash}</td><td data-l="Bank est.">{mo}</td></tr>')
 
 cards = []
 for p in PROJ:
@@ -110,7 +110,7 @@ for p in PROJ:
 <p class="loc">{esc(pr["location"])} · {esc(p["brand"])}</p>
 <ul>
 <li><b>{p["n"]} lots available</b>, {p["area"][0]:g}–{p["area"][1]:g} sqm (typical {esc(pr.get("typicalLot","").replace(" sqm±"," sqm"))})</li>
-<li>TCP {mil(p["tcp"][0])}–{mil(p["tcp"][1])} · {k(p["sqm"][0])}–{k(p["sqm"][1])} per sqm</li>
+<li>TCP {mil(p["tcp"][0])}–{mil(p["tcp"][1])}</li>
 {promo_line}
 <li>{esc(p["near"])}</li>
 </ul>
@@ -120,7 +120,7 @@ cheap_area = f'{min(allunits, key=lambda t: t[2]["tcp"])[2]["area"]:g}'
 faq = [
     ('How much is an affordable lot in Pampanga?',
      f'It depends on what kind of land you buy. Raw or farm land costs less per square meter but often comes without roads or utilities. '
-     f'Lots in a developed Filinvest subdivision start at {mil(tcp_lo)} total contract price (TCP) for a {cheap_area} sqm lot, about {k(sqm_lo)}–{k(sqm_hi)} per sqm. '
+     f'Lots in a developed Filinvest subdivision start at {mil(tcp_lo)} total contract price (TCP) for a {cheap_area} sqm lot. '
      f'That TCP already includes miscellaneous fees and VAT.'
      + (f' With the exclusive cash promo until {until}, lots start at {mil(xcash_lo)}.' if xcash_lo else '')),
     ('What is the cheapest Filinvest lot in Pampanga right now?',
@@ -163,7 +163,7 @@ faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></detail
 
 title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo' if mo_lo else f'Affordable Lot in Pampanga Near Clark, from {mil(tcp_lo)}'
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
-        f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}, {k(sqm_lo)}–{k(sqm_hi)}/sqm'
+        f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}'
         + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
         + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Exclusive gated subdivisions near Clark, big lots in a low-density community for upgraders, for families, OFWs and investment.')
 
@@ -270,7 +270,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
   <div class="stats">
     <div class="stat"><b>{mil(xcash_lo) if xcash_lo else mil(tcp_lo)}</b><span>{"lowest cash price (promo)" if xcash_lo else "lowest TCP"}</span></div>
     <div class="stat"><b>{peso(xb15_lo) + "/mo" if xb15_lo else "Ask me"}</b><span>lowest bank estimate</span></div>
-    <div class="stat"><b>{k(sqm_lo)}–{k(sqm_hi)}</b><span>per sqm (TCP)</span></div>
+    <div class="stat"><b>{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm</b><span>lot sizes</span></div>
     <div class="stat"><b>{total} lots</b><span>available in 2 projects</span></div>
   </div>
   {f'<p class="badge"><b>Exclusive promo until {esc(until)}.</b> Discounted cash and bank prices below are from my promo computation and may not appear on the official price list.</p>' if xcash_lo else ''}

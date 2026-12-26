@@ -368,14 +368,13 @@ function draw(){
   drawPlan()}
 
 const xOn=()=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
-// House and lot: price per sqm of lot, house included. Promo is bank-only, so there is no cash figure (Dec 15, 2026)
-const sqmText=r=>xOn()&&r.xp?`${peso(Math.round(r.xp.btcp/r.area))}/sqm with house (bank)`:`${peso(Math.round(r.tcp/r.area))}/sqm with house`;
+// No price per sqm anywhere on the site (Bryan, Dec 26, 2026). Do not add it back unless he asks.
 function card(r,cur){
   const id=r.b+'-'+r.l,k=links(msg(r));
   return `<article class="lot${st.sel===id?' sel':''}" id="lot-${id}">
   <div class="thumb"><img loading="lazy" decoding="async" src="media/claremont-ph4/site-plan.jpg" alt="Site plan zoomed to Block ${r.b} Lot ${r.l}" style="transform:translate(-${r.x}%,-${r.y}%)"><span class="ring" aria-hidden="true"></span><span class="tag0">Available</span></div>
   <div class="in">
-   <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm lot<br>${sqmText(r)}</span></div>
+   <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm lot</span></div>
    <div style="font-size:13px;color:var(--mute)">${esc(S.project.houseLine)}</div>
    <div class="tags"><span>Type: Inner</span>${r.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}

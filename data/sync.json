@@ -26,7 +26,8 @@
   "Missing details stay as visible placeholders until filled in website-info.",
   "Amenities: prefer video; use a photo only when no clip of that amenity exists in Drive (currently none at Hampton). List ALL files in _westview/clips with pagination before deciding a clip is missing.",
   "Pick clips with smooth, steady camera motion: no harsh or fast pans, no sudden speed changes. Measure it (frame-to-frame motion speed and jerk) and choose the steadiest clip that shows the subject.",
-  "Skip the first 3 seconds of every raw video (the drone is still settling): never use a _v5_s000 piece; pick from later in the video."
+  "Skip the first 3 seconds of every raw video (the drone is still settling): never use a _v5_s000 piece; pick from later in the video.",
+  "NEVER show price per sqm for any project, on any page, card, table, FAQ, meta description or structured data, now or for projects added later. Show the lot or unit size only. Bryan, Dec 26, 2026: 'Do not put it back unless i ask for it.' This replaces the Dec 15, 2026 per-sqm line."
  ],
  "claremontPh4": {
   "folderId": "1HbdfkMYDTYurfv0fwaaiCP8xZIO8AY-l",

@@ -353,7 +353,7 @@ const has=(r,t)=>r.tags.includes(t);
 const P=[
  {id:'family',label:'Growing family',note:'Lots next to a pocket park, or 180 sqm and up for extra rooms.',test:r=>has(r,'park')||r.area>=180,why:r=>has(r,'park')?'a short walk to a pocket park for the kids':r.area+' sqm leaves room for more bedrooms'},
  {id:'budget',label:'First home on a budget',note:'The most affordable lots, under ₱4.8M total contract price.',test:r=>r.tcp<4800000,why:r=>'one of the lowest prices in this phase at '+peso(r.tcp)},
- {id:'invest',label:'Investor',note:'The lowest price per sqm, so you pay less for each square meter of land.',test:r=>r.tcp/r.area<30000,why:r=>'among the lowest price per sqm at '+peso(sqmPrice(r))+(xOn()&&r.xp?' (cash)':'')},
+ {id:'invest',label:'Investor',note:'More land for the price compared with other lots in this phase.',test:r=>r.tcp/r.area<30000,why:r=>r.area+' sqm, more land for the price than most lots in this phase'},
  {id:'nature',label:'Nature & quiet',note:'Lots near the mango orchard or on quieter inner streets.',test:r=>has(r,'orchard')||has(r,'quiet'),why:r=>has(r,'orchard')?'close to the mango orchard open space':'on an inner street with less through traffic'},
  {id:'big',label:'Room to build big',note:'Lots of 180 sqm and up, for a bigger house, garden or garage.',test:r=>r.area>=180,why:r=>r.area+' sqm of land'},
  {id:'biz',label:'Home business',note:'Lots near the area set aside for commercial facilities.',test:r=>has(r,'shop'),why:()=>'next to the area for commercial facilities'}];
@@ -372,16 +372,13 @@ function draw(){
   drawPlan()}
 
 const xOn=()=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
-// Price per sqm = promo cash / lot area; back to TCP / lot area once the promo ends (Bryan, Dec 15, 2026)
-const sqmPrice=r=>Math.round((xOn()&&r.xp?r.xp.cash:r.tcp)/r.area);
-// During the promo: cash line, then bank line (promo bank TCP / lot area)
-const sqmText=r=>xOn()&&r.xp?`${peso(sqmPrice(r))}/sqm (cash) • ${peso(Math.round(r.xp.btcp/r.area))}/sqm (bank)`:`${peso(sqmPrice(r))}/sqm`;
+// No price per sqm anywhere on the site (Bryan, Dec 26, 2026). Do not add it back unless he asks.
 function card(r,cur){
   const id=r.b+'-'+r.l,k=links(msg(r));
   return `<article class="lot${st.sel===id?' sel':''}" id="lot-${id}">
   <div class="thumb"><img loading="lazy" decoding="async" src="media/site-plan.jpg" alt="Site plan zoomed to Block ${r.b} Lot ${r.l}" style="transform:translate(-${r.x}%,-${r.y}%)"><span class="ring" aria-hidden="true"></span><span class="tag0">Available</span></div>
   <div class="in">
-   <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm<br>${sqmText(r)}</span></div>
+   <div class="lt"><b>Block ${r.b} · Lot ${r.l}</b><span>${r.area} sqm</span></div>
    <div class="tags"><span>Type: ${has(r,'corner')?'Corner':'Inner'}</span>${r.tags.filter(t=>t!=='corner').map(t=>`<span>${esc(TAG[t]||t)}</span>`).join('')}</div>
    ${cur?`<div class="why"><b>Why it fits:</b> ${esc(cur.why(r))}</div>`:''}
    ${xOn()&&r.xp?`<div class="xp"><div class="xh">Exclusive promo · until ${esc(L.exclusive.untilText)}</div><div class="xr"><span>${esc(L.exclusive.cashLabel)}</span><span><b>${peso(r.xp.cash)}</b> <s>${peso(r.tcp)}</s></span></div><div class="xs">You save ${peso(r.tcp-r.xp.cash)} on cash</div><div class="xb"><span>${esc(L.exclusive.bankLabel)}</span><span>TCP <b style="color:var(--navy)">${peso(r.xp.btcp)}</b> <s>${peso(r.tcp)}</s> · save ${peso(r.tcp-r.xp.btcp)}<br>10% spot ${peso(r.xp.spot)} after reservation, then ${peso(r.xp.dp)}/mo for 6 mos · about ${peso(Math.round(r.xp.b15))}/mo bank over 15 yrs</span></div></div>`:''}

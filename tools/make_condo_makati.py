@@ -45,7 +45,7 @@ def tag(x):
 best = sorted(one, key=lambda x: x['tcp'])[:8]
 trs = ''.join(
     f'<tr><td>Unit {esc(x["u"])}<br><span>{x["type"]} · {x["area"]:g} sqm · {x["floor"]}F{(" · " + tag(x)) if tag(x) else ""}</span></td>'
-    f'<td data-l="TCP">{peso(x["tcp"])}<br><span>{k(x["tcp"]/x["area"])}/sqm</span></td>'
+    f'<td data-l="TCP">{peso(x["tcp"])}</td>'
     f'<td data-l="Cash">{peso(x["cash"])}</td>'
     f'<td data-l="DP">{(peso(x["dp"]) + "/mo") if x.get("dp") else "Ask me"}</td>'
     f'<td data-l="Bank est.">{(peso(x["bank"]) + "/mo") if x.get("bank") else "Ask me"}</td></tr>' for x in best)
@@ -53,7 +53,7 @@ two_line = (f'{len(two)} two-bedroom units ({min(x["area"] for x in two):g}–{m
 
 faq = [
     ('How much is an affordable condo in Makati?',
-     f'At 100 West Makati, one-bedroom units start at {mil(tcp_lo)} total contract price (TCP) for {cheap["area"]:g} sqm, about {k(min(sqm))}–{k(max(sqm))} per sqm across available units. '
+     f'At 100 West Makati, one-bedroom units start at {mil(tcp_lo)} total contract price (TCP) for {cheap["area"]:g} sqm. '
      f'The spot cash price on the Filinvest price list starts at {mil(cash_lo)}.'),
     ('What is the cheapest 100 West unit right now?',
      f'Unit {cheap["u"]}, {cheap["type"]}, {cheap["area"]:g} sqm on the {ordn(cheap["floor"])} floor: TCP {peso(cheap["tcp"])}, spot cash {peso(cheap["cash"])}. '
@@ -106,7 +106,7 @@ body = f'''  <div class="stats">
 <ul>
 <li><b>{len(one)} one-bedroom units</b>, {min(x["area"] for x in one):g}–{max(x["area"] for x in one):g} sqm</li>
 {f"<li>{esc(two_line)}</li>" if two_line else ""}
-<li>TCP {mil(tcp_lo)}–{mil(tcp_hi)} · {k(min(sqm))}–{k(max(sqm))} per sqm</li>
+<li>TCP {mil(tcp_lo)}–{mil(tcp_hi)}</li>
 <li>{esc(pr.get("tower",""))}</li>
 </ul>
 <p class="more"><a href="{PFILE}">See all {n} units, floor plans and drone video →</a></p></article>
@@ -132,7 +132,7 @@ body = f'''  <div class="stats">
 
   <h2>What "affordable" means for a Makati condo</h2>
   <div class="card">
-    <p>Makati prices are higher than in the provinces, so compare units by <b>price per sqm</b> and by <b>when you can use the unit</b>, not just the headline price.</p>
+    <p>Makati prices are higher than in the provinces, so compare units by <b>size</b> and by <b>when you can use the unit</b>, not just the headline price.</p>
     <p><b>Pre-selling</b> condos can look cheaper, but you wait years before you can move in or earn rent. <b>Ready-for-occupancy</b> units like 100 West can be used right after turnover.</p>
     <p>Also count parking (sold separately{f", from {mil(park_lo)}" if park_lo else ""}) and monthly dues in your budget.</p>
   </div>
