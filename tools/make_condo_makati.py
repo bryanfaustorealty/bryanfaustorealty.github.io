@@ -10,9 +10,9 @@ payments only to Filinvest. There is no Excel promo computation for 100 West, so
 page shows the same figures as 100west.html: official TCP plus the Filinvest price
 list's own cash price and bank estimate, labelled as such. No rental-yield claims.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from guide_common import J, esc, peso, mil, k, page, faq_html, faq_ld
+from guide_common import J, TODAY, esc, peso, mil, k, page, faq_html, faq_ld
 
 FILE = 'affordable-condo-makati.html'
 PFILE = '100west.html'
@@ -42,6 +42,8 @@ def tag(x):
     t = x.get('tags') or []
     return {'high': 'High floor', 'parking': 'With parking', '2br': '2 bedrooms'}.get(t[0], '') if t else ''
 
+def rng(a): return f'{min(a):g}' if min(a) == max(a) else f'{min(a):g}–{max(a):g}'
+
 best = sorted(one, key=lambda x: x['tcp'])[:8]
 trs = ''.join(
     f'<tr><td>Unit {esc(x["u"])}<br><span>{x["type"]} · {x["area"]:g} sqm · {x["floor"]}F{(" · " + tag(x)) if tag(x) else ""}</span></td>'
@@ -49,7 +51,7 @@ trs = ''.join(
     f'<td data-l="Cash">{peso(x["cash"])}</td>'
     f'<td data-l="DP">{(peso(x["dp"]) + "/mo") if x.get("dp") else "Ask me"}</td>'
     f'<td data-l="Bank est.">{(peso(x["bank"]) + "/mo") if x.get("bank") else "Ask me"}</td></tr>' for x in best)
-two_line = (f'{len(two)} two-bedroom units ({min(x["area"] for x in two):g}–{max(x["area"] for x in two):g} sqm) from {mil(min(x["tcp"] for x in two))} TCP, on regular terms.' if two else '')
+two_line = (f'{len(two)} two-bedroom units ({rng([x["area"] for x in two])} sqm) from {mil(min(x["tcp"] for x in two))} TCP, on regular terms.' if two else '')
 
 faq = [
     ('How much is an affordable condo in Makati?',
@@ -88,10 +90,63 @@ ld_graph = [
                 "availability": "https://schema.org/InStock", "seller": {"@id": "https://bryanfaustorealty.github.io/#agent"}}},
     faq_ld(faq)]
 
-promo_badge = (f'<p class="badge"><b>Filinvest promos on 1-bedroom units until {esc(promo_end)}:</b> '
+# Promo text hides by itself after the promo end date (data-until + UNTIL_JS), and is
+# left out on the next build. Bryan approved this wording and layout on 2026-12-27.
+promo_live = bool(_e) and _e >= TODAY.isoformat()
+is_promo = cheap.get('terms') == 'promo'
+until = f' data-until="{_e}"' if is_promo and _e else ''
+UNTIL_JS = ("<script>document.querySelectorAll('[data-until]').forEach(function(e){"
+            "if(Date.now()>Date.parse(e.dataset.until+'T23:59:59+08:00'))e.remove()})</script>")
+if not promo_live: promos = {}
+show_terms = promo_live or not is_promo
+lab = U.get('labels', {}).get(cheap.get('terms', ''), {})
+_c = re.search(r'(\d+)% off, (\d+) days', lab.get('cash', '')); _d = re.search(r'(\d+)% down over (\d+) mos', lab.get('dp', ''))
+cash_lab = f'<b>Spot cash</b> ({_c[1]}% off, paid within {_c[2]} days)' if _c else esc(lab.get('cash', 'Spot cash'))
+dp_lab = f'<b>Bank financing:</b> {_d[1]}% down payment over {_d[2]} months' if _d else esc(lab.get('dp', 'Down payment'))
+rows = [('Reservation fee', peso(cheap.get('res', rf))), (cash_lab, peso(cheap['cash']))]
+if cheap.get('dp'): rows.append((dp_lab, peso(cheap['dp']) + ' a month'))
+if cheap.get('bank'): rows.append(('<b>Bank financing:</b> estimate over 20 years', peso(cheap['bank']) + ' a month'))
+_def = re.search(r'(\d+) mos', lab.get('def', ''))
+def_line = f' Deferred cash over {_def[1]} months is also available.' if _def else ''
+two_col = lambda rr: '<div class="tw t2"><table><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in rr) + '</tbody></table></div>'
+cheap_id = f'Unit {cheap["u"]}, {cheap["type"]}, {cheap["area"]:g} sqm'
+pay = (f'''<section{until}>
+  <h2>Sample payment for the lowest-priced unit</h2>
+  <p class="lead">{esc(cheap_id)}.{f" Promo terms until {esc(promo_end)}." if is_promo else ""}</p>
+  {two_col(rows)}
+  <p class="note">Bank figures are estimates and depend on the bank's approval.{def_line} Message me for a computation.</p>
+</section>''') if show_terms else ''
+beds = {'1BR': '1-bedroom', '2BR': '2-bedroom'}
+cheap_sec = f'''<h2>Looking for the cheapest condo in Makati?</h2>
+  <div class="card">
+    <p>The lowest-priced unit I have at 100 West right now is <b>Unit {esc(cheap["u"])}</b>: a {beds.get(cheap["type"], cheap["type"])}, {cheap["area"]:g} sqm, on the {ordn(cheap["floor"])} floor. Its total contract price is <b>{peso(cheap["tcp"])}</b>{f"""<span{until}>, or <b>{peso(cheap["cash"])}</b> in spot cash</span>""" if show_terms else ""}.</p>
+    <p>You may see lower prices elsewhere in Makati. Before you compare, check these four things:</p>
+    <ul>
+    <li><b>Is it ready?</b> A pre-selling condo can look cheaper, but you wait years to move in or rent it out. 100 West is finished and ready for occupancy.</li>
+    <li><b>What does the price include?</b> The total contract price here already includes VAT and miscellaneous fees. Ask if the other price does too.</li>
+    <li><b>How big is it?</b> A lower price can mean a smaller unit. The 1-bedroom units here start at {min(x["area"] for x in one):g} sqm.</li>
+    <li><b>What else will you pay?</b> Budget for monthly association dues. Parking is sold separately{f", from {mil(park_lo)}" if park_lo else ""}.</li>
+    </ul>
+  </div>'''
+plans = '''<h2>Floor plans</h2>
+  <div class="pcs">''' + ''.join(
+    f'<figure class="pc plan"><a href="media/100west/plan-{i}br.jpg" target="_blank" rel="noopener"><img src="media/100west/plan-{i}br.jpg" width="1400" height="{h}" loading="lazy" '
+    f'alt="{i}-bedroom unit layout with balcony, artist\'s illustration"></a><figcaption><b>{i}-bedroom unit</b><br>Artist\'s illustration</figcaption></figure>'
+    for i, h in ((1, 1083), (2, 1078))) + '</div>'
+_km = {p['n']: p['d'] for p in pr.get('access', {}).get('places', [])}
+far = [(esc(a), esc(_km[a])) for a in ['Makati Medical Center', 'SM Hypermarket', 'DLSU in RCBC Plaza', 'Greenbelt', 'Glorietta', 'MRT-3 Ayala Station'] if a in _km]
+dist = (f'''<h2>How far is 100 West from Makati landmarks?</h2>
+  {two_col(far)}
+  <p class="note">Distances are from the developer's vicinity map.</p>''') if far else ''
+STYLE = ('<style>.lead{margin:0 0 12px}.plan{margin:0}.plan img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}'
+         '.plan figcaption{margin-top:10px;font-size:14px;color:var(--mute)}.plan b{color:var(--ink);font-size:16px}'
+         '.t2 td{white-space:normal}.t2 td:last-child{font-weight:600;text-align:right;white-space:nowrap}'
+         '@media(max-width:700px){.t2 tr{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.t2 td:first-child{font-weight:400;flex:1 1 auto}.t2 td:last-child{flex:0 0 auto}}</style>')
+
+promo_badge = (f'<p class="badge" data-until="{_e}"><b>Filinvest promos on 1-bedroom units until {esc(promo_end)}:</b> '
                + esc('; '.join(promos.values())) + '. Two-bedroom units are on regular terms.</p>') if promos else ''
 
-body = f'''  <div class="stats">
+body = f'''  {STYLE}<div class="stats">
     <div class="stat"><b>{mil(tcp_lo)}</b><span>lowest TCP (1BR)</span></div>
     <div class="stat"><b>{peso(bank_lo) + "/mo" if bank_lo else "Ask me"}</b><span>lowest bank estimate</span></div>
     <div class="stat"><b>RFO</b><span>ready for occupancy</span></div>
@@ -124,17 +179,18 @@ body = f'''  <div class="stats">
   </table></div>
   <p class="note">TCP includes miscellaneous fees and VAT. Spot cash, down payment and bank estimate (20 years) are from the Filinvest price list as of {esc(asof)}, subject to bank approval. Reservation fee {peso(rf)}. Units sell fast, so message me to confirm availability.</p>
 
+  {cheap_sec}
+
+  {pay}
+
   <h2>Condo near Makati CBD</h2>
   <div class="card">
     <p><b><a href="{PFILE}">100 West Makati</a>:</b> {esc(near)}.</p>
   </div>
 
-  <h2>What "affordable" means for a Makati condo</h2>
-  <div class="card">
-    <p>Makati prices are higher than in the provinces, so compare units by <b>size</b> and by <b>when you can use the unit</b>, not just the headline price.</p>
-    <p><b>Pre-selling</b> condos can look cheaper, but you wait years before you can move in or earn rent. <b>Ready-for-occupancy</b> units like 100 West can be used right after turnover.</p>
-    <p>Also count parking (sold separately{f", from {mil(park_lo)}" if park_lo else ""}) and monthly dues in your budget.</p>
-  </div>
+  {dist}
+
+  {plans}
 
   <h2>For OFWs, investors and first-time buyers</h2>
   <div class="card">
@@ -144,7 +200,7 @@ body = f'''  <div class="stats">
   </div>
 
   <h2>Frequently asked questions</h2>
-  {faq_html(faq)}'''
+  {faq_html(faq)}{UNTIL_JS}'''
 
 page(FILE, title, desc, 'media/og-100west.jpg', ld_graph, 'Affordable condo in Makati',
      'Affordable Condo in Makati',
