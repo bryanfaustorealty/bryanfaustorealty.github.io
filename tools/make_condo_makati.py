@@ -76,10 +76,9 @@ faq = [
      "Only Filinvest Land, Inc., through its official payment channels and official receipts. Agents and brokers can't accept payments."),
 ]
 
-title = f'Affordable Condo in Makati for Investment, RFO 1BR from {mil(tcp_lo)}'
-desc = (f'{n} ready-for-occupancy Filinvest condo units for sale at 100 West Makati, Gil Puyat Ave. cor. Washington St. '
-        f'1BR {sizes.get("1BR","")} and 2BR {sizes.get("2BR","")}. TCP from {mil(tcp_lo)}, spot cash from {mil(cash_lo)}'
-        + (f', bank est. from {peso(bank_lo)}/mo' if bank_lo else '') + '. Near Makati CBD, schools and hospitals. For homebuyers and investors.')
+title = f'Affordable Condo in Makati for Sale: 1BR from {mil(tcp_lo)}, RFO'
+desc = (f'Ready-for-occupancy 1BR condos at 100 West, Gil Puyat Ave., Makati. From {mil(tcp_lo)}, or {mil(cash_lo)} spot cash. '
+        f'See all {n} units, prices and monthly payments.')
 
 ld_graph = [
     {"@type": "Product", "name": "100 West Makati condo units, Makati City", "url": "https://bryanfaustorealty.github.io/" + PFILE,
