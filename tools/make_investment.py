@@ -16,7 +16,7 @@ from guide_common import J, esc, peso, mil, k, TODAY, page, faq_html, faq_ld
 FILE = 'real-estate-investment-pampanga-makati.html'
 
 def on(L):
-    x = L.get('exclusive'); return bool(x and TODAY <= datetime.date.fromisoformat(x['until']))
+    x = L.get('exclusive'); return bool(x and (not x.get('until') or TODAY <= datetime.date.fromisoformat(x['until'])))
 
 P = []
 for key, file, name, kind, town, sitef, lotsf, lk, brand in [
@@ -31,14 +31,14 @@ for key, file, name, kind, town, sitef, lotsf, lk, brand in [
     elif xs: promo = min(x['btcp'] for x in xs); plabel = 'bank promo'
     P.append(dict(key=key, file=file, name=name, kind=kind, town=town, brand=brand, n=len(u),
                   tcp=min(x['tcp'] for x in u), promo=promo, plabel=plabel,
-                  until=L['exclusive']['untilText'] if o else '', rf=L.get('reservationFee', 20000), pr=S['project']))
+                  until=f" until {L['exclusive']['untilText']}" if o and L['exclusive'].get('untilText') else '', rf=L.get('reservationFee', 20000), pr=S['project']))
 Pd = {p['key']: p for p in P}
 HMAX = max(x['area'] for x in J('data/lots.json')['lots'])
 total = sum(p['n'] for p in P)
 entry = min(P, key=lambda p: p['promo'] or p['tcp'])
 
 def price_cell(p):
-    return (f'<s>{peso(p["tcp"])}</s> <b>{peso(p["promo"])}</b><br><span>{p["plabel"]} until {esc(p["until"])}</span>'
+    return (f'<s>{peso(p["tcp"])}</s> <b>{peso(p["promo"])}</b><br><span>{p["plabel"]}{esc(p["until"])}</span>'
             if p['promo'] else f'{peso(p["tcp"])}<br><span>official TCP</span>')
 
 GOAL = {
@@ -60,7 +60,7 @@ faq = [
      'than raw land, because roads, utilities and titles are already handled by the developer. No one can guarantee future prices, so buy within your budget.'),
     ('What is the cheapest way to start investing in real estate here?',
      f'{entry["name"]}: from {peso(entry["promo"] or entry["tcp"])}'
-     + (f' ({entry["plabel"]} until {entry["until"]})' if entry['promo'] else '')
+     + (f' ({entry["plabel"]}{entry["until"]})' if entry['promo'] else '')
      + f', with a reservation fee of {peso(entry["rf"])}. Bank financing spreads the rest over up to 15 years.'),
     ('Lot, house and lot, or condo: which is better for investment?',
      'A lot costs less and has no building to maintain, but earns nothing until you build or sell. A house and lot can be lived in or rented out after turnover. '
@@ -107,7 +107,7 @@ body = f'''  <div class="stats">
 
   <h2>House and lot investment near Clark</h2>
   <div class="card">
-    <p><b><a href="claremont-phase-4.html">Claremont Phase 4</a></b> has 2-storey, 3-bedroom Opal homes in Mabalacat City. You can live in it or lease it out after turnover.{f" Current units are Non-RFO, and the exclusive bank promo gives 20% off until {esc(c4['until'])}." if c4['promo'] else ""}</p>
+    <p><b><a href="claremont-phase-4.html">Claremont Phase 4</a></b> has 2-storey, 3-bedroom Opal homes in Mabalacat City. You can live in it or lease it out after turnover.{f" Current units are Non-RFO, and the exclusive bank promo gives 20% off{esc(c4['until'])}." if c4['promo'] else ""}</p>
     <p>See prices and payments in <a href="affordable-house-and-lot-pampanga.html">affordable house and lot in Pampanga</a>.</p>
   </div>
 

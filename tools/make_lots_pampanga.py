@@ -46,7 +46,7 @@ for p in PROJ:
     p['dist'] = [(n, vic[n]) for n in p['picks'] if n in vic]
     p['near'] = ', '.join(f'{d} to {n}' for n, d in p['dist'])
     p['dplabel'] = (L.get('labels') or {}).get('dp', 'Down payment, monthly')
-    ex = L.get('exclusive'); on = bool(ex and TODAY <= datetime.date.fromisoformat(ex['until']))
+    ex = L.get('exclusive'); on = bool(ex and (not ex.get('until') or TODAY <= datetime.date.fromisoformat(ex['until'])))
     for x in u: allunits.append((p, L, x, on))
     persqm = [x['tcp'] / x['area'] for x in u]
     xcash = [x['xp']['cash'] for x in u if on and x.get('xp') and 'cash' in x['xp']]
@@ -73,7 +73,8 @@ sqm_lo = min(p['sqm'][0] for p in PROJ); sqm_hi = max(p['sqm'][1] for p in PROJ)
 promo = [p for p in PROJ if p['on'] and p['xcash']]
 xcash_lo = min((p['xcash'] for p in promo), default=None)
 xb15_lo = min((p['xb15'] for p in PROJ if p['xb15']), default=None)
-until = next((p['ex']['untilText'] for p in promo), '')
+until = next((f" until {p['ex']['untilText']}" for p in promo if p['ex'].get('untilText')), '')
+hanggang = until.replace('until', 'hanggang')
 rf = PROJ[0]['rf']
 dpP = min((p for p in PROJ if p['xdp']), key=lambda p: p['xdp'], default=None)
 mo_lo = xb15_lo
@@ -104,7 +105,7 @@ for p, L, x, on in best:
 cards = []
 for p in PROJ:
     pr = p['pr']
-    promo_line = (f'<li><b>Exclusive promo until {esc(p["ex"]["untilText"])}:</b> cash from {mil(p["xcash"])}'
+    promo_line = (f'<li><b>Exclusive promo{esc(until)}:</b> cash from {mil(p["xcash"])}'
                   + (f', bank from about {peso(p["xb15"])}/mo' if p['xb15'] else '') + '</li>') if p['on'] and p['xcash'] else ''
     cards.append(f'''<article class="pc"><h3><a href="{p["file"]}">{esc(p["name"])}</a></h3>
 <p class="loc">{esc(pr["location"])} · {esc(p["brand"])}</p>
@@ -122,7 +123,7 @@ faq = [
      f'It depends on what kind of land you buy. Raw or farm land costs less per square meter but often comes without roads or utilities. '
      f'Lots in a developed Filinvest subdivision start at {mil(tcp_lo)} total contract price (TCP) for a {cheap_area} sqm lot. '
      f'That TCP already includes miscellaneous fees and VAT.'
-     + (f' With the exclusive cash promo until {until}, lots start at {mil(xcash_lo)}.' if xcash_lo else '')),
+     + (f' With the exclusive cash promo{until}, lots start at {mil(xcash_lo)}.' if xcash_lo else '')),
     ('What is the cheapest Filinvest lot in Pampanga right now?',
      (lambda t: f'{t[0]["name"]}, Block {t[2]["b"]} Lot {t[2]["l"]} ({t[2]["area"]:g} sqm), TCP {peso(t[2]["tcp"])}'
       + (f', or {peso(t[2]["xp"]["cash"])} cash with the exclusive promo' if t[3] and t[2].get("xp", {}).get("cash") else '')
@@ -141,7 +142,7 @@ faq = [
       f'and the 87.5% balance by bank loan from about {peso(mo_lo)}/mo.' if dpP and mo_lo else f'Yes. Reserve with {peso(rf)}, then message me for a computation.')),
     ('Magkano ang lote sa Pampanga?',
      f'Sa Filinvest, nagsisimula sa {mil(tcp_lo)} TCP ang lote ({cheap_area} sqm)'
-     + (f', o {mil(xcash_lo)} cash gamit ang exclusive promo hanggang {until}' if xcash_lo else '')
+     + (f', o {mil(xcash_lo)} cash gamit ang exclusive promo{hanggang}' if xcash_lo else '')
      + (f'. Puwede rin bank financing, mga {peso(mo_lo)} kada buwan' if mo_lo else '') + f'. Reservation fee: {peso(rf)}.'),
     ('Puwede bang hulugan ang lote?',
      (f'Oo. Pagkatapos ng {peso(rf)} reservation at 10% spot down payment, puwedeng hulugan ang 2.5% sa loob ng 6 months simula {peso(dpP["xdp"])} kada buwan ({dpP["short"]}), '
@@ -164,7 +165,7 @@ faq_html = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></detail
 title = f'Affordable Lot in Pampanga Near Clark, Hulugan from {peso(mo_lo)}/mo' if mo_lo else f'Affordable Lot in Pampanga Near Clark, from {mil(tcp_lo)}'
 desc = (f'{total} Filinvest lots for sale in Pampanga: Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat, near Clark). '
         f'{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm, TCP from {mil(tcp_lo)}'
-        + (f', cash promo from {mil(xcash_lo)} until {until}' if xcash_lo else '')
+        + (f', cash promo from {mil(xcash_lo)}{until}' if xcash_lo else '')
         + (f', installment from {peso(mo_lo)}/mo' if mo_lo else '') + '. Exclusive gated subdivisions near Clark, big lots in a low-density community for upgraders, for families, OFWs and investment.')
 
 ld = {"@context": "https://schema.org", "@graph": [
@@ -273,7 +274,7 @@ footer{{margin-top:48px;background:#1E3A5F;color:#CBD5E1}}footer .wrap{{padding-
     <div class="stat"><b>{min(p["area"][0] for p in PROJ):g}–{max(p["area"][1] for p in PROJ):g} sqm</b><span>lot sizes</span></div>
     <div class="stat"><b>{total} lots</b><span>available in 2 projects</span></div>
   </div>
-  {f'<p class="badge"><b>Exclusive promo until {esc(until)}.</b> Discounted cash and bank prices below are from my promo computation and may not appear on the official price list.</p>' if xcash_lo else ''}
+  {f'<p class="badge"><b>Exclusive promo{esc(until)}.</b> Discounted cash and bank prices below are from my promo computation and may not appear on the official price list.</p>' if xcash_lo else ''}
 
   <h2>Two Filinvest lot projects in Pampanga</h2>
   <div class="pcs">{''.join(cards)}</div>

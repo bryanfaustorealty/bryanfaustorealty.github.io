@@ -125,7 +125,7 @@ const setHero=()=>{{if(still.matches)return;const s=mq.matches?'media/home-hero.
 const HS=[[3.2,'Hampton Orchards · Bacolor'],[6.1,'Claremont Phase 4 · Mabalacat'],[9.0,'Claremont Phase 5 · Mabalacat'],[99,'100 West · Makati']],hp=$('#heroPill');
 hv.addEventListener('timeupdate',()=>{{const t=hv.currentTime,n='Now showing: '+HS.find(x=>t<x[0])[1];if(hp.textContent!==n)hp.textContent=n}});
 setHero();mq.addEventListener('change',setHero);
-const xOn=L=>!!(L.exclusive&&Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00'));
+const xOn=L=>!!(L.exclusive&&(!L.exclusive.until||Date.now()<=Date.parse(L.exclusive.until+'T23:59:59+08:00')));
 Promise.all(P.map(p=>Promise.all([fetch(p.lots,{{cache:'no-cache'}}).then(r=>r.json()),fetch(p.site,{{cache:'no-cache'}}).then(r=>r.json())]))).then(rs=>{{
   rs.forEach(([L,S],i)=>{{const p=P[i],u=L[p.k];p.n=u.length;p.low=Math.min(...u.map(x=>x.tcp));
     const ar=u.map(x=>x.area);p.size=Math.min(...ar)===Math.max(...ar)?Math.min(...ar)+' sqm':Math.round(Math.min(...ar))+'–'+Math.round(Math.max(...ar))+' sqm';
@@ -133,7 +133,7 @@ Promise.all(P.map(p=>Promise.all([fetch(p.lots,{{cache:'no-cache'}}).then(r=>r.j
       p.promo=c.length?`Exclusive promo · cash from ${{mil(Math.min(...c))}}`:`Exclusive bank promo · from ${{mil(Math.min(...b))}}`;p.until=L.exclusive.untilText}}
     p.S=S}});
   draw();contact(rs[0][1]);
-  $('#heroChips').innerHTML=`<span>${{P.reduce((a,p)=>a+p.n,0)}} units available</span><span>4 projects</span>`+(P.some(p=>p.promo)?`<span>Exclusive promos until ${{esc(P.find(p=>p.promo).until)}}</span>`:'');
+  $('#heroChips').innerHTML=`<span>${{P.reduce((a,p)=>a+p.n,0)}} units available</span><span>4 projects</span>`+(P.some(p=>p.promo)?`<span>Exclusive promos${{P.find(p=>p.promo).until?` until ${{esc(P.find(p=>p.promo).until)}}`:' available'}}</span>`:'');
 }}).catch(()=>{{}});
 function draw(){{
   $('#fchips').innerHTML=F.map(([k,t])=>`<button data-f="${{k}}" aria-pressed="${{k===flt}}">${{t}}</button>`).join('');
@@ -152,7 +152,7 @@ function contact(S){{
   $('#panel').innerHTML=`<div class="who"><img loading="lazy" decoding="async" src="media/avatar.jpg" alt=""><div><b>${{esc(a.name)}}</b><span>${{esc(a.title)}} · ${{esc(w.brokerName||'')}}</span></div></div>`+rows.map(([i,l,v,u])=>`<a class="row" href="${{esc(u)}}"${{ext(u)}}><i>${{svg(IC[i])}}</i><div><small>${{esc(l)}}</small><strong>${{esc(v)}}</strong></div><svg class="chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg></a>`).join('');
   new IntersectionObserver(es=>es.forEach(en=>$('#phonebar').classList.toggle('hide',en.isIntersecting)),{{threshold:.15}}).observe($('#contact'));
   $('#phonebar').innerHTML=`<a class="btn" style="border-color:#1E3A5F;color:var(--navy)" href="${{esc(k.fb||k.viber)}}"${{k.fb?' target="_blank" rel="noopener"':''}}>Message us</a><a class="btn solid" href="${{esc(kv.fb||kv.viber)}}"${{kv.fb?' target="_blank" rel="noopener"':''}}>Book a site visit</a>`;
-  $('#legal').innerHTML=`Supervising broker: ${{esc(w.brokerName||'')}}, PRC License No. ${{esc(w.brokerPrcNo||'')}}. Prices are from official Filinvest price lists; each project's permit, owner and completion details are on its page.${{P.some(p=>p.promo)?` Exclusive promo prices are a sample computation, valid until ${{esc(P.find(p=>p.promo).until)}}, subject to change without prior notice.`:''}} Bank amortization is an estimate; the bank's prevailing rate on approval applies. All payments are made to Filinvest Land, Inc's official payment channel.`;
+  $('#legal').innerHTML=`Supervising broker: ${{esc(w.brokerName||'')}}, PRC License No. ${{esc(w.brokerPrcNo||'')}}. Prices are from official Filinvest price lists; each project's permit, owner and completion details are on its page.${{P.some(p=>p.promo)?` Exclusive promo prices are a sample computation, ${{P.find(p=>p.promo).until?`valid until ${{esc(P.find(p=>p.promo).until)}}, `:''}}subject to change without prior notice.`:''}} Bank amortization is an estimate; the bank's prevailing rate on approval applies. All payments are made to Filinvest Land, Inc's official payment channel.`;
 }}
 }}
 </script>

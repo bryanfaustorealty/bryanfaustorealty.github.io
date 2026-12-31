@@ -346,14 +346,12 @@
  ],
  "exclusive": {
   "name": "Spot & Save (exclusive)",
-  "until": "2026-12-31",
-  "untilText": "Dec 31, 2026",
   "cashLabel": "Spot cash (35% + 5% off)",
   "bankLabel": "Bank (25% + 5% off)",
-  "text": "Exclusive Spot & Save until Dec 31, 2026: 35% + 5% off for cash, or 25% + 5% off with bank financing (10% spot, 2.5% over 6 months, 87.5% bank).",
+  "text": "Exclusive Spot & Save: 35% + 5% off for cash, or 25% + 5% off with bank financing (10% spot, 2.5% over 6 months, 87.5% bank).",
   "method": "TLP less discount, plus misc fees (7% if net TLP under ₱3M, else 5%), plus 12% VAT (plus 4% bank charges for bank financing), rounded to the nearest ₱100; spot cash shown net of the reservation fee. Bank estimate: 87.5% balance at 6.75% over 15 years.",
   "source": "Drive > Projects > Hampton Orchards > inventory > promo computation.xlsx (sheet \"Sample Comp Oct Spot & Save\"; TLP from \"OFS Inventory as of 10.24.2026\")",
   "sourceFileId": "1u1dSA4DkqsyltCeCWWugD0PwhxXm3F2n",
-  "extendedBy": "Bryan in chat, 2026-12-13: extended until December 2026 only"
+  "extendedBy": "Bryan in chat, 2026-12-31: extended, no end date shown; keep until he says to stop"
  }
 }

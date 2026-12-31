@@ -19,7 +19,7 @@ FILE = 'affordable-house-and-lot-pampanga.html'
 PFILE = 'claremont-phase-4.html'
 L = J('data/claremont-ph4/lots.json'); S = J('data/claremont-ph4/site.json'); pr = S['project']
 u = L['lots']; n = len(u); rf = L.get('reservationFee', 20000); asof = L.get('priceListAsOfText', '')
-ex = L.get('exclusive'); on = bool(ex and TODAY <= datetime.date.fromisoformat(ex['until']))
+ex = L.get('exclusive'); on = bool(ex and (not ex.get('until') or TODAY <= datetime.date.fromisoformat(ex['until'])))
 X = [x for x in u if on and x.get('xp')]
 tcp_lo = min(x['tcp'] for x in u); tcp_hi = max(x['tcp'] for x in u)
 btcp_lo = min((x['xp']['btcp'] for x in X), default=None)
@@ -27,7 +27,8 @@ b15_lo = min((x['xp']['b15'] for x in X), default=None)
 dp_lo = min((x['xp']['dp'] for x in X), default=None)
 spot_lo = min((x['xp']['spot'] for x in X), default=None)
 save_hi = max((x['xp']['save'] for x in X), default=None)
-until = ex['untilText'] if on else ''
+until = f" until {ex['untilText']}" if on and ex.get('untilText') else ''
+hanggang = until.replace('until', 'hanggang')
 area = f"{min(x['area'] for x in u):g}"
 model = pr.get('houseModel', 'Opal Single Attached')
 line = pr.get('houseLine', '')  # "Opal Single Attached · Modern Asian · 2 storeys, 3 bedrooms, 2 T&B · 54 sqm floor area"
@@ -59,7 +60,7 @@ faq = [
     ('How much is an affordable house and lot in Pampanga?',
      f'At Claremont Phase 4 in Mabalacat City, near Clark, a 2-storey {model} house on an {area} sqm lot has a total contract price (TCP) of {mil(tcp_lo)}–{mil(tcp_hi)}, '
      'including miscellaneous fees and VAT.'
-     + (f' With the exclusive bank promo until {until}, prices start at {mil(btcp_lo)} (20% off).' if btcp_lo else '')),
+     + (f' With the exclusive bank promo{until}, prices start at {mil(btcp_lo)} (20% off).' if btcp_lo else '')),
     ('What is the cheapest Filinvest house and lot in Pampanga right now?',
      f'Claremont Phase 4, Block {cheap["b"]} Lot {cheap["l"]}: TCP {peso(cheap["tcp"])}'
      + (f', or {peso(cheap["xp"]["btcp"])} with the exclusive bank promo' if on and cheap.get('xp') else '')
@@ -77,7 +78,7 @@ faq = [
     ('Is this house and lot near Clark?', f'Yes. Claremont is in Mabalacat City: {near}. Distances are from the developer vicinity map.'),
     ('Magkano ang house and lot sa Pampanga?',
      f'Sa Claremont Phase 4 (Mabalacat, malapit sa Clark), nagsisimula sa {mil(tcp_lo)} TCP ang 2-storey, 3-bedroom na bahay at lupa'
-     + (f', o {mil(btcp_lo)} gamit ang exclusive bank promo hanggang {until}, mga {peso(b15_lo)} kada buwan sa bangko' if btcp_lo else '')
+     + (f', o {mil(btcp_lo)} gamit ang exclusive bank promo{hanggang}, mga {peso(b15_lo)} kada buwan sa bangko' if btcp_lo else '')
      + f'. Reservation fee: {peso(rf)}.'),
     ('Puwede bang hulugan ang bahay at lupa?',
      (f'Oo. Pagkatapos ng {peso(rf)} reservation, 10% sa loob ng 30 araw, tapos ang 5% hulugan sa loob ng 12 buwan simula {peso(dp_lo)} kada buwan, '
@@ -97,7 +98,7 @@ title = (f'Affordable House and Lot in Pampanga Near Clark, from {peso(b15_lo)}/
          else f'Affordable House and Lot in Pampanga Near Clark, from {mil(tcp_lo)}')
 desc = (f'{n} Filinvest house and lot units for sale at Claremont Phase 4, Mabalacat City, Pampanga, near Clark. '
         f'2-storey {model}, 3 bedrooms, 2 T&B, {floor} sqm floor area on {area} sqm lots. TCP from {mil(tcp_lo)}'
-        + (f'; exclusive bank promo from {mil(btcp_lo)} until {until}, about {peso(b15_lo)}/mo' if btcp_lo else '') + '. Exclusive gated subdivision for families, OFWs and investors.')
+        + (f'; exclusive bank promo from {mil(btcp_lo)}{until}, about {peso(b15_lo)}/mo' if btcp_lo else '') + '. Exclusive gated subdivision for families, OFWs and investors.')
 
 ld_graph = [
     {"@type": "Product", "name": f"Claremont Phase 4 {model} house and lot, Mabalacat City, Pampanga", "url": "https://bryanfaustorealty.github.io/" + PFILE,
@@ -107,7 +108,7 @@ ld_graph = [
                 "availability": "https://schema.org/InStock", "seller": {"@id": "https://bryanfaustorealty.github.io/#agent"}}},
     faq_ld(faq)]
 
-badge = (f'<p class="badge"><b>Exclusive bank promo until {esc(until)}: 20% off.</b> {esc(rfo)}. Promo prices below are from my promo computation and may not appear on the official price list.</p>' if on else '')
+badge = (f'<p class="badge"><b>Exclusive bank promo{esc(until)}: 20% off.</b> {esc(rfo)}. Promo prices below are from my promo computation and may not appear on the official price list.</p>' if on else '')
 plus_html = ''.join(f'<li>{esc(p)}</li>' for p in plus)
 body = f'''  <div class="stats">
     <div class="stat"><b>{mil(btcp_lo) if btcp_lo else mil(tcp_lo)}</b><span>{"lowest price (bank promo)" if btcp_lo else "lowest TCP"}</span></div>

@@ -25,9 +25,13 @@ def mil(n): return '₱' + (f'{n/1e6:.2f}'.rstrip('0').rstrip('.')) + 'M'
 def J(p): return json.load(open(os.path.join(SITE, p), encoding='utf-8'))
 def esc(s): return html.escape(str(s), quote=True)
 
+def until_txt(L):
+    x = L.get('exclusive') or {}
+    return f" until {x['untilText']}" if x.get('untilText') else ''  # no date in the data = no end date shown
+
 def promo_on(L):
     x = L.get('exclusive')
-    return bool(x and TODAY <= datetime.date.fromisoformat(x['until']))
+    return bool(x and (not x.get('until') or TODAY <= datetime.date.fromisoformat(x['until'])))
 
 PAGES = [
   dict(file='hampton-orchards.html', site='data/site.json', lots='data/lots.json', key='lots', hero='media/hero-wide.jpg', heroV='media/hero_0085_s001.jpg', cardSub='Lots for sale · Bacolor, Pampanga · Filinvest', yc=.42, og='media/og-hampton.jpg',
@@ -84,7 +88,7 @@ def hampton_facts(S, L, units, on):
                  "Older posts online that say Hampton Orchards is sold out are out of date.")
         cash = [u['xp']['cash'] for u in units if on and u.get('xp') and 'cash' in u['xp']]
         price = f"Lot prices run from {peso(min(tcps))} to {peso(max(tcps))} total contract price, for {min(areas):g} to {max(areas):g} sqm."
-        if cash: price += f" With the exclusive promo until {L['exclusive']['untilText']}, spot cash starts at {peso(min(cash))}."
+        if cash: price += f" With the exclusive promo{until_txt(L)}, spot cash starts at {peso(min(cash))}."
     else:
         avail = f"No lots are listed on the {asof} Filinvest price list. Message me and I'll tell you if one opens up."; price = None
     am = [a['n'].lower() for a in S['amenities']]
@@ -110,8 +114,8 @@ def build(p):
     desc = f"{len(units)} available {p['what']} at {p['project']}, {p['town']}, Pampanga" if p['kind'] != 'condo' else f"{len(units)} available {p['what']} at {p['project']}, {pr['location']}"
     desc += f" from {p['brand']}" + (", an exclusive gated subdivision" if p['kind'] != 'condo' else "") + f". {sizes}, TCP from {mil(low)}."
     desc += p.get('extra', '')
-    if on and cash_low: desc += f" Exclusive promo until {L['exclusive']['untilText']}: cash from {mil(cash_low)}."
-    elif on and promo_low: desc += f" Exclusive bank promo until {L['exclusive']['untilText']}: from {mil(promo_low)}."
+    if on and cash_low: desc += f" Exclusive promo{until_txt(L)}: cash from {mil(cash_low)}."
+    elif on and promo_low: desc += f" Exclusive bank promo{until_txt(L)}: from {mil(promo_low)}."
     desc += (" Prices, floor plans, drone footage, vicinity map." if p['kind']=='condo' else " Prices, site plan, drone footage, vicinity map.") + (" For homebuyers, OFWs and investors." ) + f" Inquire with Bryan Fausto, {ag['title']} (MFR Realty Corp.)."
     img = BASE + p['og']; name = p['project']
     ld = {"@context": "https://schema.org", "@graph": [
@@ -207,7 +211,7 @@ def build_home():
         extra = ''
         if promo_on(L):
             c = [x['xp']['cash'] for x in u if x.get('xp') and 'cash' in x['xp']]; b = [x['xp']['btcp'] for x in u if x.get('xp')]
-            extra = f" · exclusive promo until {L['exclusive']['untilText']}: " + (f"cash from {mil(min(c))}" if c else f"bank from {mil(min(b))}")
+            extra = f" · exclusive promo{until_txt(L)}: " + (f"cash from {mil(min(c))}" if c else f"bank from {mil(min(b))}")
         rows.append((p, len(u), low, extra))
     title = 'Filinvest Lots, House and Lot and Condos in Pampanga and Makati | Bryan Eduard Fausto'
     desc = (f"{total} available Filinvest units: lots at Hampton Orchards (Bacolor) and Claremont Phase 5 (Mabalacat), "
