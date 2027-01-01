@@ -1,5 +1,5 @@
 {
- "lastSync": "2026-12-28T01:39:00Z",
+ "lastSync": "2027-01-01T01:50:00Z",
  "driveAccount": "bryaneduardtf2@gmail.com",
  "folderId": "1VajrevlxKRkMrUkmMC8QC0OgSUuljHT-",
  "inventoryFolderId": "1pUM35nAeVs43RIiZdLuLAMCyzaWmNjan",
@@ -70,7 +70,7 @@
    "rooftop": "DJI_20260825085614_0508_D_v5_s001.mp4",
    "fitness center": "IMG_9196_v5_s000.mp4 sharp parts only at normal speed (0-1.07 s treadmills, 1.73-2.27 s dumbbells, 3.23-3.70 s elliptical, crossfaded). Bryan 2026-12-13: no slow motion"
   },
-  "note": "Bryan 2026-12-13 asked for phone clips for the pool and fitness center. Other phone clips: IMG_2519 (top-down pool, has swimmers), IMG_5943 (night pool), IMG_6292_s000 (amenity deck/kids' play area, person in background) are alternates. IMG_9196 is the only gym clip; *_s000 pieces are excluded except IMG_9196 (only piece)."
+  "note": "Bryan 2026-12-13 asked for phone clips for the pool and fitness center. Other phone clips: IMG_2519 (top-down pool, has swimmers), IMG_5943 (night pool), IMG_6292_s000 (amenity deck/kids' play area, person in background) are alternates. IMG_9196 is the only gym clip; *_s000 pieces are excluded except IMG_9196 (only piece). 2027-01-01: new vids/New 123126 pieces (IMG_0230 lobby, IMG_0243 building exterior/storefronts, IMG_4260 and IMG_9014 balcony/unit views) checked; none fits a pending amenity; IMG_0243_s000 failed motion (mean 2.13)."
  },
  "manualPlaces": "Pampanga pages (Hampton, Claremont Ph4/Ph5): \"PNR Clark station & terminal hub\", under construction at SM Clark, added on Bryan's instruction 2026-12-13; distance = SM Clark distance on each vicinity map. Keep it when rebuilding access data.",
  "pnrClipUsed": "pnrst_v5_s003.mp4 from Hampton clips and claremont shared clips (identical); picked 2026-12-13 (jerk 0.019, mean shift 0.54).",
